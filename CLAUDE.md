@@ -90,14 +90,22 @@ cherryplan_[앱-id]
 
 ## 환경 변수
 
+서버 전용 (Netlify 환경변수, `VITE_` 접두사 금지):
+
 ```
-VITE_ANTHROPIC_API_KEY=   # AI 일기 도우미에서 사용
-VITE_TMDB_API_KEY=        # 영화/드라마 기록에서 사용
-VITE_SYNC_PASSWORD=       # Notion 연동 동기화 비밀번호
-NOTION_TOKEN=             # Notion API 토큰
+GEMINI_API_KEY=             # AI 일기·무드 트래커 (gemini-3.6-flash, netlify/functions/anthropic.js)
+TMDB_API_KEY=               # 영화/드라마 검색
+ALADIN_API_KEY=             # 도서 검색
+NOTION_TOKEN=               # Notion API 토큰
+SYNC_PASSWORD=              # 노션 동기화·AI 비밀번호 (x-sync-password 헤더와 서버에서 비교)
+NOTION_PUBLIC_DB_IDS=       # 비밀번호 없이 query 허용할 DB ID 목록 (쉼표 구분)
+NOTION_PUBLIC_DIARY_DB_ID=  # AI 일기 DB — 비밀번호 없이 조회 시 공개=true 강제
 ```
 
-`.env.example` 참고. 실제 키는 `.env` 파일에 (gitignore됨).
+클라이언트 (`VITE_`, 번들에 포함 — 비밀값 금지): `VITE_NOTION_PARENT_PAGE_ID`, `VITE_NOTION_MOVIE_DB_ID`, `VITE_NOTION_MOOD_DB_ID`
+
+- 비밀번호를 `VITE_` 변수로 두지 말 것. 판정은 서버 응답(401)으로 한다 (`src/utils/syncAuth.js`).
+- `.env.example` 참고. 실제 키는 `.env` 파일에 (gitignore됨).
 
 ## 절대 하지 말 것
 

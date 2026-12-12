@@ -57,7 +57,7 @@ ${content}
   if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const errText = await res.text()
-    throw new Error(`Claude API 오류 (${res.status}): ${errText}`)
+    throw new Error(`AI 오류 (${res.status}): ${errText}`)
   }
 
   const data = await res.json()
@@ -99,7 +99,7 @@ async function fetchPublicDiaries() {
 function FeedbackCard({ feedback }) {
   return (
     <div className="flex flex-col gap-4 bg-[#FFE4EC] border-l-4 border-[#FF6B8A] rounded-2xl p-5">
-      <h3 className="font-extrabold text-[#E84393] text-sm">✨ Claude의 피드백</h3>
+      <h3 className="font-extrabold text-[#E84393] text-sm">✨ AI의 피드백</h3>
       <div className="flex flex-col gap-4">
         <div>
           <p className="text-xs font-bold text-[#E84393] mb-1.5">감정 분석</p>
@@ -199,7 +199,7 @@ export default function AiDiary() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#1A1A2E]">🤖 AI 일기 도우미</h1>
-          <p className="text-gray-400 text-sm mt-1">일기를 쓰면 Claude가 감정을 분석하고 응원해줘요</p>
+          <p className="text-gray-400 text-sm mt-1">일기를 쓰면 AI가 감정을 분석하고 응원해줘요</p>
         </div>
         {entries.length > 0 && (
           <NotionSyncButton
@@ -233,7 +233,7 @@ export default function AiDiary() {
           className="self-end px-6 py-2.5 rounded-full text-sm font-bold text-white transition-all disabled:opacity-40"
           style={{ background: 'linear-gradient(to right, #FF6B8A, #E84393)' }}
         >
-          {loading ? '✨ Claude가 읽고 있어요...' : 'AI 피드백 받기 →'}
+          {loading ? '✨ AI가 읽고 있어요...' : 'AI 피드백 받기 →'}
         </button>
       </form>
 
@@ -241,7 +241,7 @@ export default function AiDiary() {
       {todayEntry && (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-gray-400 font-semibold">오늘 일기의 Claude 피드백</p>
+            <p className="text-xs text-gray-400 font-semibold">오늘 일기의 AI 피드백</p>
             <button
               onClick={() => handleDelete(todayEntry.id)}
               className="text-xs text-gray-300 hover:text-red-400 transition-colors"

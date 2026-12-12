@@ -60,7 +60,7 @@ async function callClaude(mood, memo, keywords) {
   if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const errText = await res.text()
-    throw new Error(`Claude API 오류 (${res.status}): ${errText}`)
+    throw new Error(`AI 오류 (${res.status}): ${errText}`)
   }
 
   const data = await res.json()
@@ -73,7 +73,7 @@ async function callClaude(mood, memo, keywords) {
 function ClaudeCard({ message }) {
   return (
     <div className="bg-[#FFE4EC] border-l-4 border-[#FF6B8A] rounded-2xl p-5">
-      <p className="text-xs font-bold text-[#E84393] mb-2">✨ Claude의 한 마디</p>
+      <p className="text-xs font-bold text-[#E84393] mb-2">✨ AI의 한 마디</p>
       <p className="text-sm text-[#1A1A2E] leading-relaxed">{message}</p>
     </div>
   )
@@ -276,7 +276,7 @@ export default function MoodTracker() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-[#1A1A2E]">😌 무드 트래커</h1>
-          <p className="text-gray-400 text-sm mt-1">오늘 기분을 기록하고 Claude의 한 마디를 받아요</p>
+          <p className="text-gray-400 text-sm mt-1">오늘 기분을 기록하고 AI의 한 마디를 받아요</p>
         </div>
         {entries.length > 0 && (
           <NotionSyncButton onSync={() => syncMoodTracker(entries)} label="노션 동기화" />
@@ -367,7 +367,7 @@ export default function MoodTracker() {
                   className="px-6 py-2.5 rounded-full text-sm font-bold text-white transition-all disabled:opacity-40"
                   style={{ background: 'linear-gradient(to right, #FF6B8A, #E84393)' }}
                 >
-                  {loading ? '✨ Claude가 오늘 기분을 읽고 있어요...' : '오늘 기분 저장 →'}
+                  {loading ? '✨ AI가 오늘 기분을 읽고 있어요...' : '오늘 기분 저장 →'}
                 </button>
               </div>
             </div>
