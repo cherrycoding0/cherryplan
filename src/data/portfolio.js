@@ -1,0 +1,190 @@
+// 포트폴리오 홈(/)과 전체 프로젝트(/projects)는 이 파일만 읽습니다.
+// 문구를 바꿀 때는 여기만 고치면 됩니다.
+
+export const profile = {
+  name: '박주리',
+  label: '풀스택 개발자, 7년 차',
+  headline: '기획서 분석부터 운영 배포까지!',
+  intro: [
+    'React로 시작해 Java, Spring Boot와 SQL Server 저장 프로시저까지 맡고 있습니다.',
+    'AI와 함께 빠르게 구현하되 결정과 운영은 직접 책임집니다.',
+  ],
+  github: 'https://github.com/cherrycoding0',
+  blog: 'https://cherrycoding0.tistory.com',
+  email: '', // 비어 있으면 푸터에 [이메일] 자리로 표시
+  resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
+}
+
+export const stats = [
+  { value: '1개월', desc: '신규 기능을 기획서 분석부터 운영 배포까지 단독으로 완료한 기간' },
+  { value: '약 3초, 중복 0건', desc: '선착순 쿠폰이 회차마다 마감된 시간과 중복 발급 건수' },
+  { value: '171건', desc: '2년 3개월간 처리한 개발 요청. 그중 기능 개발 54건' },
+  { value: '1일', desc: '로그인 토큰 갱신 오류의 원인 분석부터 운영 반영까지' },
+]
+
+export const careerIntro = {
+  label: '경력',
+  title: '자동차 부품 이커머스에서 한 일',
+  text: '2020년 2월부터 B2C 쇼핑몰, B2B, ERP를 담당했습니다. 프론트엔드로 시작해 2026년부터 백엔드와 DB까지 맡고 있습니다.',
+}
+
+export const careers = [
+  {
+    tag: '신규 기능, 2026',
+    title: '차량번호 없이 차량등록',
+    problem: '차량번호 조회가 안 되는 고객은 맞는 부품을 찾지 못했습니다.',
+    action: '브랜드부터 등급까지 4단계 선택 기능을 화면, API, DB까지 단독으로 개발했습니다.',
+    result: '착수 1개월 만에 운영 배포. 기획 테스트 메모 12건을 모두 반영했습니다.',
+  },
+  {
+    tag: '동시성, 2026',
+    title: '선착순 쿠폰 발급',
+    problem: '몇 초에 몰리는 요청에서 수량 초과와 중복 발급 위험이 있었습니다.',
+    action: '잠금 안에서 최종 판정하고 잠금 전 조회로 사전 차단하는 구조를 설계했습니다.',
+    result: '운영 회차마다 약 3초 안에 마감, 중복 0건. 천만 행대 테이블의 전체 스캔을 운영 반영 전에 찾아 고쳤습니다.',
+  },
+  {
+    tag: '장애 대응, 2026',
+    title: '로그인 토큰 갱신 오류',
+    problem: '오랜만에 접속하면 내 차량이 선택되지 않았습니다.',
+    action: '프론트 문제로 보이던 현상을 서버 인증 처리까지 추적해 선제 갱신을 추가했습니다.',
+    result: '분석부터 운영 반영까지 1일. 재현 방법을 만들어 확인 시간을 5분 이내로 줄였습니다.',
+  },
+  {
+    tag: '협업, 2024 ~ 2025',
+    title: '쇼핑몰 전면 리뉴얼',
+    problem: '기존 JSP 기반 쇼핑몰을 React로 전환해야 했습니다.',
+    action: '사내 유일한 프론트엔드 담당으로 외주 개발사와 주 1~2회 조율하고, 게시판과 마이페이지는 직접 개발했습니다.',
+    result: '오픈 후 외주 산출물을 인수해 사내에서 운영하고 있습니다.',
+  },
+  {
+    tag: '운영 표준화, 2026',
+    title: '운영 요청 처리 절차',
+    problem: '데이터 수정 요청 처리가 담당자 경험에 의존했습니다.',
+    action: '유형별 처리 절차 12종과 검증된 SQL, 복구 쿼리를 만들었습니다.',
+    result: '1만여 개 업체의 잔액을 전수 점검해 불일치 6곳을 찾았습니다.',
+  },
+  {
+    tag: '신규 기능, 2026',
+    title: '비회원 구매',
+    problem: '내용 추가 예정',
+    action: '내용 추가 예정',
+    result: '2026년 11월 운영 반영',
+  },
+]
+
+export const workLabel = '일하는 방식'
+export const workTitle = 'AI에 맡기는 것과 직접 하는 것을 나눕니다'
+
+export const rules = [
+  { title: '조회 먼저, 수정은 승인 후.', desc: '원인을 확인하기 전에는 코드를 고치지 않습니다.' },
+  { title: '운영 실행은 사람이.', desc: 'SQL 초안은 AI가 쓰고 테스트 DB에서 먼저 실행한 뒤, 운영 실행은 직접 판단합니다.' },
+  { title: '복구 쿼리를 먼저 씁니다.', desc: '쓰기 작업 전에 되돌릴 방법을 준비합니다.' },
+  { title: '바뀌는 것과 바뀌지 않는 것을 적습니다.', desc: '변경 범위를 명시하고 회귀 항목을 테스트에 넣습니다.' },
+  { title: '인수인계 파일로 잇습니다.', desc: '세션이 바뀌어도 작업이 이어지게 다음 작업과 결과를 기록합니다.' },
+]
+
+export const rulesNote =
+  '규칙은 실패에서 나왔습니다. AI가 세운 설계가 기존 흐름과 맞지 않았던 뒤로 기존 프로시저를 먼저 읽고 설계하고, 첫 실행에서 실패한 SQL 뒤로 테스트 DB 선실행을 규칙으로 두었습니다.'
+
+export const sideLabel = '사이드 프로젝트'
+export const sideTitle = '직접 기획하고 배포한 것들'
+
+// 새 프로젝트 추가: 항목 하나 + public/portfolio/<id>.png
+// featured: true 면 홈에도 표시, false 면 /projects 에만 표시
+// demo, repo 는 값이 있을 때만 링크로 표시
+export const sideProjects = [
+  {
+    id: 'ticket',
+    name: '티켓 오픈 캘린더',
+    description: '예매처 3곳의 일정을 수집기로 모아 하루 2회 자동 갱신하는 캘린더입니다.',
+    design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 합니다.',
+    stack: 'Node.js, GitHub Actions, Supabase',
+    demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
+    repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
+    featured: true,
+  },
+  {
+    id: 'shorts',
+    name: '영상 분석 파이프라인',
+    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석합니다.',
+    design: '예약 실행, 알림, 결과 사이트 자동 배포까지 한 흐름으로 묶었습니다.',
+    stack: 'Python, LLM API, GitHub Actions',
+    demo: '',
+    repo: '',
+    featured: true,
+  },
+  {
+    id: 'bday',
+    name: '생일 축하 페이지',
+    description: '실시간 롤링페이퍼와 AI 리캡 카드를 제공한 팬 프로젝트입니다.',
+    design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 둡니다.',
+    stack: 'Next.js, TypeScript, Supabase',
+    demo: 'https://bday-recap.vercel.app',
+    repo: 'https://github.com/cherrycoding0/bday-recap',
+    featured: true,
+  },
+  {
+    id: 'minihome',
+    name: '싸이월드 감성 미니홈피',
+    description: '12일간 커밋 114개로 만든 팬 사이트입니다.',
+    design: '테이블 7개와 RPC 함수 14개를 설계했고, 앨범 첫 화면 이미지를 14.4MB에서 1.1MB로 줄였습니다.',
+    stack: 'React, TypeScript, Supabase, Vercel',
+    demo: '',
+    repo: '',
+    featured: true,
+  },
+  {
+    id: 'picbti',
+    name: '픽BTI',
+    description: '이미지 분석과 음성 합성',
+    design: '',
+    stack: '',
+    demo: '',
+    repo: '',
+    featured: false,
+  },
+  {
+    id: 'guestbook',
+    name: '픽셀 방명록',
+    description: 'PR 기반 개발',
+    design: '',
+    stack: '',
+    demo: '',
+    repo: '',
+    featured: false,
+  },
+  {
+    id: 'notion-diary',
+    name: '노션 로그인 일기 앱',
+    description: 'OAuth 2.0',
+    design: '',
+    stack: '',
+    demo: '',
+    repo: '',
+    featured: false,
+  },
+]
+
+// 홈의 "더 보기" 줄 (/projects 로 가는 링크)
+export const sideMore = '더 보기: 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
+
+export const stackLabel = '기술과 자격'
+export const stackTitle = '쓰는 기술, 학력, 자격'
+
+export const stack = [
+  { label: '프론트엔드', items: 'React, JavaScript, TypeScript, Vite, Tailwind CSS' },
+  { label: '백엔드', items: 'Java, Spring Boot, REST API' },
+  { label: 'DB', items: 'SQL Server 저장 프로시저, PostgreSQL' },
+  { label: '배포', items: 'Git, Jenkins, GitHub Actions, Vercel, Netlify' },
+]
+
+export const education = [
+  '한국방송통신대학교 컴퓨터과학과 학사',
+  '한양여자대학교 정보경영과 전문학사',
+  '정보처리산업기사, SQLD, ERP정보관리사(회계, 물류, 인사)',
+  '정보처리기사 필기 합격',
+]
+
+// {count} 는 apps.js 의 연습용 앱 개수로 바뀜
+export const miniApps = '독서 기록, 포모도로, 습관 트래커 등 연습용 앱 {count}개'
