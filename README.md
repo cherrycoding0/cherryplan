@@ -48,6 +48,12 @@ API 키와 비밀번호는 **서버(Netlify Functions)에서만** 사용하므�
 
 로컬 개발은 Netlify Functions를 함께 띄우려면 `netlify dev`를, 프론트만 볼 때는 `npm run dev`를 사용하세요. (`npm run dev`의 Vite 프록시는 로컬 전용이라 비밀번호를 검사하지 않습니다.)
 
+## 포트폴리오에 사이드 프로젝트 추가
+
+1. `src/data/portfolio.js`의 `sideProjects`에 항목 하나를 추가합니다 (`id`, `name`, `description`, `design`, `stack`, `demo`, `repo`, `featured`).
+2. 화면 캡처를 `public/portfolio/<id>.png`로 넣습니다 (16:9 권장, 없으면 회색 칸에 이름이 표시됨).
+3. `featured: true`면 홈에도, `false`면 `/projects`에만 표시됩니다. `demo`, `repo`는 값이 있을 때만 링크가 생깁니다.
+
 ## 앱 목록
 
 `src/data/apps.js` 기준. 외부 링크 앱은 별도 배포된 프로젝트입니다.

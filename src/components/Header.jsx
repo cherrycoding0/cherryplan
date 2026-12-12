@@ -22,15 +22,16 @@ export default function Header() {
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
   const isHome = location.pathname === '/'
+  const isApps = location.pathname === '/apps'
   const currentApp = apps.find((a) => a.path === location.pathname)
 
-  // 실전/연습 섹션으로 스크롤 — 홈이 아니면 홈으로 이동 후 스크롤
+  // 실전/연습 섹션으로 스크롤 — 앱 목록은 /apps 로 옮겨짐
   function goSection(id) {
     setMobileOpen(false)
-    if (isHome) {
+    if (isApps) {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
     } else {
-      navigate('/')
+      navigate('/apps')
       setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
       }, 350)

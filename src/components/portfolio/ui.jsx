@@ -1,0 +1,36 @@
+import { useEffect, useState } from 'react'
+
+export const CARD = 'bg-white border border-[#E3E5E1] rounded-xl'
+
+// 섹션 위의 작은 라벨 + 제목
+export function SectionHead({ id, label, title, children }) {
+  return (
+    <div id={id} className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
+      <div className="text-[13px] font-semibold tracking-[0.04em] text-[#0B6E63]">{label}</div>
+      <h2 className="m-0 text-[30px] leading-[1.3] font-bold text-[#16181D]">
+        {title}
+      </h2>
+      {children}
+    </div>
+  )
+}
+
+// public/ 아래 파일이 실제로 있는지 확인.
+// 배포(netlify.toml)와 vite dev 모두 없는 경로에 index.html을 200으로 돌려주므로
+// 상태 코드가 아니라 content-type으로 판단한다.
+export function useFileExists(url, typeHint) {
+  const [exists, setExists] = useState(false)
+  useEffect(() => {
+    let alive = true
+    fetch(url, { method: 'HEAD' })
+      .then((res) => {
+        const type = res.headers.get('content-type') || ''
+        if (alive) setExists(res.ok && type.includes(typeHint))
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [url, typeHint])
+  return exists
+}

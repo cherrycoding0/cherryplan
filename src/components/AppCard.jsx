@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 
 export default function AppCard({ app }) {
   const navigate = useNavigate()
-  const { emoji, name, description, tags, difficulty, path, color, highlight, external } = app
+  const { emoji, name, description, tags, path, color, highlight, external } = app
 
   const open = () =>
     external ? window.open(external, '_blank', 'noopener') : navigate(path)
@@ -57,14 +57,9 @@ export default function AppCard({ app }) {
 
       {/* 카드 하단 - 정보 */}
       <div className="p-4 flex flex-col gap-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-base text-[#1A1A2E] leading-tight">
-            {name}
-          </h3>
-          <span className="text-sm shrink-0" title="난이도" aria-label={`난이도 ${difficulty}`}>
-            {difficulty}
-          </span>
-        </div>
+        <h3 className="font-bold text-base text-[#1A1A2E] leading-tight">
+          {name}
+        </h3>
 
         <p className="text-sm text-gray-500 leading-relaxed">
           {description}
