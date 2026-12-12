@@ -1,5 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 
+// 타이머가 멈춰 있을 때 되돌릴 제목 (index.html 의 <title>)
+const BASE_TITLE = typeof document !== 'undefined' ? document.title : ''
+
 export const DEFAULT_MINS = { focus: 25, break: 5, longBreak: 15 }
 
 export const MODE_META = {
@@ -130,7 +133,7 @@ export function PomodoroProvider({ children }) {
       const s = String(timeLeft % 60).padStart(2, '0')
       document.title = `${m}:${s} — ${modes[mode].label} | 🍒 CherryPlan`
     } else {
-      document.title = '🍒 CherryPlan'
+      document.title = BASE_TITLE
     }
   }, [timeLeft, isRunning, mode, modes])
 
