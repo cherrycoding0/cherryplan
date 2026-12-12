@@ -2,7 +2,10 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { useEffect, useRef } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import Home from './pages/Home'
+import PortfolioHome from './pages/PortfolioHome'
+import Projects from './pages/Projects'
+import PortfolioHeader from './components/portfolio/PortfolioHeader'
+import PortfolioFooter from './components/portfolio/PortfolioFooter'
 import ReadingLog from './pages/ReadingLog'
 import MovieLog from './pages/MovieLog'
 import Pomodoro from './pages/Pomodoro'
@@ -98,7 +101,8 @@ function AnimatedRoutes() {
   return (
     <main ref={mainRef} className="min-h-screen">
       <Routes location={location}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/projects" element={<Projects />} />
         <Route path="/reading-log" element={<ReadingLog />} />
         <Route path="/movie-log" element={<MovieLog />} />
         <Route path="/pomodoro" element={<Pomodoro />} />
@@ -115,12 +119,17 @@ function AnimatedRoutes() {
   )
 }
 
+// 포트폴리오 화면은 새 헤더·푸터, 미니앱 페이지는 기존 헤더·푸터
+const PORTFOLIO_PATHS = ['/', '/projects']
+
 function AppShell() {
+  const { pathname } = useLocation()
+  const isPortfolio = PORTFOLIO_PATHS.includes(pathname)
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
+    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-[#F6F7F4]' : ''}`}>
+      {isPortfolio ? <PortfolioHeader /> : <Header />}
       <AnimatedRoutes />
-      <Footer />
+      {isPortfolio ? <PortfolioFooter /> : <Footer />}
       <PomodoroFloat />
     </div>
   )
