@@ -123,12 +123,28 @@ export const handler = async (event) => {
       body,
     })
     const text = await res.text()
+    if (!res.ok) {
+      // 노션 원문은 로그에만 남기고, 클라이언트에는 오류 코드만 전달
+      console.error('[notion-proxy] 노션 오류:', res.status, method, notionPath, text)
+      let code = 'unknown'
+      let archived = false
+      try {
+        const data = JSON.parse(text)
+        code = typeof data.code === 'string' ? data.code : code
+        archived = /archived/i.test(data.message || '')
+      } catch { /* 노션이 JSON이 아닌 응답을 준 경우 */ }
+      // archived: notionSync.js 가 보관된 페이지를 새로 만드는 판단에 사용
+      return json(res.status, archived
+        ? { error: '노션 요청에 실패했어요', code, archived: true }
+        : { error: '노션 요청에 실패했어요', code })
+    }
     return {
       statusCode: res.status,
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
       body: text,
     }
   } catch (err) {
-    return json(500, { error: err.message })
+    console.error('[notion-proxy] 요청 실패:', err)
+    return json(500, { error: '노션 요청에 실패했어요' })
   }
 }

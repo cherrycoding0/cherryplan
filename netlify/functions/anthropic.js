@@ -82,7 +82,8 @@ export const handler = async (event) => {
 
     if (!res.ok) {
       const errText = await res.text()
-      return { statusCode: res.status, headers: cors(), body: JSON.stringify({ error: 'AI 오류', detail: errText }) }
+      console.error('[anthropic] Gemini 오류:', res.status, errText)
+      return reply(res.status, { error: 'AI 오류' })
     }
 
     const data = await res.json()
@@ -91,6 +92,7 @@ export const handler = async (event) => {
     // Gemini 응답 → 기존 Claude 형식으로 감싸서 반환 (클라이언트가 그대로 파싱)
     return { statusCode: 200, headers: cors(), body: JSON.stringify({ content: [{ text }] }) }
   } catch (err) {
-    return { statusCode: 500, headers: cors(), body: JSON.stringify({ error: 'AI 요청에 실패했어요', detail: err.message }) }
+    console.error('[anthropic] 요청 실패:', err)
+    return reply(500, { error: 'AI 요청에 실패했어요' })
   }
 }

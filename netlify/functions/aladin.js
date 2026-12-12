@@ -16,9 +16,10 @@ export const handler = async (event) => {
       body: JSON.stringify(data),
     }
   } catch (err) {
+    console.error('[aladin] 검색 실패:', err)
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: '검색에 실패했어요', detail: err.message }),
+      body: JSON.stringify({ error: '검색에 실패했어요' }),
     }
   }
 }

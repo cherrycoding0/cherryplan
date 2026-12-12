@@ -29,10 +29,11 @@ export const handler = async (event) => {
       body: text,
     }
   } catch (err) {
+    console.error('[tmdb] 검색 실패:', err)
     return {
       statusCode: 500,
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-      body: JSON.stringify({ error: '영화 검색에 실패했어요', detail: err.message, results: [] }),
+      body: JSON.stringify({ error: '영화 검색에 실패했어요', results: [] }),
     }
   }
 }
