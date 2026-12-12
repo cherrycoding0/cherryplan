@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import PortfolioHome from './pages/PortfolioHome'
 import Projects from './pages/Projects'
+import Apps from './pages/Apps'
 import PortfolioHeader from './components/portfolio/PortfolioHeader'
 import PortfolioFooter from './components/portfolio/PortfolioFooter'
 import ReadingLog from './pages/ReadingLog'
@@ -70,17 +71,16 @@ function PomodoroFloat() {
 function AnimatedRoutes() {
   const location = useLocation()
   const mainRef = useRef(null)
-  const homeScrollY = useRef(0) // 메인에서 보던 스크롤 위치 저장
+  const listScrollY = useRef({}) // 홈(/)과 앱 목록(/apps)에서 보던 스크롤 위치 저장
   const prevPath = useRef(location.pathname)
 
   useEffect(() => {
-    // 스크롤 처리: 상세로 가면 맨 위로, 메인으로 돌아오면 보던 위치로
-    if (location.pathname === '/') {
-      window.scrollTo(0, homeScrollY.current)
-    } else {
-      if (prevPath.current === '/') homeScrollY.current = window.scrollY
-      window.scrollTo(0, 0)
+    // 스크롤 처리: 목록 페이지를 떠날 때 위치를 저장하고, 돌아오면 보던 위치로
+    const LIST_PATHS = ['/', '/apps']
+    if (LIST_PATHS.includes(prevPath.current) && prevPath.current !== location.pathname) {
+      listScrollY.current[prevPath.current] = window.scrollY
     }
+    window.scrollTo(0, LIST_PATHS.includes(location.pathname) ? listScrollY.current[location.pathname] ?? 0 : 0)
     prevPath.current = location.pathname
 
     if (mainRef.current) {
@@ -103,6 +103,7 @@ function AnimatedRoutes() {
       <Routes location={location}>
         <Route path="/" element={<PortfolioHome />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/apps" element={<Apps />} />
         <Route path="/reading-log" element={<ReadingLog />} />
         <Route path="/movie-log" element={<MovieLog />} />
         <Route path="/pomodoro" element={<Pomodoro />} />
@@ -120,7 +121,7 @@ function AnimatedRoutes() {
 }
 
 // 포트폴리오 화면은 새 헤더·푸터, 미니앱 페이지는 기존 헤더·푸터
-const PORTFOLIO_PATHS = ['/', '/projects']
+const PORTFOLIO_PATHS = ['/', '/apps', '/projects']
 
 function AppShell() {
   const { pathname } = useLocation()
