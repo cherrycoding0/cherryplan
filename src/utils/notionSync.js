@@ -1,5 +1,9 @@
 // 토큰은 서버사이드(Vite proxy / Netlify Function)에서 처리 — 클라이언트 노출 없음
+// 쓰기·검색은 비밀번호 헤더가 필요하고, 서버가 401을 주면 SyncAuthError를 던진다
+import { authHeaders, SyncAuthError, isAuthError } from './syncAuth'
+
 const BASE = '/api/notion/v1'
+const jsonHeaders = () => ({ 'Content-Type': 'application/json', ...authHeaders() })
 
 export const NOTION_DB = {
   readingLog: '23fd81e3e0a14846bbeb0505c7444d8c',
@@ -32,29 +36,34 @@ async function findParentPageId() {
   try {
     const res = await fetch(`${BASE}/search`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: jsonHeaders(),
       body: JSON.stringify({
         query: 'CherryPlan',
         filter: { value: 'page', property: 'object' },
         page_size: 1,
       }),
     })
+    if (res.status === 401) throw new SyncAuthError()
     if (!res.ok) return null
     const data = await res.json()
     return data.results?.[0]?.id || null
-  } catch { return null }
+  } catch (err) {
+    if (isAuthError(err)) throw err
+    return null
+  }
 }
 
 async function createDatabase(parentPageId, title, properties) {
   const res = await fetch(`${BASE}/databases`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: jsonHeaders(),
     body: JSON.stringify({
       parent: { type: 'page_id', page_id: parentPageId },
       title: [{ type: 'text', text: { content: title } }],
       properties,
     }),
   })
+  if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const body = await res.text()
     throw new Error(`DB 생성 실패 (${res.status}): ${body}`)
@@ -82,9 +91,10 @@ async function getOrCreateDbId(dbKey, title, schema) {
 async function createPage(databaseId, properties) {
   const res = await fetch(`${BASE}/pages`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: jsonHeaders(),
     body: JSON.stringify({ parent: { database_id: databaseId }, properties }),
   })
+  if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const body = await res.text()
     throw new Error(`${res.status}: ${body}`)
@@ -95,9 +105,10 @@ async function createPage(databaseId, properties) {
 async function updatePage(pageId, properties) {
   const res = await fetch(`${BASE}/pages/${pageId}`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: jsonHeaders(),
     body: JSON.stringify({ properties }),
   })
+  if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const body = await res.text()
     throw new Error(`${res.status}: ${body}`)
@@ -148,6 +159,7 @@ async function syncItems({ items, dbId, buildProps, getTitle }) {
         updated.push({ ...item, notionId: page.id })
       }
     } catch (err) {
+      if (isAuthError(err)) throw err // 비밀번호 오류는 항목별 오류가 아니라 전체 중단
       errors.push({ id: item.id, title: getTitle(item), error: err.message })
     }
   }
@@ -309,7 +321,7 @@ async function queryDB(dbId, body = {}) {
   try {
     const res = await fetch(`${BASE}/databases/${dbId}/query`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: jsonHeaders(),
       body: JSON.stringify({ page_size: 12, ...body }),
     })
     if (!res.ok) return []
@@ -472,7 +484,7 @@ async function findDbIdByTitle(dbKey, titleQuery) {
   try {
     const res = await fetch(`${BASE}/search`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: jsonHeaders(),
       body: JSON.stringify({
         query: titleQuery,
         filter: { value: 'database', property: 'object' },

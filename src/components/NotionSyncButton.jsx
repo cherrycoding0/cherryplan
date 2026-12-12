@@ -1,73 +1,12 @@
 import { useState } from 'react'
-
-const SYNC_PW = import.meta.env.VITE_SYNC_PASSWORD || ''
-const SESSION_KEY = 'cherryplan_sync_auth'
-
-function isAuthed() {
-  return sessionStorage.getItem(SESSION_KEY) === 'true'
-}
-
-function PasswordModal({ onConfirm, onCancel }) {
-  const [input, setInput] = useState('')
-  const [error, setError] = useState(false)
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (input === SYNC_PW) {
-      sessionStorage.setItem(SESSION_KEY, 'true')
-      onConfirm()
-    } else {
-      setError(true)
-      setInput('')
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl shadow-xl p-6 flex flex-col gap-4 w-72"
-      >
-        <div>
-          <h2 className="font-extrabold text-[#1A1A2E] text-base">🔒 노션 동기화</h2>
-          <p className="text-xs text-gray-400 mt-1">비밀번호를 입력하세요</p>
-        </div>
-        <input
-          autoFocus
-          type="password"
-          value={input}
-          onChange={(e) => { setInput(e.target.value); setError(false) }}
-          placeholder="비밀번호"
-          className={`px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${
-            error ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-[#FF6B8A]'
-          }`}
-        />
-        {error && <p className="text-xs text-red-400 -mt-2">비밀번호가 틀렸어요</p>}
-        <div className="flex gap-2">
-          <button
-            type="submit"
-            className="flex-1 py-2 rounded-xl text-sm font-bold text-white"
-            style={{ backgroundColor: '#FF6B8A' }}
-          >
-            확인
-          </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="flex-1 py-2 rounded-xl text-sm font-bold text-gray-400 bg-gray-100 hover:bg-gray-200"
-          >
-            취소
-          </button>
-        </div>
-      </form>
-    </div>
-  )
-}
+import PasswordModal from './PasswordModal'
+import { getSyncPassword, setSyncPassword, clearSyncPassword, isAuthError } from '../utils/syncAuth'
 
 export default function NotionSyncButton({ onSync, disabled = false, label = '노션 동기화' }) {
   const [state,       setState]       = useState('idle') // idle | loading | done | error
   const [showModal,   setShowModal]   = useState(false)
   const [errMsg,      setErrMsg]      = useState('')
+  const [pwInvalid,   setPwInvalid]   = useState(false)
 
   async function runSync() {
     setState('loading')
@@ -81,6 +20,14 @@ export default function NotionSyncButton({ onSync, disabled = false, label = '�
         setErrMsg(errors[0].error)
       }
     } catch (e) {
+      if (isAuthError(e)) {
+        // 서버가 401 → 저장한 비밀번호 폐기 후 다시 입력받기
+        clearSyncPassword()
+        setState('idle')
+        setPwInvalid(true)
+        setShowModal(true)
+        return
+      }
       setState('error')
       setErrMsg(e.message)
     } finally {
@@ -90,15 +37,11 @@ export default function NotionSyncButton({ onSync, disabled = false, label = '�
 
   function handleClick() {
     if (state === 'loading' || disabled) return
-    // 비밀번호 미설정 시 동기화 비활성 (공개 배포에서 무단 쓰기 방지)
-    if (!SYNC_PW) {
-      setErrMsg('동기화 비밀번호(VITE_SYNC_PASSWORD)가 설정되지 않았어요')
-      setTimeout(() => setErrMsg(''), 4000)
-      return
-    }
-    if (isAuthed()) {
+    // 비밀번호는 서버가 판정 (공개 배포에서 무단 쓰기 방지)
+    if (getSyncPassword()) {
       runSync()
     } else {
+      setPwInvalid(false)
       setShowModal(true)
     }
   }
@@ -135,7 +78,9 @@ export default function NotionSyncButton({ onSync, disabled = false, label = '�
 
       {showModal && (
         <PasswordModal
-          onConfirm={() => { setShowModal(false); runSync() }}
+          title="🔒 노션 동기화"
+          invalid={pwInvalid}
+          onSubmit={(pw) => { setSyncPassword(pw); setShowModal(false); runSync() }}
           onCancel={() => setShowModal(false)}
         />
       )}

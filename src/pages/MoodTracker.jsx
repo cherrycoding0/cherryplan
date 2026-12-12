@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { syncMoodTracker, fetchMoodTracker } from '../utils/notionSync'
 import NotionSyncButton from '../components/NotionSyncButton'
 import DevDiarySection from '../components/DevDiarySection'
+import PasswordModal from '../components/PasswordModal'
+import {
+  authHeaders, getSyncPassword, setSyncPassword, clearSyncPassword, SyncAuthError, isAuthError,
+} from '../utils/syncAuth'
 
 const USE_MOCK = false
 const LS_KEY = 'cherryplan_mood-tracker'
@@ -41,7 +45,7 @@ async function callClaude(mood, memo, keywords) {
 
   const res = await fetch('/api/anthropic', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 300,
@@ -53,6 +57,7 @@ async function callClaude(mood, memo, keywords) {
     }),
   })
 
+  if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const errText = await res.text()
     throw new Error(`Claude API 오류 (${res.status}): ${errText}`)
@@ -174,6 +179,8 @@ export default function MoodTracker() {
   const [error, setError] = useState('')
   const [editing, setEditing] = useState(false)
   const [expandedId, setExpandedId] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [pwInvalid, setPwInvalid] = useState(false)
 
   const today = todayStr()
   const todayEntry = entries.find(e => e.date === today)
@@ -201,8 +208,18 @@ export default function MoodTracker() {
     }).catch(() => {}) // 오프라인/미설정 시 조용히 로컬만 사용
   }, [])
 
-  async function handleSave() {
+  function handleSave() {
     if (!selectedMood || loading) return
+    // AI 한 마디는 비밀번호가 필요 (서버가 판정, 공개 배포에서 무단 토큰 소비 방지)
+    if (getSyncPassword()) {
+      runSave()
+    } else {
+      setPwInvalid(false)
+      setShowModal(true)
+    }
+  }
+
+  async function runSave() {
     setLoading(true)
     setError('')
     try {
@@ -222,7 +239,14 @@ export default function MoodTracker() {
       setSelectedMood(null)
       setEditing(false)
     } catch (err) {
-      setError(err.message)
+      if (isAuthError(err)) {
+        // 서버가 401 → 저장한 비밀번호 폐기 후 다시 입력받기
+        clearSyncPassword()
+        setPwInvalid(true)
+        setShowModal(true)
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }
@@ -394,6 +418,14 @@ export default function MoodTracker() {
             </div>
           ))}
         </div>
+      )}
+      {showModal && (
+        <PasswordModal
+          title="🔒 AI 한 마디"
+          invalid={pwInvalid}
+          onSubmit={(pw) => { setSyncPassword(pw); setShowModal(false); runSave() }}
+          onCancel={() => setShowModal(false)}
+        />
       )}
       <DevDiarySection
         prompts={[

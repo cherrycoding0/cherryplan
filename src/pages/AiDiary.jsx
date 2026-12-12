@@ -2,18 +2,15 @@ import { useState, useEffect } from 'react'
 import { syncAiDiary, NOTION_DB } from '../utils/notionSync'
 import NotionSyncButton from '../components/NotionSyncButton'
 import DevDiarySection from '../components/DevDiarySection'
+import PasswordModal from '../components/PasswordModal'
+import {
+  authHeaders, getSyncPassword, setSyncPassword, clearSyncPassword, SyncAuthError, isAuthError,
+} from '../utils/syncAuth'
 
 // dev: USE_MOCK=true 로 설정하면 Claude API 호출 없이 목업 응답 반환
 const USE_MOCK = false
 
 const LS_KEY = 'cherryplan_ai-diary'
-const SYNC_PW = import.meta.env.VITE_SYNC_PASSWORD || ''
-const SESSION_KEY = 'cherryplan_sync_auth'
-
-function isAuthed() {
-  return sessionStorage.getItem(SESSION_KEY) === 'true'
-}
-
 function load() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || [] } catch { return [] }
 }
@@ -34,7 +31,7 @@ async function callClaude(content) {
 
   const res = await fetch('/api/anthropic', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 600,
@@ -57,6 +54,7 @@ ${content}
     }),
   })
 
+  if (res.status === 401) throw new SyncAuthError()
   if (!res.ok) {
     const errText = await res.text()
     throw new Error(`Claude API 오류 (${res.status}): ${errText}`)
@@ -120,63 +118,6 @@ function FeedbackCard({ feedback }) {
   )
 }
 
-function PasswordModal({ onConfirm, onCancel }) {
-  const [input, setInput] = useState('')
-  const [error, setError] = useState(false)
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (input === SYNC_PW) {
-      sessionStorage.setItem(SESSION_KEY, 'true')
-      onConfirm()
-    } else {
-      setError(true)
-      setInput('')
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl shadow-xl p-6 flex flex-col gap-4 w-72"
-      >
-        <div>
-          <h2 className="font-extrabold text-[#1A1A2E] text-base">🔒 AI 피드백</h2>
-          <p className="text-xs text-gray-400 mt-1">비밀번호를 입력하세요</p>
-        </div>
-        <input
-          autoFocus
-          type="password"
-          value={input}
-          onChange={(e) => { setInput(e.target.value); setError(false) }}
-          placeholder="비밀번호"
-          className={`px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${
-            error ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-[#FF6B8A]'
-          }`}
-        />
-        {error && <p className="text-xs text-red-400 -mt-2">비밀번호가 틀렸어요</p>}
-        <div className="flex gap-2">
-          <button
-            type="submit"
-            className="flex-1 py-2 rounded-xl text-sm font-bold text-white"
-            style={{ backgroundColor: '#FF6B8A' }}
-          >
-            확인
-          </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="flex-1 py-2 rounded-xl text-sm font-bold text-gray-400 bg-gray-100 hover:bg-gray-200"
-          >
-            취소
-          </button>
-        </div>
-      </form>
-    </div>
-  )
-}
-
 export default function AiDiary() {
   const [entries, setEntries] = useState(load)
   const [content, setContent] = useState('')
@@ -184,6 +125,7 @@ export default function AiDiary() {
   const [error, setError] = useState('')
   const [expandedId, setExpandedId] = useState(null)
   const [showModal, setShowModal] = useState(false)
+  const [pwInvalid, setPwInvalid] = useState(false)
   const [publicDiaries, setPublicDiaries] = useState([])
   const [expandedPublicId, setExpandedPublicId] = useState(null)
 
@@ -215,7 +157,14 @@ export default function AiDiary() {
       })
       setContent('')
     } catch (err) {
-      setError(err.message)
+      if (isAuthError(err)) {
+        // 서버가 401 → 저장한 비밀번호 폐기 후 다시 입력받기
+        clearSyncPassword()
+        setPwInvalid(true)
+        setShowModal(true)
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }
@@ -224,14 +173,11 @@ export default function AiDiary() {
   function handleClick(e) {
     e.preventDefault()
     if (!content.trim() || loading) return
-    // 비밀번호 미설정 시 AI 호출 차단 (공개 배포에서 무단 토큰 소비 방지)
-    if (!SYNC_PW) {
-      setError('AI 기능 비밀번호(VITE_SYNC_PASSWORD)가 설정되지 않았어요')
-      return
-    }
-    if (isAuthed()) {
+    // 비밀번호는 서버가 판정 (공개 배포에서 무단 토큰 소비 방지)
+    if (getSyncPassword()) {
       runFeedback()
     } else {
+      setPwInvalid(false)
       setShowModal(true)
     }
   }
@@ -402,7 +348,9 @@ export default function AiDiary() {
 
       {showModal && (
         <PasswordModal
-          onConfirm={() => { setShowModal(false); runFeedback() }}
+          title="🔒 AI 피드백"
+          invalid={pwInvalid}
+          onSubmit={(pw) => { setSyncPassword(pw); setShowModal(false); runFeedback() }}
           onCancel={() => setShowModal(false)}
         />
       )}
