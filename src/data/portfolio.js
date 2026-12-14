@@ -95,6 +95,16 @@ export const sideTitle = '직접 기획하고 배포한 것들'
 // demo, repo 는 값이 있을 때만 링크로 표시
 export const sideProjects = [
   {
+    id: 'quiz',
+    name: '캐릭터 유형 테스트',
+    description: '영화 캐릭터 매칭 유형 테스트입니다. 공개 후 7일간 활성 사용자 11만 명, 이벤트 192만 건을 기록했습니다(GA 기준).',
+    design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회.',
+    stack: 'React, TypeScript, Vite, Vercel',
+    demo: 'https://the-kings-warden2.vercel.app/',
+    repo: '',
+    featured: true,
+  },
+  {
     id: 'ticket',
     name: '티켓 오픈 캘린더',
     description: '예매처 3곳의 일정을 수집기로 모아 하루 2회 자동 갱신하는 캘린더입니다.',
@@ -115,16 +125,6 @@ export const sideProjects = [
     featured: true,
   },
   {
-    id: 'bday',
-    name: '생일 축하 페이지',
-    description: '실시간 롤링페이퍼와 AI 리캡 카드를 제공한 팬 프로젝트입니다.',
-    design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 둡니다.',
-    stack: 'Next.js, TypeScript, Supabase',
-    demo: 'https://bday-recap.vercel.app',
-    repo: 'https://github.com/cherrycoding0/bday-recap',
-    featured: true,
-  },
-  {
     id: 'minihome',
     name: '싸이월드 감성 미니홈피',
     description: '12일간 커밋 114개로 만든 팬 사이트입니다.',
@@ -133,6 +133,16 @@ export const sideProjects = [
     demo: '',
     repo: '',
     featured: true,
+  },
+  {
+    id: 'bday',
+    name: '생일 축하 페이지',
+    description: '실시간 롤링페이퍼와 AI 리캡 카드를 제공한 팬 프로젝트입니다.',
+    design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 둡니다.',
+    stack: 'Next.js, TypeScript, Supabase',
+    demo: 'https://bday-recap.vercel.app',
+    repo: 'https://github.com/cherrycoding0/bday-recap',
+    featured: false,
   },
   {
     id: 'picbti',
@@ -167,7 +177,7 @@ export const sideProjects = [
 ]
 
 // 홈의 "더 보기" 줄 (/projects 로 가는 링크)
-export const sideMore = '더 보기: 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
+export const sideMore = '더 보기: 생일 축하 페이지(실시간 롤링페이퍼), 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
 
 export const stackLabel = '기술과 자격'
 export const stackTitle = '쓰는 기술, 학력, 자격'
