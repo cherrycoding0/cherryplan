@@ -11,7 +11,7 @@ export const profile = {
   ],
   github: 'https://github.com/cherrycoding0',
   blog: 'https://cherrycoding0.tistory.com',
-  email: '', // 비어 있으면 푸터에 [이메일] 자리로 표시
+  email: '', // 비어 있으면 푸터에 이메일을 표시하지 않음
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
 }
 

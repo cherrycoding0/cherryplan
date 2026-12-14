@@ -1,23 +1,27 @@
 import { useState } from 'react'
 import { CARD } from './ui'
 
-// 사이드 프로젝트 카드. 캡처는 public/portfolio/<id>.png, 없으면 회색 칸에 이름 표시.
+// 사이드 프로젝트 카드. 캡처는 public/portfolio/<id>.png, 없으면 빈 칸에 이름만 표시.
 export default function ProjectCard({ project }) {
   const { id, name, description, design, stack, demo, repo } = project
   const [imgFailed, setImgFailed] = useState(false)
+  const [imgLoaded, setImgLoaded] = useState(false)
 
   return (
     <article className={`${CARD} overflow-hidden flex flex-col`}>
-      <div className="w-full aspect-video bg-pf-shot flex items-center justify-center">
-        {imgFailed ? (
-          <span className="text-[13px] text-pf-muted px-4 text-center">{name}</span>
-        ) : (
+      {/* 캡처가 없거나 불러오는 중이면 프로젝트 이름만 보임. 깨진 이미지·대체 글자는 노출하지 않음 */}
+      <div className="relative w-full aspect-video bg-pf-shot flex items-center justify-center">
+        <span className="text-[15px] font-semibold text-pf-muted px-4 text-center" aria-hidden={imgLoaded}>
+          {name}
+        </span>
+        {!imgFailed && (
           <img
             src={`/portfolio/${id}.png`}
-            alt={`${name} 화면 캡처`}
+            alt={imgLoaded ? `${name} 화면` : ''}
             loading="lazy"
+            onLoad={() => setImgLoaded(true)}
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover"
+            className={`absolute inset-0 w-full h-full object-cover ${imgLoaded ? '' : 'opacity-0'}`}
           />
         )}
       </div>
