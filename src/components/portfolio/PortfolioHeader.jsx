@@ -24,9 +24,9 @@ export default function PortfolioHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F6F7F4]/95 backdrop-blur border-b border-[#E3E5E1]">
+    <header className="sticky top-0 z-50 bg-pf-bg/95 backdrop-blur border-b border-pf-line">
       <div className="max-w-[1080px] mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-x-7 gap-y-1">
-        <Link to="/" className="text-base font-bold text-[#16181D] py-3">
+        <Link to="/" className="text-base font-bold text-pf-ink py-3">
           {profile.name}
         </Link>
         <nav className="flex flex-wrap gap-x-6 gap-y-0 text-[15px]">
@@ -35,7 +35,7 @@ export default function PortfolioHeader() {
               key={id}
               href={`/#${id}`}
               onClick={(e) => go(e, id)}
-              className="py-3 text-[#0B6E63] hover:text-[#084F47] transition-colors"
+              className="py-3 text-pf-accent hover:text-pf-accent-hover transition-colors"
             >
               {label}
             </a>

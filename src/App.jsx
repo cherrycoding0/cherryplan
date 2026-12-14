@@ -127,7 +127,7 @@ function AppShell() {
   const { pathname } = useLocation()
   const isPortfolio = PORTFOLIO_PATHS.includes(pathname)
   return (
-    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-[#F6F7F4]' : ''}`}>
+    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-pf-bg' : ''}`}>
       {isPortfolio ? <PortfolioHeader /> : <Header />}
       <AnimatedRoutes />
       {isPortfolio ? <PortfolioFooter /> : <Footer />}

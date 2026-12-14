@@ -23,7 +23,7 @@ import {
 import ProjectCard from '../components/portfolio/ProjectCard'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 
-const BTN = 'inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] font-semibold transition-colors'
+const BTN = 'inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] transition-colors'
 
 export default function PortfolioHome() {
   const location = useLocation()
@@ -40,14 +40,14 @@ export default function PortfolioHome() {
   }, [location.hash])
 
   return (
-    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-[88px] text-[#16181D]">
+    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-[88px] text-pf-ink">
       {/* 소개 */}
       <section className="flex flex-col gap-6">
-        <div className="text-[15px] font-semibold text-[#0B6E63]">{profile.label}</div>
+        <div className="text-[15px] font-semibold text-pf-accent">{profile.label}</div>
         <h1 className="m-0 text-[32px] md:text-[52px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px]">
           {profile.headline}
         </h1>
-        <p className="m-0 text-base md:text-lg leading-[1.7] text-[#4A4F57] max-w-[720px]">
+        <p className="m-0 text-base md:text-lg leading-[1.7] text-pf-muted max-w-[720px]">
           {profile.intro.map((line, i) => (
             <span key={i} className="block">
               {line}
@@ -60,7 +60,7 @@ export default function PortfolioHome() {
               href={profile.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-[#0B6E63] hover:bg-[#084F47] text-white`}
+              className={`${BTN} bg-pf-accent hover:bg-pf-accent-hover text-white font-bold`}
             >
               이력서 PDF
             </a>
@@ -69,7 +69,7 @@ export default function PortfolioHome() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${BTN} border border-[#C9CEC7] hover:border-[#0B6E63] hover:text-[#0B6E63]`}
+            className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
           >
             GitHub
           </a>
@@ -77,7 +77,7 @@ export default function PortfolioHome() {
             href={profile.blog}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${BTN} border border-[#C9CEC7] hover:border-[#0B6E63] hover:text-[#0B6E63]`}
+            className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
           >
             블로그
           </a>
@@ -89,7 +89,7 @@ export default function PortfolioHome() {
         {stats.map(({ value, desc }) => (
           <div key={value} className="flex flex-col gap-1.5">
             <div className="text-[28px] md:text-[30px] leading-tight font-bold">{value}</div>
-            <div className="text-sm leading-[1.5] text-[#4A4F57]">{desc}</div>
+            <div className="text-sm leading-[1.5] text-pf-muted">{desc}</div>
           </div>
         ))}
       </section>
@@ -97,19 +97,19 @@ export default function PortfolioHome() {
       {/* 경력 */}
       <section className="flex flex-col gap-7">
         <SectionHead id="career" label={careerIntro.label} title={careerIntro.title} />
-        <p className="m-0 text-base leading-[1.7] text-[#4A4F57] max-w-[760px]">{careerIntro.text}</p>
+        <p className="m-0 text-base leading-[1.7] text-pf-muted max-w-[760px]">{careerIntro.text}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {careers.map((c) => (
             <article key={c.title} className={`${CARD} p-6 flex flex-col gap-3`}>
-              <div className="text-[13px] font-semibold text-[#0B6E63]">{c.tag}</div>
+              <div className="text-[13px] font-semibold text-pf-accent">{c.tag}</div>
               <h3 className="m-0 text-xl leading-[1.35] font-bold">{c.title}</h3>
-              <p className="m-0 text-[15px] leading-[1.6] text-[#4A4F57]">
-                <b className="text-[#16181D]">문제</b> {c.problem}
+              <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
+                <b className="text-pf-ink">문제</b> {c.problem}
               </p>
-              <p className="m-0 text-[15px] leading-[1.6] text-[#4A4F57]">
-                <b className="text-[#16181D]">한 일</b> {c.action}
+              <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
+                <b className="text-pf-ink">한 일</b> {c.action}
               </p>
-              <p className="m-0 mt-auto text-[15px] leading-[1.6] bg-[#EEF5F3] rounded-lg px-3 py-2.5">
+              <p className="m-0 mt-auto text-[15px] leading-[1.6] bg-pf-result rounded-lg px-3 py-2.5">
                 <b>결과</b> {c.result}
               </p>
             </article>
@@ -123,16 +123,16 @@ export default function PortfolioHome() {
         <ol className={`${CARD} m-0 px-6 md:px-8 py-7 list-none flex flex-col gap-4`}>
           {rules.map((r, i) => (
             <li key={r.title} className="flex gap-4 items-baseline">
-              <span className="text-[15px] font-semibold text-[#0B6E63] min-w-[24px]">
+              <span className="text-[15px] font-semibold text-pf-accent min-w-[24px]">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="text-base leading-[1.6]">
-                <b>{r.title}</b> <span className="text-[#4A4F57]">{r.desc}</span>
+                <b>{r.title}</b> <span className="text-pf-muted">{r.desc}</span>
               </span>
             </li>
           ))}
         </ol>
-        <p className="m-0 text-[15px] leading-[1.7] text-[#4A4F57] max-w-[760px]">{rulesNote}</p>
+        <p className="m-0 text-[15px] leading-[1.7] text-pf-muted max-w-[760px]">{rulesNote}</p>
       </section>
 
       {/* 사이드 프로젝트 */}
@@ -145,7 +145,7 @@ export default function PortfolioHome() {
         </div>
         <Link
           to="/projects"
-          className="text-[15px] leading-[1.7] text-[#0B6E63] hover:text-[#084F47] underline underline-offset-4"
+          className="text-[15px] leading-[1.7] text-pf-accent hover:text-pf-accent-hover underline underline-offset-4"
         >
           {sideMore}
         </Link>
@@ -155,16 +155,16 @@ export default function PortfolioHome() {
       <section className="flex flex-col gap-7">
         <SectionHead id="stack" label={stackLabel} title={stackTitle} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className={`${CARD} p-6 flex flex-col gap-3 text-[15px] leading-[1.7] text-[#4A4F57]`}>
-            <h3 className="m-0 text-[17px] font-bold text-[#16181D]">기술</h3>
+          <div className={`${CARD} p-6 flex flex-col gap-3 text-[15px] leading-[1.7] text-pf-muted`}>
+            <h3 className="m-0 text-[17px] font-bold text-pf-ink">기술</h3>
             {stack.map(({ label, items }) => (
               <div key={label}>
-                <b className="text-[#16181D]">{label}</b> {items}
+                <b className="text-pf-ink">{label}</b> {items}
               </div>
             ))}
           </div>
-          <div className={`${CARD} p-6 flex flex-col gap-3 text-[15px] leading-[1.7] text-[#4A4F57]`}>
-            <h3 className="m-0 text-[17px] font-bold text-[#16181D]">학력과 자격</h3>
+          <div className={`${CARD} p-6 flex flex-col gap-3 text-[15px] leading-[1.7] text-pf-muted`}>
+            <h3 className="m-0 text-[17px] font-bold text-pf-ink">학력과 자격</h3>
             {education.map((line) => (
               <div key={line}>{line}</div>
             ))}
@@ -173,13 +173,13 @@ export default function PortfolioHome() {
       </section>
 
       {/* 미니앱 모음 */}
-      <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-7 py-6 bg-[#ECEFEA] rounded-xl">
-        <div className="text-[15px] leading-[1.6] text-[#4A4F57]">
-          <b className="text-[#16181D]">미니앱 모음</b> {miniApps.replace('{count}', miniAppCount)}
+      <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-7 py-6 bg-pf-band rounded-xl">
+        <div className="text-[15px] leading-[1.6] text-pf-muted">
+          <b className="text-pf-ink">미니앱 모음</b> {miniApps.replace('{count}', miniAppCount)}
         </div>
         <Link
           to="/apps"
-          className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-[#0B6E63] hover:text-[#084F47]"
+          className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-pf-accent hover:text-pf-accent-hover"
         >
           모두 보기
         </Link>
