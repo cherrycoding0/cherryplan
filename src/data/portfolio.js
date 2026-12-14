@@ -10,6 +10,7 @@ export const profile = {
     'AI와 함께 빠르게 구현하되 결정과 운영은 직접 책임집니다.',
   ],
   github: 'https://github.com/cherrycoding0',
+  linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
   email: '', // 비어 있으면 푸터에 이메일을 표시하지 않음
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
@@ -201,10 +202,25 @@ export const stack = [
 ]
 
 export const education = [
-  '한국방송통신대학교 컴퓨터과학과 학사',
-  '한양여자대학교 정보경영과 전문학사',
-  '정보처리산업기사, SQLD, ERP정보관리사(회계, 물류, 인사)',
+  '한국방송통신대학교 컴퓨터과학과 학사 (2023.02)',
+  '한양여자대학교 정보경영과 전문학사 (2016.02)',
+]
+
+export const licenses = [
+  '정보처리산업기사',
+  'SQLD',
+  'ERP정보관리사(회계, 물류, 인사)',
   '정보처리기사 필기 합격',
+]
+
+// 수료. url 이 있으면 이름에 링크. 홈에서는 Anthropic 과정을 한 줄로 묶어 표시
+export const certificates = [
+  { name: 'Google Analytics Individual Qualification', issuer: 'Google', date: '2026.02 (2027.02 만료)', url: '' },
+  { name: 'Claude Code in Action', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/iyb643a9mkrs' },
+  { name: 'Claude Code 101', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/xzy52i5mavvj' },
+  { name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/is798rxk68yo' },
+  { name: 'Introduction to Claude Cowork', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/zj68rjizu9wc' },
+  { name: 'Claude 101', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/4sggmzss489r' },
 ]
 
 // {count} 는 apps.js 의 연습용 앱 개수로 바뀜

@@ -21,12 +21,39 @@ import {
   stackTitle,
   stack,
   education,
+  licenses,
+  certificates,
   miniApps,
 } from '../data/portfolio'
 import ProjectCard from '../components/portfolio/ProjectCard'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 
 const BTN = 'inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] transition-colors'
+
+const anthropicCerts = certificates.filter((c) => c.issuer === 'Anthropic')
+const otherCerts = certificates.filter((c) => c.issuer !== 'Anthropic')
+
+// ['2026.03', '2026.04'] → '2026.03 ~ 04' (연도가 다르면 '2025.12 ~ 2026.01')
+function monthRange(list) {
+  const dates = list.map((c) => c.date.slice(0, 7)).sort()
+  const [first, last] = [dates[0], dates[dates.length - 1]]
+  if (first === last) return first
+  return first.slice(0, 4) === last.slice(0, 4) ? `${first} ~ ${last.slice(5)}` : `${first} ~ ${last}`
+}
+
+function CertName({ cert }) {
+  if (!cert.url) return <span className="text-pf-ink">{cert.name}</span>
+  return (
+    <a
+      href={cert.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2"
+    >
+      {cert.name}
+    </a>
+  )
+}
 
 export default function PortfolioHome() {
   const location = useLocation()
@@ -76,6 +103,14 @@ export default function PortfolioHome() {
             className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
           >
             GitHub
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
+          >
+            LinkedIn
           </a>
         </div>
       </section>
@@ -183,11 +218,37 @@ export default function PortfolioHome() {
               </div>
             ))}
           </div>
-          <div className={`${CARD} p-6 flex flex-col gap-3 text-[15px] leading-[1.7] text-pf-muted`}>
-            <h3 className="m-0 text-[17px] font-bold text-pf-ink">학력과 자격</h3>
-            {education.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
+          <div className={`${CARD} p-6 flex flex-col gap-6 text-[15px] leading-[1.7] text-pf-muted`}>
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 text-[17px] font-bold text-pf-ink">학력</h3>
+              {education.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 text-[17px] font-bold text-pf-ink">자격</h3>
+              {licenses.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 text-[17px] font-bold text-pf-ink">수료</h3>
+              {otherCerts.map((c) => (
+                <div key={c.name}>
+                  <CertName cert={c} /> <span className="text-sm">· {c.issuer} · {c.date}</span>
+                </div>
+              ))}
+              {anthropicCerts.length > 0 && (
+                <div>
+                  Anthropic 교육 과정 {anthropicCerts.length}개 수료 ({monthRange(anthropicCerts)})
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
+                    {anthropicCerts.map((c) => (
+                      <CertName key={c.name} cert={c} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
