@@ -179,6 +179,17 @@ export const sideProjects = [
 // 홈의 "더 보기" 줄 (/projects 로 가는 링크)
 export const sideMore = '더 보기: 생일 축하 페이지(실시간 롤링페이퍼), 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
 
+export const postsLabel = '쓴 글'
+export const postsTitle = '작업하며 정리한 글'
+
+// url 이 빈 항목은 화면에 표시하지 않음. 전부 비어 있으면 "쓴 글" 섹션 자체가 숨겨짐
+export const posts = [
+  { title: 'Claude API로 유튜브 쇼츠 자동화 파이프라인 만들기', url: '' },
+  { title: '7년차 개발자의 첫 바이브코딩 경험담', url: '' },
+  { title: '2026년 프론트엔드 개발자의 직무가 바뀌고 있어', url: '' },
+  { title: 'Claude Cowork에 Figma MCP 연결해서 카드뉴스 만들기', url: '' },
+]
+
 export const stackLabel = '기술과 자격'
 export const stackTitle = '쓰는 기술, 학력, 자격'
 

@@ -14,6 +14,9 @@ import {
   sideTitle,
   sideProjects,
   sideMore,
+  postsLabel,
+  postsTitle,
+  posts,
   stackLabel,
   stackTitle,
   stack,
@@ -29,6 +32,7 @@ export default function PortfolioHome() {
   const location = useLocation()
   const hasResume = useFileExists(profile.resume, 'pdf')
   const featured = sideProjects.filter((p) => p.featured)
+  const visiblePosts = posts.filter((p) => p.url)
   const miniAppCount = apps.filter((a) => !a.external && !a.showcase).length
 
   // /apps 등에서 /#career 로 들어오면 해당 섹션으로 이동
@@ -72,14 +76,6 @@ export default function PortfolioHome() {
             className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
           >
             GitHub
-          </a>
-          <a
-            href={profile.blog}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
-          >
-            블로그
           </a>
         </div>
       </section>
@@ -150,6 +146,30 @@ export default function PortfolioHome() {
           {sideMore}
         </Link>
       </section>
+
+      {/* 쓴 글: url 이 있는 글만, 하나도 없으면 섹션 숨김 */}
+      {visiblePosts.length > 0 && (
+        <section className="flex flex-col gap-7">
+          <SectionHead id="posts" label={postsLabel} title={postsTitle} />
+          <ul className={`${CARD} m-0 px-6 md:px-8 py-2 list-none flex flex-col divide-y divide-pf-line`}>
+            {visiblePosts.map((post) => (
+              <li key={post.url}>
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-4 min-h-[56px] py-3 text-base leading-[1.5] text-pf-ink hover:text-pf-accent transition-colors"
+                >
+                  <span>{post.title}</span>
+                  <span className="shrink-0 text-sm font-semibold text-pf-accent" aria-hidden="true">
+                    읽기
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* 기술과 자격 */}
       <section className="flex flex-col gap-7">
