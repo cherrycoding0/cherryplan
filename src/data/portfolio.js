@@ -43,7 +43,16 @@ export const heroScript = [
 // AI 창 질문 영역의 추천 질문 (ASK_ENABLED 가 true 일 때만 보임)
 export const askSuggestions = ['가장 큰 프로젝트는?', 'AI를 어떻게 써요?', '백엔드 경험은?']
 
-// 숫자 줄: value 앞쪽 숫자가 0 부터 카운트업
+// 메인 Built with 줄 (도구 이름만, 로고 없음)
+export const builtWith = {
+  ai: ['Claude Code', 'Claude', 'Claude API', 'Gemini API'],
+  ship: ['GitHub Actions', 'Supabase', 'Netlify', 'Vercel'],
+}
+
+// Ask Julie 근거용 문장 (화면 표시 없음)
+export const aiTools = 'ChatGPT 등 여러 AI 도구를 비교해 써 보고, 기획과 개발은 Claude를 주력으로 씁니다.'
+
+// 숫자 데이터 (홈 화면에서는 빠짐. Ask Julie 근거로 남겨 둠)
 export const stats = [
   { value: '17만 명', desc: '유형 테스트 누적 사용자' },
   { value: '9개', desc: '미니앱 7일 제작' },
