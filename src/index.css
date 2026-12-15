@@ -175,6 +175,38 @@ body {
   animation: pf-heart 0.9s ease-out both;
 }
 
+/* 포트폴리오 배경 모눈 (GridBackdrop): #FBF9FA + 연분홍 선 1px, 칸 28px.
+   화면보다 한 칸 큰 고정 레이어를 30초에 한 칸 대각선으로 이동 → 끝이 처음과 같은 무늬라 이음매 없이 반복 */
+.pf-grid {
+  position: fixed;
+  top: -28px;
+  left: -28px;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #FBF9FA;
+  background-image:
+    linear-gradient(rgba(255, 107, 138, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 138, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: pf-grid-flow 30s linear infinite;
+  will-change: transform;
+}
+@keyframes pf-grid-flow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(28px, 28px, 0); }
+}
+
+/* About 픽셀 낙서 (PixelDoodles): 위아래 10px + 6도 둥둥. 주기·시작은 인라인 style 로 각각 다르게 */
+@keyframes pf-doodle {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+.pf-doodle {
+  animation: pf-doodle var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-reveal,
   .pf-reveal.is-in {
@@ -189,6 +221,8 @@ body {
   .pf-bubble-in,
   .pf-panel-in,
   .pf-hop,
+  .pf-grid,
+  .pf-doodle,
   .pf-pop-group.is-in .pf-pop {
     animation: none;
   }

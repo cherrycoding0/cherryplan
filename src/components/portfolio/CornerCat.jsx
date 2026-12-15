@@ -4,6 +4,7 @@ import { profile } from '../../data/portfolio'
 import CatAvatar from './CatAvatar'
 import AskArea from './AskJulie'
 import { HERO_AI_ID } from './HeroAiWindow'
+import { usePomodoroContext } from '../../context/PomodoroContext'
 
 // 화면 오른쪽 아래 구석 치즈냥 버튼. 메인 AI 창이 화면 위로 지나가면 통통 튀어나온다.
 // 누르면 Ask Julie 작은 창(PC: 버튼 위 / 768px 미만: 아래에서 올라오는 시트). 질문·남은 횟수는 메인 창과 공유
@@ -34,6 +35,38 @@ function useBubbleCycle(start) {
   return index
 }
 
+// 전역 포모도로 플로팅(App.jsx, data-pomodoro-float)이 보이면 그 위로 12px 띄워 쌓을 bottom(px). 안 보이면 null
+const STACK_GAP = 12
+function usePomodoroStackBottom() {
+  const { isActive } = usePomodoroContext()
+  const [bottom, setBottom] = useState(null)
+  useEffect(() => {
+    if (!isActive) {
+      setBottom(null)
+      return undefined
+    }
+    let el = null
+    const measure = () => {
+      el = el || document.querySelector('[data-pomodoro-float]')
+      if (!el) return setBottom(null)
+      setBottom(Math.round(window.innerHeight - el.getBoundingClientRect().top + STACK_GAP))
+    }
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(measure) : null
+    // 포모도로 버튼은 같은 렌더에서 막 생기므로 한 박자 뒤에 잰다
+    const t = setTimeout(() => {
+      measure()
+      if (el) ro?.observe(el)
+    }, 0)
+    window.addEventListener('resize', measure)
+    return () => {
+      clearTimeout(t)
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [isActive])
+  return bottom
+}
+
 export default function CornerCat() {
   const [pastHero, setPastHero] = useState(false)
   const [open, setOpen] = useState(false)
@@ -43,6 +76,7 @@ export default function CornerCat() {
   const wasOpen = useRef(false)
   const shown = pastHero || open
   const bubble = useBubbleCycle(shown)
+  const stackBottom = usePomodoroStackBottom()
 
   // 메인 AI 창이 화면에 보이면 숨김, 화면 위로 지나가면 등장
   useEffect(() => {
@@ -80,12 +114,14 @@ export default function CornerCat() {
         <>
           {/* 768px 미만: 뒤를 살짝 어둡게, 누르면 닫힘 */}
           <div className="md:hidden fixed inset-0 z-40 bg-pf-ink/40" aria-hidden="true" onClick={() => setOpen(false)} />
+          {/* 포모도로 위로 올라갔으면 창도 버튼(64px) + 16px 위로 (--panel-bottom) */}
           <div
             ref={panelRef}
             id="corner-ask-julie"
             role="dialog"
             aria-label="Ask Julie"
-            className="pf-panel-in fixed z-50 inset-x-0 bottom-0 max-h-[85vh] rounded-t-[20px] md:inset-x-auto md:right-6 md:bottom-[104px] md:w-[380px] md:max-h-[calc(100vh-128px)] md:rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.55)] flex flex-col overflow-hidden"
+            style={stackBottom != null ? { '--panel-bottom': `${stackBottom + 64 + 16}px` } : undefined}
+            className="pf-panel-in fixed z-50 inset-x-0 bottom-0 max-h-[85vh] rounded-t-[20px] md:inset-x-auto md:right-6 md:bottom-[var(--panel-bottom,104px)] md:w-[380px] md:max-h-[calc(100vh-128px)] md:rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.55)] flex flex-col overflow-hidden"
           >
             <div className="flex items-center gap-2.5 pl-4 pr-1 h-12 border-b border-white/10 shrink-0">
               <CatAvatar variant="head" size={24} decorative />
@@ -111,6 +147,7 @@ export default function CornerCat() {
 
       <div
         className={`pf-corner-cat fixed z-40 right-4 bottom-4 md:right-6 md:bottom-6 ${shown ? '' : 'is-hidden'}`}
+        style={stackBottom != null ? { bottom: stackBottom } : undefined}
         aria-hidden={!shown}
       >
         {current &&

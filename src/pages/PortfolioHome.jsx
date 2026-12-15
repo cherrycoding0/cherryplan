@@ -24,6 +24,7 @@ import SkillsSection from '../components/portfolio/SkillsSection'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 import { Reveal } from '../components/portfolio/motion'
 import PetCat from '../components/portfolio/PetCat'
+import PixelDoodles from '../components/portfolio/PixelDoodles'
 import CornerCat from '../components/portfolio/CornerCat'
 import HeroAiWindow, { ASK_ENABLED } from '../components/portfolio/HeroAiWindow'
 
@@ -53,7 +54,7 @@ export default function PortfolioHome() {
   return (
     <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-[152px] md:pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink max-md:break-keep">
       {/* 01 / About. 넓은 화면(761px~)은 2단: 왼쪽 소개, 오른쪽 AI 창. 760px 이하는 소개 아래로 */}
-      <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
+      <Reveal className="relative grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
           <SectionHead id={sections.about.id} label={sections.about.label} />
           {/* 캐릭터(PC 72px, 768px 미만 56px) + 이름 줄, 세로 가운데 */}
@@ -93,6 +94,8 @@ export default function PortfolioHome() {
           </div>
         </div>
         <HeroAiWindow />
+        {/* 가장자리 픽셀 낙서 (PC 6개, 768px 미만 3개) */}
+        <PixelDoodles />
       </Reveal>
 
       {/* Built with: 위아래 얇은 선 사이 한 줄 */}

@@ -14,10 +14,10 @@ export default function CareerSection() {
     <Reveal className="flex flex-col gap-7">
       <SectionHead id={sections.career.id} label={sections.career.label} title={careerIntro.title} />
 
-      <ol className="relative m-0 p-0 list-none flex flex-col gap-6 pl-7 max-w-[760px]">
+      <PopGroup as="ol" className="relative m-0 p-0 list-none flex flex-col gap-6 pl-7 max-w-[760px]">
         <span className="absolute left-[7px] top-2 bottom-2 w-px bg-pf-line-strong" aria-hidden="true" />
         {careerTimeline.map((t, i) => (
-          <li key={t.date + t.title} className="relative flex flex-col gap-1">
+          <li key={t.date + t.title} style={{ '--i': i }} className="pf-pop relative flex flex-col gap-1">
             <span
               className="absolute -left-7 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-pf-bg bg-pf-accent"
               style={{ opacity: dotOpacity(i, careerTimeline.length) }}
@@ -28,7 +28,7 @@ export default function CareerSection() {
             <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">{t.desc}</p>
           </li>
         ))}
-      </ol>
+      </PopGroup>
 
       <div className="flex flex-col gap-2 max-w-[760px] mt-4">
         <h3 className="m-0 text-[20px] font-bold text-pf-ink">{careerCardsTitle}</h3>

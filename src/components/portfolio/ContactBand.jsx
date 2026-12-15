@@ -1,6 +1,7 @@
 import { profile, sections } from '../../data/portfolio'
 import { copyEmail } from './copyEmail'
 import { Reveal } from './motion'
+import { Squiggle } from './ui'
 
 // 버튼 2개([복사] GitHub): 768px 미만은 같은 폭 2칸 한 줄 (메인 버튼과 같은 모양)
 const PILL =
@@ -19,7 +20,12 @@ export default function ContactBand() {
         {/* 남색 위 작은 글씨는 연분홍(pf-band)으로 대비 확보 */}
         <div className="text-[13px] font-semibold tracking-[0.04em] text-pf-band">{sections.contact.label}</div>
         {/* 메일 주소는 한 덩어리로 (중간에서 줄바꿈 안 함) */}
-        {profile.email && <h2 className="m-0 text-[16px] md:text-[20px] leading-[1.4] font-bold whitespace-nowrap">{profile.email}</h2>}
+        {profile.email && (
+          <>
+            <h2 className="m-0 text-[16px] md:text-[20px] leading-[1.4] font-bold whitespace-nowrap">{profile.email}</h2>
+            <Squiggle />
+          </>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-2 md:flex md:gap-3 md:shrink-0">
         {profile.email && (
