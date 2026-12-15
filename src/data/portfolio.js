@@ -21,10 +21,10 @@ export const profile = {
 export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contactSubject)}`
 
 export const stats = [
-  { value: '1개월', desc: '신규 기능을 기획서 분석부터 운영 배포까지 단독으로 완료한 기간' },
-  { value: '약 3초, 중복 0건', desc: '선착순 쿠폰이 회차마다 마감된 시간과 중복 발급 건수' },
-  { value: '171건', desc: '2년 3개월간 처리한 개발 요청. 그중 기능 개발 54건' },
-  { value: '1일', desc: '로그인 토큰 갱신 오류의 원인 분석부터 운영 반영까지' },
+  { value: '13만 명', desc: '유형 테스트 참여' },
+  { value: '9개', desc: '미니앱 7일 제작' },
+  { value: '3개월', desc: '백엔드 전환 후 신규 기능 3건' },
+  { value: '7년 차', desc: '프론트엔드에서 풀스택으로' },
 ]
 
 export const careerIntro = {
