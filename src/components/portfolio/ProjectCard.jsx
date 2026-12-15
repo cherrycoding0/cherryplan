@@ -37,7 +37,8 @@ export default function ProjectCard({ project }) {
 
 // 카드 본문(이름·배지·설명·결정/AI 줄·설계·기술·링크). 홈 벤토 카드와 /projects 카드 공용
 // extraBadges: 이름 옆에 더 붙일 배지, detailArrow: '자세히 보기 →' 처럼 화살표 붙이기
-export function ProjectInfo({ project, extraBadges = [], detailArrow = false, className = 'px-6 pt-5 pb-6' }) {
+// compact: 768px 미만에서 설계 문장과 기술 목록 줄을 숨김 (홈 벤토 큰 카드)
+export function ProjectInfo({ project, extraBadges = [], detailArrow = false, compact = false, className = 'px-6 pt-5 pb-6' }) {
   const { id, name, badge, description, ai, me, design, stack, demo, repo, blog } = project
   const links = [
     demo && { href: demo, label: '사이트' },
@@ -74,8 +75,8 @@ export function ProjectInfo({ project, extraBadges = [], detailArrow = false, cl
           )}
         </dl>
       )}
-      {design && <p className="m-0 text-sm leading-[1.6] text-pf-ink">{design}</p>}
-      {stack && <div className="text-[13px] text-pf-muted">{stack}</div>}
+      {design && <p className={`m-0 text-sm leading-[1.6] text-pf-ink ${compact ? 'max-md:hidden' : ''}`}>{design}</p>}
+      {stack && <div className={`text-[13px] text-pf-muted ${compact ? 'max-md:hidden' : ''}`}>{stack}</div>}
       {(links.length > 0 || hasDetail) && (
         <div className="flex flex-wrap gap-x-5 mt-auto pt-1 text-sm font-semibold">
           {hasDetail && (

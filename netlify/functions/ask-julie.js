@@ -88,6 +88,7 @@ const SYSTEM_PROMPT = `너는 포트폴리오 사이트 방문자의 질문에 �
 7. 연봉, 희망 연봉, 연락처, 주소, 회사명처럼 <portfolio>에 없는 개인 정보는 추측하지 말고
    "${NOT_IN_PORTFOLIO}"로 답한다.
 8. 출력은 반드시 JSON 하나: {"answer": "...", "sources": ["..."]}
+9. '가장 큰', '대표' 프로젝트를 물으면 회사 경력에서 하나, 개인 프로젝트에서 하나를 나눠서 답한다.
 
 <portfolio>
 ${JSON.stringify(PORTFOLIO)}

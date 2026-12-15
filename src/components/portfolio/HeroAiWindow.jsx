@@ -8,8 +8,10 @@ import { copyEmail } from './copyEmail'
 export const ASK_ENABLED = true
 const ASK_URL = '/.netlify/functions/ask-julie'
 
-const STEP_MS = 1100 // 줄 간격
-const FIRST_MS = 400 // 첫 줄까지
+const START_DELAY_MS = 1000 // 창이 60% 보인 뒤 기다리는 시간
+const REPLAY_DELAY_MS = 300 // 다시 재생 누른 뒤
+const CHAR_MS = 30 // "AI" 줄 글자당
+const LINE_GAP_MS = 600 // 줄 사이 쉼
 const ASK_MAX = 200
 const ASK_DAILY = 10
 
@@ -37,6 +39,12 @@ function AskArea({ visible }) {
   const [remaining, setRemaining] = useState(ASK_DAILY)
   const [pending, setPending] = useState(false)
   const [answer, setAnswer] = useState(null) // { q, a, sources, error }
+  // 768px 미만: 처음엔 "Julie에게 질문하기" 버튼만. 누르면 펼치고 입력창에 커서
+  const [open, setOpen] = useState(false)
+  const inputRef = useRef(null)
+  useEffect(() => {
+    if (open) inputRef.current?.focus()
+  }, [open])
 
   // 켜짐 여부와 오늘 남은 횟수 (Gemini 호출 없음)
   useEffect(() => {
@@ -100,7 +108,18 @@ function AskArea({ visible }) {
 
   return (
     // 재생 중에도 자리를 미리 잡아 두어(visibility) 끝날 때 아래 화면이 밀리지 않게 함
-    <div className={`mt-5 pt-5 border-t border-white/15 flex flex-col gap-3 ${visible ? '' : 'invisible'}`} aria-hidden={!visible}>
+    <div className={`mt-5 pt-5 border-t border-white/15 ${visible ? '' : 'invisible'}`} aria-hidden={!visible}>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded="false"
+          className="md:hidden w-full min-h-[44px] px-4 rounded-full border border-pf-accent bg-transparent text-[15px] font-semibold text-white hover:bg-white/5 cursor-pointer"
+        >
+          Julie에게 질문하기
+        </button>
+      )}
+      <div className={`flex flex-col gap-3 ${open ? '' : 'max-md:hidden'}`}>
       <p className="m-0 text-[15px] font-semibold text-white">이제 Julie에 대해 물어보세요</p>
       <div className="flex flex-wrap gap-2">
         {askSuggestions.map((q) => (
@@ -123,6 +142,7 @@ function AskArea({ visible }) {
         }}
       >
         <input
+          ref={inputRef}
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, ASK_MAX))}
@@ -144,7 +164,7 @@ function AskArea({ visible }) {
         </button>
       </form>
       <p className="m-0 text-xs leading-[1.5] text-[#A0A3B1] break-keep">
-        질문 내용은 답변 개선을 위해 30일간 보관 후 삭제됩니다. 개인정보는 입력하지 마세요.
+        질문은 답변 생성을 위해 Google Gemini로 전달되고, 답변 개선을 위해 30일간 보관 후 삭제됩니다. 개인정보는 입력하지 마세요.
       </p>
       <div className="flex justify-between gap-3 text-xs text-[#A0A3B1]">
         <span className="break-keep">AI가 포폴 내용만 근거로 요약한 답변입니다</span>
@@ -159,9 +179,10 @@ function AskArea({ visible }) {
             <button
               type="button"
               onClick={copyEmail}
+              aria-label="메일 주소 복사"
               className="self-start min-h-[44px] px-4 rounded-full bg-white text-pf-ink text-sm font-semibold border-0 cursor-pointer hover:bg-[#FFE4EC]"
             >
-              메일 주소 복사
+              복사
             </button>
           </div>
         )}
@@ -195,34 +216,59 @@ function AskArea({ visible }) {
           </div>
         )}
       </div>
+      </div>
     </div>
   )
 }
 
+// 재생 일정: "나" 줄은 한 번에, "AI" 줄은 한 글자씩. [시각, 줄, 글자 수] 목록
+function buildSchedule(lines, startMs) {
+  const steps = []
+  let t = startMs
+  lines.forEach((line, i) => {
+    const len = line.text.length
+    if (line.who === 'AI') {
+      for (let c = 1; c <= len; c++) steps.push([t + (c - 1) * CHAR_MS, i, c])
+      t += len * CHAR_MS
+    } else {
+      steps.push([t, i, len])
+    }
+    t += LINE_GAP_MS
+  })
+  steps.push([t - LINE_GAP_MS, lines.length, 0]) // 끝
+  return steps
+}
+
 export default function HeroAiWindow() {
   const total = heroScript.length
-  const [count, setCount] = useState(() => (prefersReducedMotion() ? total : 0))
+  const done = { line: total, chars: 0 }
+  // pos: line 앞의 줄은 다 보이고, line 줄은 chars 글자까지 보임
+  const [pos, setPos] = useState(() => (prefersReducedMotion() ? done : { line: 0, chars: 0 }))
   const [run, setRun] = useState(0) // 다시 재생할 때마다 +1
   const timers = useRef([])
-  // 창이 화면에 30% 이상 보일 때 처음 한 번 재생 시작
-  const [winRef, seen] = useInViewOnce({ threshold: 0.3 })
+  // 창이 화면에 60% 이상 보이면 1초 뒤 처음 한 번 재생 시작
+  const [winRef, seen] = useInViewOnce({ threshold: 0.6 })
 
   useEffect(() => {
     timers.current.forEach(clearTimeout)
     timers.current = []
     if (prefersReducedMotion()) {
-      setCount(total)
+      setPos(done)
       return
     }
     if (!seen) return
-    setCount(0)
-    for (let i = 1; i <= total; i++) {
-      timers.current.push(setTimeout(() => setCount(i), FIRST_MS + (i - 1) * STEP_MS))
+    setPos({ line: 0, chars: 0 })
+    const steps = buildSchedule(heroScript, run === 0 ? START_DELAY_MS : REPLAY_DELAY_MS)
+    for (const [at, line, chars] of steps) {
+      timers.current.push(setTimeout(() => setPos({ line, chars }), at))
     }
     return () => timers.current.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run, total, seen])
 
-  const playing = count < total
+  const playing = pos.line < total
+  // 커서: 지금 쓰는 줄 끝 (아직 글자가 없으면 바로 앞 줄 끝, 첫 줄 전이면 첫 줄 앞)
+  const cursorLine = pos.chars > 0 || pos.line === 0 ? pos.line : pos.line - 1
 
   return (
     <div ref={winRef} className="w-full rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.45)] overflow-hidden">
@@ -245,18 +291,33 @@ export default function HeroAiWindow() {
 
       <div className="px-5 pt-4 pb-6">
         <p className="m-0 mb-4 text-xs text-[#A0A3B1]">실제 작업 기록을 재구성한 장면</p>
-        {/* 4줄 자리를 모두 그려 두고 아직 안 나온 줄은 숨김 → 재생 중 높이 고정 */}
-        <ol className="m-0 p-0 list-none flex flex-col gap-3 pf-mono text-[14px] leading-[1.6]" aria-live="off">
+        {/* 화면 읽기용: 전체 대화를 한 번에 */}
+        <ol className="sr-only">
+          {heroScript.map((line, i) => (
+            <li key={i}>
+              {line.who}: {line.text}
+            </li>
+          ))}
+        </ol>
+        {/* 4줄 전체 글자를 투명하게 깔아 자리를 잡고, 그 위에 지금까지 쓴 글자만 겹침 → 재생 중 높이 고정 */}
+        <ol className="m-0 p-0 list-none flex flex-col gap-3 pf-mono text-[14px] leading-[1.6]" aria-hidden="true">
           {heroScript.map((line, i) => {
-            const shown = i < count
+            const chars = i < pos.line ? line.text.length : i === pos.line ? pos.chars : 0
+            const started = chars > 0
+            const cursor = playing && i === cursorLine
             return (
               <li key={i} className="relative flex gap-3">
-                {!shown && playing && i === count && (
-                  <span className="pf-blink absolute left-0 top-[3px] w-2 h-[18px] bg-[#FF8FA8]" aria-hidden="true" />
-                )}
-                <span className={`flex gap-3 ${shown ? 'pf-line-in' : 'invisible'}`}>
-                  <span className={`shrink-0 w-6 font-bold ${WHO_COLOR[line.who] || 'text-[#E4E4EC]'}`}>{line.who}</span>
-                  <span className="text-[#E4E4EC] break-keep">{line.text}</span>
+                <span className={`shrink-0 w-6 font-bold ${WHO_COLOR[line.who] || 'text-[#E4E4EC]'} ${started ? '' : 'invisible'}`}>
+                  {line.who}
+                </span>
+                <span className="relative flex-1 min-w-0 break-keep">
+                  <span className="invisible">{line.text}</span>
+                  <span className="absolute inset-0 text-[#E4E4EC]">
+                    {line.text.slice(0, chars)}
+                    {cursor && (
+                      <span className="pf-blink inline-block align-[-3px] w-2 h-[18px] ml-0.5 bg-[#FF8FA8]" />
+                    )}
+                  </span>
                 </span>
               </li>
             )

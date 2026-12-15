@@ -60,6 +60,29 @@ function CertName({ cert }) {
   )
 }
 
+// 수료 목록 (넓은 화면은 펼친 그대로, 768px 미만은 접어 둔 안에서 같은 목록)
+function CertList() {
+  return (
+    <>
+      {otherCerts.map((c) => (
+        <div key={c.name}>
+          <CertName cert={c} /> <span className="text-sm">· {c.issuer} · {c.date}</span>
+        </div>
+      ))}
+      {anthropicCerts.length > 0 && (
+        <div>
+          Anthropic 교육 과정 {anthropicCerts.length}개 수료 ({monthRange(anthropicCerts)})
+          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
+            {anthropicCerts.map((c) => (
+              <CertName key={c.name} cert={c} />
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
 export default function PortfolioHome() {
   const location = useLocation()
   const hasResume = useFileExists(profile.resume, 'pdf')
@@ -77,7 +100,7 @@ export default function PortfolioHome() {
   }, [location.hash])
 
   return (
-    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-[88px] text-pf-ink">
+    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink max-md:break-keep">
       {/* 01 / About. 넓은 화면(761px~)은 2단: 왼쪽 소개, 오른쪽 AI 창. 760px 이하는 소개 아래로 */}
       <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
@@ -85,7 +108,7 @@ export default function PortfolioHome() {
           <p className="m-0 -mt-3 text-[17px]">
             <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted">{aboutLine}</span>
           </p>
-          <h1 className="m-0 text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
+          <h1 className="m-0 text-[28px] md:text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
             {profile.headline}
           </h1>
           <p className="m-0 text-base md:text-lg leading-[1.7] text-pf-muted max-w-[720px]">
@@ -180,40 +203,54 @@ export default function PortfolioHome() {
             <h3 className="m-0 text-[17px] font-bold text-pf-ink">기술</h3>
             {stack.map(({ label, items }) => (
               <div key={label}>
-                <b className="text-pf-ink">{label}</b> {items}
+                {/* 768px 이상: 한 줄 글 / 미만: 작은 꼬리표 줄바꿈 */}
+                <div className="hidden md:block">
+                  <b className="text-pf-ink">{label}</b> {items}
+                </div>
+                <div className="md:hidden flex flex-wrap items-center gap-1.5">
+                  <b className="text-sm text-pf-ink mr-1">{label}</b>
+                  <ul className="contents">
+                    {items.split(', ').map((it) => (
+                      <li key={it} className="px-2.5 py-1 rounded-full bg-pf-bg border border-pf-line text-[13px] leading-[1.4] text-pf-ink">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
-          <div className={`${CARD} p-6 flex flex-col gap-6 text-[15px] leading-[1.7] text-pf-muted`}>
-            <div className="flex flex-col gap-2">
+          <div className={`${CARD} p-6 flex flex-col gap-4 md:gap-6 text-[14px] leading-[1.5] md:text-[15px] md:leading-[1.7] text-pf-muted`}>
+            <div className="flex flex-col gap-1 md:gap-2">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">학력</h3>
               {education.map((line) => (
                 <div key={line}>{line}</div>
               ))}
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1 md:gap-2">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">자격</h3>
               {licenses.map((line) => (
                 <div key={line}>{line}</div>
               ))}
             </div>
             <div id="certs" className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
+              {/* 768px 이상: 펼친 그대로 */}
+              <div className="hidden md:flex flex-col gap-2">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">수료</h3>
-              {otherCerts.map((c) => (
-                <div key={c.name}>
-                  <CertName cert={c} /> <span className="text-sm">· {c.issuer} · {c.date}</span>
+              <CertList />
+              </div>
+              {/* 768px 미만: 접어 둠 */}
+              <details className="md:hidden group">
+                <summary className="flex items-center gap-1.5 min-h-[44px] text-[17px] font-bold text-pf-ink cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  수료 {certificates.length}개 보기
+                  <span className="text-pf-accent transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true">
+                    ▾
+                  </span>
+                </summary>
+                <div className="flex flex-col gap-2 pt-1">
+                  <CertList />
                 </div>
-              ))}
-              {anthropicCerts.length > 0 && (
-                <div>
-                  Anthropic 교육 과정 {anthropicCerts.length}개 수료 ({monthRange(anthropicCerts)})
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
-                    {anthropicCerts.map((c) => (
-                      <CertName key={c.name} cert={c} />
-                    ))}
-                  </div>
-                </div>
-              )}
+              </details>
             </div>
           </div>
         </div>

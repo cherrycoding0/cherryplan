@@ -3,11 +3,12 @@ import { bento, sideProjects } from '../../data/portfolio'
 import { CARD } from './ui'
 import { ProjectInfo } from './ProjectCard'
 
-// 홈 03 / Projects 벤토 그리드. 3열, 760px 이하 1열. 배치는 portfolio.js 의 bento
+// 홈 03 / Projects 벤토 그리드. 768px 이상 3열.
+// 768px 미만: 큰 카드(hero, tall)는 세로로, 나머지는 가로로 넘기는 카드 줄. 배치는 portfolio.js 의 bento
 const SIZE = {
-  hero: 'min-[761px]:col-span-2 min-[761px]:row-span-2',
-  tall: 'min-[761px]:row-span-2',
-  wide: 'min-[761px]:col-span-3',
+  hero: 'md:col-span-2 md:row-span-2',
+  tall: 'md:row-span-2',
+  wide: 'md:col-span-3',
 }
 
 const HOVER =
@@ -47,9 +48,22 @@ function BrowserFrame({ project }) {
   )
 }
 
+const isBig = (cfg) => cfg.size === 'hero' || cfg.size === 'tall'
+
+// 운영 중 띠 (티켓)
+function LiveBand({ text }) {
+  return (
+    <div className="flex items-center gap-2 px-6 py-2.5 bg-[#E8F5E9] text-[13px] font-semibold text-[#1B5E20]">
+      <span className="pf-pulse w-2 h-2 rounded-full bg-[#2E7D32]" aria-hidden="true" />
+      {text}
+    </div>
+  )
+}
+
 function BentoCard({ project, cfg }) {
   const size = cfg.size
-  const wrap = `${CARD} ${HOVER} overflow-hidden flex ${SIZE[size] || ''}`
+  // 큰 카드가 아니면 768px 미만에서는 숨기고 아래 가로 카드 줄로 보여 줌
+  const wrap = `${CARD} ${HOVER} overflow-hidden flex ${SIZE[size] || ''} ${isBig(cfg) ? '' : 'max-md:hidden'}`
 
   if (size === 'wide') {
     return (
@@ -64,12 +78,7 @@ function BentoCard({ project, cfg }) {
     <article className={`${wrap} flex-col`}>
       {size === 'hero' ? <BrowserFrame project={project} /> : <Shot project={project} />}
 
-      {cfg.live && (
-        <div className="flex items-center gap-2 px-6 py-2.5 bg-[#E8F5E9] text-[13px] font-semibold text-[#1B5E20]">
-          <span className="pf-pulse w-2 h-2 rounded-full bg-[#2E7D32]" aria-hidden="true" />
-          {cfg.live}
-        </div>
-      )}
+      {cfg.live && <LiveBand text={cfg.live} />}
 
       {cfg.metric && (
         <div className="px-6 pt-5 flex flex-col gap-1">
@@ -78,20 +87,71 @@ function BentoCard({ project, cfg }) {
         </div>
       )}
 
-      <ProjectInfo project={project} extraBadges={cfg.tags} detailArrow={size === 'hero'} />
+      <ProjectInfo project={project} extraBadges={cfg.tags} detailArrow={size === 'hero'} compact={isBig(cfg)} />
     </article>
+  )
+}
+
+// 768px 미만 가로 카드: 이미지, 제목, 한 줄 설명, 링크만
+function SwipeCard({ project, cfg }) {
+  const links = [
+    project.demo && { href: project.demo, label: '사이트' },
+    project.repo && { href: project.repo, label: 'GitHub' },
+    project.blog && { href: project.blog, label: '제작기' },
+  ].filter(Boolean)
+  return (
+    <li className={`${CARD} w-[80vw] shrink-0 snap-start overflow-hidden flex flex-col`}>
+      <Shot project={project} />
+      {cfg.live && <LiveBand text={cfg.live} />}
+      <div className="px-5 pt-4 pb-3 flex flex-col gap-1.5 flex-1">
+        <h3 className="m-0 text-[17px] font-bold text-pf-ink">{project.name}</h3>
+        <p className="m-0 text-sm leading-[1.6] text-pf-muted line-clamp-1">{project.description}</p>
+        {links.length > 0 && (
+          <div className="flex gap-x-5 mt-auto text-sm font-semibold">
+            {links.map(({ href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 text-pf-accent hover:text-pf-accent-hover"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </li>
   )
 }
 
 export default function BentoProjects() {
   const byId = Object.fromEntries(sideProjects.map((p) => [p.id, p]))
   const items = bento.filter((b) => byId[b.id])
+  const small = items.filter((cfg) => !isBig(cfg))
 
   return (
-    <div className="grid grid-cols-1 min-[761px]:grid-cols-3 gap-5 min-[761px]:grid-flow-dense">
-      {items.map((cfg) => (
-        <BentoCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} />
-      ))}
-    </div>
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:grid-flow-dense">
+        {items.map((cfg) => (
+          <BentoCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} />
+        ))}
+      </div>
+      {small.length > 0 && (
+        <div className="md:hidden flex flex-col gap-2 -mt-2">
+          {/* 화면 양 끝까지 넓혀 넘기되, 넘침은 이 줄 안에서만 (페이지는 가로로 흔들리지 않음) */}
+          <ul
+            aria-label="다른 프로젝트"
+            className="m-0 -mx-6 px-6 py-1 list-none flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {small.map((cfg) => (
+              <SwipeCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} />
+            ))}
+          </ul>
+          <p className="m-0 text-[13px] text-pf-muted">옆으로 넘겨 보기</p>
+        </div>
+      )}
+    </>
   )
 }

@@ -95,19 +95,28 @@ function localAskJulie(env) {
         }
         if (!process.env.ASK_IP_SALT) process.env.ASK_IP_SALT = 'local-dev-salt'
         if (env.ASK_JULIE_ENABLED === undefined) process.env.ASK_JULIE_ENABLED = 'true'
-        const { handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
-        let body = ''
-        for await (const chunk of req) body += chunk
-        const url = new URL(req.url, 'http://localhost')
-        const result = await handler({
-          httpMethod: req.method,
-          headers: { ...req.headers, 'x-nf-client-connection-ip': req.socket.remoteAddress },
-          queryStringParameters: Object.fromEntries(url.searchParams),
-          body,
-        })
-        res.statusCode = result.statusCode
-        for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)
-        res.end(result.body)
+        // 요청이 중간에 끊겨도(새로고침 등) dev 서버가 죽지 않게 감쌈
+        try {
+          const { handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
+          let body = ''
+          for await (const chunk of req) body += chunk
+          const url = new URL(req.url, 'http://localhost')
+          const result = await handler({
+            httpMethod: req.method,
+            headers: { ...req.headers, 'x-nf-client-connection-ip': req.socket.remoteAddress },
+            queryStringParameters: Object.fromEntries(url.searchParams),
+            body,
+          })
+          if (res.writableEnded || res.destroyed) return
+          res.statusCode = result.statusCode
+          for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)
+          res.end(result.body)
+        } catch (err) {
+          if (res.writableEnded || res.destroyed) return
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: '로컬 ask-julie 오류', detail: err.message }))
+        }
       })
     },
   }
