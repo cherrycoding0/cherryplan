@@ -12,8 +12,9 @@ export default function ContactBand() {
   return (
     <Reveal
       id={sections.contact.id}
-      className="scroll-mt-32 md:scroll-mt-20 bg-pf-ink text-white rounded-xl px-7 py-9 md:px-10 md:py-11 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+      className="scroll-mt-32 md:scroll-mt-20 bg-pf-ink text-white rounded-xl px-7 py-9 md:px-10 md:py-11 flex flex-col gap-6"
     >
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
       <div className="flex flex-col gap-2 min-w-0">
         {/* 남색 위 작은 글씨는 연분홍(pf-band)으로 대비 확보 */}
         <div className="text-[13px] font-semibold tracking-[0.04em] text-pf-band">{sections.contact.label}</div>
@@ -42,6 +43,17 @@ export default function ContactBand() {
           </a>
         )}
       </div>
+      </div>
+      {profile.guestbook && (
+        <a
+          href={profile.guestbook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="self-start text-[13px] font-semibold text-pf-band hover:text-white underline-offset-2 hover:underline transition-colors"
+        >
+          치즈냥 마을에 방명록 남기기 →
+        </a>
+      )}
     </Reveal>
   )
 }

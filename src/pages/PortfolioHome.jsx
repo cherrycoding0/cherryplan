@@ -56,7 +56,26 @@ export default function PortfolioHome() {
           <SectionHead id={sections.about.id} label={sections.about.label} />
           {/* 캐릭터(PC 72px, 768px 미만 56px) + 이름 줄, 세로 가운데 */}
           <div className="-mt-3 flex items-center gap-3">
-            <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
+            {/* 캐릭터 → 치즈냥 마을 방명록(새 탭). 768px 이상에서만 hover·포커스 말풍선 */}
+            {profile.guestbook ? (
+              <a
+                href={profile.guestbook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="치즈냥 마을 방명록으로 이동(새 탭)"
+                className="group relative shrink-0 rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <CatAvatar variant="full" size={72} decorative className="max-md:!w-14 max-md:!h-14" />
+                <span
+                  className="max-md:hidden pointer-events-none absolute left-1/2 bottom-full mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-pf-ink px-3 py-1 text-[12px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 after:content-[''] after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-pf-ink"
+                  aria-hidden="true"
+                >
+                  놀러 와요
+                </span>
+              </a>
+            ) : (
+              <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
+            )}
             <p className="m-0 text-[17px]">
               <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted whitespace-nowrap">{aboutLine}</span>
             </p>

@@ -15,7 +15,12 @@ export const profile = {
   email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
   updated: '2026.12', // 푸터 "마지막 업데이트"
+  guestbook: 'https://cherryplan-pixel-guestbook.vercel.app/', // About 캐릭터, Contact 띠 아래 링크
 }
+
+// Ask Julie 가 읽는 방명록 마을 소개
+export const guestbookNote =
+  '포트폴리오 캐릭터 치즈냥이 사는 픽셀 마을 방명록을 운영하고 있습니다. 방문자가 캐릭터를 골라 글을 남기면 승인 후 공개됩니다.'
 
 
 // 홈 섹션 순서와 제목 위 작은 라벨. id 는 헤더 메뉴·주소(#id) 에 쓰임
