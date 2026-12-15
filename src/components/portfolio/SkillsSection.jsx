@@ -74,29 +74,30 @@ export default function SkillsSection() {
         <div id="certs" style={{ '--i': 1 }} className={`pf-pop ${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3 scroll-mt-32 md:scroll-mt-20`}>
           <h3 className="m-0 text-[16px] md:text-[17px] font-bold text-pf-ink">수료</h3>
           <div className="flex flex-col gap-1 md:gap-2 text-[14px] md:text-[15px] leading-[1.6] text-pf-ink">
+            {/* Anthropic 과정은 접지 않고 항상 펼침(폰 포함). 이름마다 수료증 링크(새 탭) */}
             {anthropicCerts.length > 0 && (
-              <details className="group">
-                <summary className="inline-flex items-center gap-1.5 min-h-[44px] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  Anthropic 교육 과정 {anthropicCerts.length}개
-                  <span className="text-pf-accent transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true">
-                    ▾
-                  </span>
-                </summary>
-                <ul className="m-0 mb-1 p-0 list-none flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+              <div className="flex flex-col gap-1">
+                <p className="m-0">Anthropic 교육 과정 {anthropicCerts.length}개</p>
+                <ul className="m-0 mb-1 p-0 list-none flex flex-wrap gap-x-4 gap-y-1 text-[13px] leading-[1.5]">
                   {anthropicCerts.map((c) => (
                     <li key={c.name}>
-                      <a
-                        href={c.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2"
-                      >
-                        {c.name}
-                      </a>
+                      {c.url ? (
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2"
+                        >
+                          {c.name}
+                          <span className="sr-only"> 수료증(새 탭)</span>
+                        </a>
+                      ) : (
+                        c.name
+                      )}
                     </li>
                   ))}
                 </ul>
-              </details>
+              </div>
             )}
             {otherCerts.map((c) => (
               <div key={c.name}>
