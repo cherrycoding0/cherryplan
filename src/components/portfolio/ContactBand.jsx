@@ -2,12 +2,12 @@ import { profile, sections } from '../../data/portfolio'
 import { copyEmail } from './copyEmail'
 import { Reveal } from './motion'
 
-// 버튼 3개([복사] LinkedIn GitHub): 768px 미만은 같은 폭 3칸 한 줄 (메인 버튼과 같은 모양)
+// 버튼 2개([복사] GitHub): 768px 미만은 같은 폭 2칸 한 줄 (메인 버튼과 같은 모양)
 const PILL =
   'inline-flex items-center justify-center min-h-[44px] md:min-h-[48px] px-2 md:px-6 rounded-full text-[14px] md:text-[15px] font-semibold transition-colors'
 const OUTLINE = `${PILL} border border-white/50 text-white hover:border-white hover:bg-white/10`
 
-// 07 / Contact: 진한 남색 띠. 폰은 라벨·메일 아래 버튼 3칸, PC 는 메일 오른쪽에 버튼 한 줄
+// 07 / Contact: 진한 남색 띠. 폰은 라벨·메일 아래 버튼 2칸, PC 는 메일 오른쪽에 버튼 한 줄
 export default function ContactBand() {
   return (
     <Reveal
@@ -21,7 +21,7 @@ export default function ContactBand() {
         {/* 메일 주소는 한 덩어리로 (중간에서 줄바꿈 안 함) */}
         {profile.email && <h2 className="m-0 text-[16px] md:text-[20px] leading-[1.4] font-bold whitespace-nowrap">{profile.email}</h2>}
       </div>
-      <div className="grid grid-cols-3 gap-2 md:flex md:gap-3 md:shrink-0">
+      <div className="grid grid-cols-2 gap-2 md:flex md:gap-3 md:shrink-0">
         {profile.email && (
           <button
             type="button"
@@ -31,11 +31,6 @@ export default function ContactBand() {
           >
             복사
           </button>
-        )}
-        {profile.linkedin && (
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={OUTLINE}>
-            LinkedIn
-          </a>
         )}
         {profile.github && (
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className={OUTLINE}>

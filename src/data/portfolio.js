@@ -10,7 +10,6 @@ export const profile = {
     '기획, UI/UX, 개발, 배포, 알리기까지. AI와 역할을 나눠 빠르게 만들고, 결정과 책임은 제가 집니다.',
   ],
   github: 'https://github.com/cherrycoding0',
-  linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
   email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
