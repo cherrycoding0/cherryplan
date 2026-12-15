@@ -195,6 +195,12 @@ export const sideProjects = [
 // featured: false 항목이 하나도 없으면 홈에서 숨김
 export const sideMore = '더 보기'
 
+// UI/UX 전후 비교. 비어 있으면 홈에서 섹션 숨김
+// 형식: { title: '', before: '/portfolio/xxx-before.png', after: '/portfolio/xxx-after.png', change: '한 줄 설명' }
+export const beforeAfterLabel = 'UI/UX'
+export const beforeAfterTitle = '바꾸기 전과 후'
+export const beforeAfter = []
+
 export const postsLabel = '쓴 글'
 export const postsTitle = '작업하며 정리한 글'
 

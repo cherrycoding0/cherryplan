@@ -28,6 +28,7 @@ import {
 } from '../data/portfolio'
 import ProjectCard from '../components/portfolio/ProjectCard'
 import AiWorkflow from '../components/portfolio/AiWorkflow'
+import BeforeAfter from '../components/portfolio/BeforeAfter'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 
 const BTN = 'inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] transition-colors'
@@ -192,6 +193,9 @@ export default function PortfolioHome() {
           </Link>
         )}
       </section>
+
+      {/* UI/UX 전후: beforeAfter 가 비면 숨김 */}
+      <BeforeAfter />
 
       {/* 쓴 글: url 이 있는 글만, 하나도 없으면 섹션 숨김 */}
       {visiblePosts.length > 0 && (
