@@ -6,7 +6,7 @@ import {
   profile,
   sections,
   aboutLine,
-  stats,
+  builtWith,
   sideTitle,
   sideProjects,
   sideMore,
@@ -26,7 +26,7 @@ import ContactBand from '../components/portfolio/ContactBand'
 import HeroAiWindow from '../components/portfolio/HeroAiWindow'
 import BeforeAfter from '../components/portfolio/BeforeAfter'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
-import { CountUp, Reveal } from '../components/portfolio/motion'
+import { Reveal } from '../components/portfolio/motion'
 
 // 알약 모양 테두리 버튼 (메인 GitHub·LinkedIn·Contact)
 const PILL =
@@ -79,13 +79,13 @@ export default function PortfolioHome() {
   return (
     <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-[88px] text-pf-ink">
       {/* 01 / About. 넓은 화면(761px~)은 2단: 왼쪽 소개, 오른쪽 AI 창. 760px 이하는 소개 아래로 */}
-      <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_460px] gap-10 items-center">
+      <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
           <SectionHead id={sections.about.id} label={sections.about.label} />
           <p className="m-0 -mt-3 text-[17px]">
             <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted">{aboutLine}</span>
           </p>
-          <h1 className="m-0 text-[32px] md:text-[40px] lg:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
+          <h1 className="m-0 text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
             {profile.headline}
           </h1>
           <p className="m-0 text-base md:text-lg leading-[1.7] text-pf-muted max-w-[720px]">
@@ -117,14 +117,24 @@ export default function PortfolioHome() {
         <HeroAiWindow />
       </Reveal>
 
-      {/* 숫자 줄 (라벨 없음): 보이면 0 부터 카운트업 */}
-      <Reveal className={`${CARD} p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8`}>
-        {stats.map(({ value, desc }) => (
-          <div key={value} className="flex flex-col gap-1.5">
-            <CountUp value={value} className="text-[40px] leading-tight font-bold" />
-            <div className="text-sm leading-[1.5] text-pf-muted">{desc}</div>
-          </div>
-        ))}
+      {/* Built with: 위아래 얇은 선 사이 한 줄 */}
+      <Reveal
+        aria-label="Built with"
+        className="border-y border-pf-line py-4 flex flex-col gap-2 min-[761px]:flex-row min-[761px]:items-center min-[761px]:gap-6"
+      >
+        <span className="text-[13px] font-bold text-pf-accent shrink-0">Built with</span>
+        <div className="flex flex-col gap-1 min-[761px]:flex-row min-[761px]:items-center min-[761px]:gap-0">
+          {[builtWith.ai, builtWith.ship].map((group, gi) => (
+            <p
+              key={gi}
+              className={`m-0 text-[15px] leading-[1.6] text-pf-muted ${
+                gi > 0 ? 'min-[761px]:border-l min-[761px]:border-pf-line-strong min-[761px]:pl-5 min-[761px]:ml-5' : ''
+              }`}
+            >
+              {group.join(' · ')}
+            </p>
+          ))}
+        </div>
       </Reveal>
 
       {/* 02 / How I work */}

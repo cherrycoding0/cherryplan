@@ -75,11 +75,49 @@ function localBookSearch(env) {
   }
 }
 
+// 로컬 개발용 Ask Julie — Netlify Function(ask-julie.js)을 그대로 불러 실행. Blobs 대신 메모리 저장소
+function localAskJulie(env) {
+  const mem = new Map()
+  const memStore = {
+    async get(key) { return mem.has(key) ? JSON.parse(mem.get(key)) : null },
+    async setJSON(key, v) { mem.set(key, JSON.stringify(v)) },
+    async delete(key) { mem.delete(key) },
+    async list({ prefix = '' } = {}) { return { blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) } },
+  }
+  return {
+    name: 'local-ask-julie',
+    configureServer(server) {
+      server.middlewares.use('/.netlify/functions/ask-julie', async (req, res) => {
+        globalThis.__askJulieStore = memStore
+        process.env.ASK_LOCAL = '1'
+        for (const k of ['GEMINI_API_KEY', 'SYNC_PASSWORD', 'ASK_IP_SALT', 'ASK_JULIE_ENABLED']) {
+          if (env[k] !== undefined) process.env[k] = env[k]
+        }
+        if (!process.env.ASK_IP_SALT) process.env.ASK_IP_SALT = 'local-dev-salt'
+        if (env.ASK_JULIE_ENABLED === undefined) process.env.ASK_JULIE_ENABLED = 'true'
+        const { handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
+        let body = ''
+        for await (const chunk of req) body += chunk
+        const url = new URL(req.url, 'http://localhost')
+        const result = await handler({
+          httpMethod: req.method,
+          headers: { ...req.headers, 'x-nf-client-connection-ip': req.socket.remoteAddress },
+          queryStringParameters: Object.fromEntries(url.searchParams),
+          body,
+        })
+        res.statusCode = result.statusCode
+        for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)
+        res.end(result.body)
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '') // '' = VITE_ 접두사 없는 변수도 로드
 
   return {
-    plugins: [react(), localAiProxy(env), localBookSearch(env)],
+    plugins: [react(), localAiProxy(env), localBookSearch(env), localAskJulie(env)],
     server: {
       proxy: {
         '/api/notion': {
