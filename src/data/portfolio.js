@@ -32,6 +32,17 @@ export const sections = {
 // 메인 라벨 아래 한 줄: 이름(굵게) + 이 문구(회색)
 export const aboutLine = '박주리, 풀스택 개발자 7년 차'
 
+// 메인 오른쪽 AI 창: 실제 작업 기록을 재구성한 대화 (who: '나' | 'AI')
+export const heroScript = [
+  { who: '나', text: '포폴 카드에 이미지 6개를 연결해 줘' },
+  { who: 'AI', text: '먼저 조사했어요. 바뀔 파일 2개, 미니앱은 건드리지 않습니다. 진행할까요?' },
+  { who: '나', text: '승인. 증빙 이미지는 커밋하지 마' },
+  { who: 'AI', text: '반영 완료. 커밋 3070959, 미리보기 배포 ✓' },
+]
+
+// AI 창 질문 영역의 추천 질문 (ASK_ENABLED 가 true 일 때만 보임)
+export const askSuggestions = ['가장 큰 프로젝트는?', 'AI를 어떻게 써요?', '백엔드 경험은?']
+
 // 숫자 줄: value 앞쪽 숫자가 0 부터 카운트업
 export const stats = [
   { value: '17만 명', desc: '유형 테스트 누적 사용자' },
