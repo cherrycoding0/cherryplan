@@ -22,7 +22,7 @@ export default function ContactBand() {
         {/* 메일 주소는 한 덩어리로 (중간에서 줄바꿈 안 함) */}
         {profile.email && (
           <>
-            <h2 className="m-0 text-[16px] md:text-[20px] leading-[1.4] font-bold whitespace-nowrap">{profile.email}</h2>
+            <h2 tabIndex={-1} className="pf-focus-target m-0 text-[16px] md:text-[20px] leading-[1.4] font-bold whitespace-nowrap">{profile.email}</h2>
             <Squiggle />
           </>
         )}

@@ -5,7 +5,9 @@ import { useSyncExternalStore } from 'react'
 export const ASK_URL = '/.netlify/functions/ask-julie'
 export const ASK_DAILY = 10
 
-let state = { status: 'loading', remaining: ASK_DAILY } // status: loading | on | off
+// chats: 창별(hero = 메인 AI 창, panel = 구석 치즈냥 창) 마지막 질문·답변 { answer, pending }.
+// 구석 창은 닫혔다 열려도 그대로 보이도록 컴포넌트가 아니라 여기에 둔다
+let state = { status: 'loading', remaining: ASK_DAILY, chats: {} } // status: loading | on | off
 let fetched = false
 const listeners = new Set()
 
@@ -20,6 +22,16 @@ export function setAskStatus(status) {
 
 export function setAskRemaining(remaining) {
   emit({ remaining })
+}
+
+const EMPTY_CHAT = { answer: null, pending: false } // answer: { q, a, sources, error }
+
+export function getAskChat(scope) {
+  return state.chats[scope] || EMPTY_CHAT
+}
+
+export function setAskChat(scope, next) {
+  emit({ chats: { ...state.chats, [scope]: { ...getAskChat(scope), ...next } } })
 }
 
 // 켜짐 여부와 오늘 남은 횟수 (Gemini 호출 없음). 페이지에서 한 번만 부름
