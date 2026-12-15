@@ -5,6 +5,7 @@ import { copyEmail } from '../components/portfolio/copyEmail'
 import {
   profile,
   sections,
+  aboutRole,
   aboutLine,
   builtWith,
   sideTitle,
@@ -25,7 +26,7 @@ import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 import { Reveal } from '../components/portfolio/motion'
 import CatAvatar from '../components/portfolio/CatAvatar'
 
-// 알약 모양 테두리 버튼 (메인 GitHub·LinkedIn·Contact). 768px 미만은 같은 폭 3칸 한 줄
+// 알약 모양 테두리 버튼 (메인 GitHub·Contact). 768px 미만은 같은 폭 칸으로 한 줄
 const PILL =
   'inline-flex items-center justify-center min-h-[44px] md:min-h-[48px] px-2 md:px-6 rounded-full text-[14px] md:text-[15px] font-semibold bg-transparent border border-pf-line-strong text-pf-ink hover:border-pf-accent hover:text-pf-accent transition-colors'
 
@@ -76,9 +77,11 @@ export default function PortfolioHome() {
             ) : (
               <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
             )}
-            <p className="m-0 text-[17px]">
-              <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted whitespace-nowrap">{aboutLine}</span>
-            </p>
+            <div className="flex flex-col leading-[1.45]">
+              <b className="text-[17px] text-pf-ink">{profile.name}</b>
+              <span className="text-[15px] font-semibold text-pf-ink">{aboutRole}</span>
+              <span className="text-[14px] text-pf-muted whitespace-nowrap">{aboutLine}</span>
+            </div>
           </div>
           <h1 className="m-0 text-[28px] md:text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
             {profile.headline}
@@ -90,7 +93,7 @@ export default function PortfolioHome() {
               </span>
             ))}
           </p>
-          <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-3">
+          <div className={`grid ${hasResume ? 'grid-cols-3' : 'grid-cols-2'} gap-2 md:flex md:flex-wrap md:gap-3`}>
             {hasResume && (
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={PILL}>
                 이력서 PDF
@@ -98,9 +101,6 @@ export default function PortfolioHome() {
             )}
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className={PILL}>
               GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={PILL}>
-              LinkedIn
             </a>
             {profile.email && (
               <button type="button" onClick={copyEmail} className={`${PILL} cursor-pointer`}>

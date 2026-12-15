@@ -4,13 +4,12 @@
 export const profile = {
   name: 'Julie Park',
   nameKo: '박주리', // 헤더에서 이름 옆에 작은 글씨로 표시
-  label: '풀스택 개발자, 7년 차',
+  label: 'AI-native Full-stack Developer, 7년 차 개발자',
   headline: '아이디어 하나로\n서비스 하나를,\n혼자서도 끝까지 만듭니다.', // \n 위치에서 줄바꿈 (세 줄 고정)
   intro: [
     '기획, UI/UX, 개발, 배포, 알리기까지. AI와 역할을 나눠 빠르게 만들고, 결정과 책임은 제가 집니다.',
   ],
   github: 'https://github.com/cherrycoding0',
-  linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
   email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
@@ -34,8 +33,9 @@ export const sections = {
   contact: { id: 'contact', label: '07 / Contact' },
 }
 
-// 메인 라벨 아래 한 줄: 이름(굵게) + 이 문구(회색)
-export const aboutLine = '박주리, 풀스택 개발자 7년 차'
+// 메인 라벨 아래: 이름(굵게) 다음 줄에 역할(영어, 진하게), 그 아래 이 문구(회색)
+export const aboutRole = 'AI-native Full-stack Developer'
+export const aboutLine = '박주리 · 7년 차 개발자'
 
 // 메인 오른쪽 AI 창: 실제 작업 기록을 재구성한 대화 (who: '나' | 'AI')
 export const heroScript = [
