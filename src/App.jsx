@@ -85,7 +85,9 @@ function AnimatedRoutes() {
     window.scrollTo(0, LIST_PATHS.includes(location.pathname) ? listScrollY.current[location.pathname] ?? 0 : 0)
     prevPath.current = location.pathname
 
-    if (mainRef.current) {
+    // 동작 줄이기 설정이면 페이지 전환 효과 없이 바로 보여 줌
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (mainRef.current && !reduce) {
       mainRef.current.style.opacity = '0'
       mainRef.current.style.transform = 'translateY(8px)'
       requestAnimationFrame(() => {

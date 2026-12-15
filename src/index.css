@@ -49,3 +49,36 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #FF6B8A;
 }
+
+/* ── 포트폴리오 움직임 (동작 줄이기면 모두 끔) ───────────────── */
+/* 섹션 등장: 아래 16px 에서 0.5초 동안 떠오르며 (motion.jsx Reveal) */
+.pf-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.pf-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 운영 중 표시 초록 점 깜빡임 */
+@keyframes pf-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+.pf-pulse {
+  animation: pf-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-reveal,
+  .pf-reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pf-pulse {
+    animation: none;
+  }
+}
