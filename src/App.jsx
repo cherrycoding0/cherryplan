@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import PortfolioHome from './pages/PortfolioHome'
 import Projects from './pages/Projects'
+import CaseStudy from './pages/CaseStudy'
 import Apps from './pages/Apps'
 import PortfolioHeader from './components/portfolio/PortfolioHeader'
 import PortfolioFooter from './components/portfolio/PortfolioFooter'
@@ -103,6 +104,7 @@ function AnimatedRoutes() {
       <Routes location={location}>
         <Route path="/" element={<PortfolioHome />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<CaseStudy />} />
         <Route path="/apps" element={<Apps />} />
         <Route path="/reading-log" element={<ReadingLog />} />
         <Route path="/movie-log" element={<MovieLog />} />
@@ -125,7 +127,7 @@ const PORTFOLIO_PATHS = ['/', '/apps', '/projects']
 
 function AppShell() {
   const { pathname } = useLocation()
-  const isPortfolio = PORTFOLIO_PATHS.includes(pathname)
+  const isPortfolio = PORTFOLIO_PATHS.includes(pathname) || pathname.startsWith('/projects/')
   return (
     <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-pf-bg' : ''}`}>
       {isPortfolio ? <PortfolioHeader /> : <Header />}

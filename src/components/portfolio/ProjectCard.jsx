@@ -1,17 +1,20 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CARD } from './ui'
+import { caseStudies } from '../../data/portfolio'
 
 // 역할 분담 줄 앞의 작은 라벨
 const ROLE = 'shrink-0 min-w-[36px] text-center text-xs font-semibold rounded-md px-1.5 py-0.5'
 
 // 사이드 프로젝트 카드. 캡처는 project.image 경로, 없거나 못 불러오면 빈 칸에 이름만 표시.
 export default function ProjectCard({ project }) {
-  const { name, badge, image, description, ai, me, design, stack, demo, repo, blog } = project
+  const { id, name, badge, image, description, ai, me, design, stack, demo, repo, blog } = project
   const links = [
     demo && { href: demo, label: '사이트' },
     repo && { href: repo, label: 'GitHub' },
     blog && { href: blog, label: '제작기' },
   ].filter(Boolean)
+  const hasDetail = Boolean(caseStudies[id])
   const [imgFailed, setImgFailed] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
 
@@ -61,8 +64,13 @@ export default function ProjectCard({ project }) {
         )}
         {design && <p className="m-0 text-sm leading-[1.6] text-pf-ink">{design}</p>}
         {stack && <div className="text-[13px] text-pf-muted">{stack}</div>}
-        {links.length > 0 && (
+        {(links.length > 0 || hasDetail) && (
           <div className="flex flex-wrap gap-x-5 mt-auto pt-1 text-sm font-semibold">
+            {hasDetail && (
+              <Link to={`/projects/${id}`} className="py-2 text-pf-accent hover:text-pf-accent-hover">
+                자세히 보기
+              </Link>
+            )}
             {links.map(({ href, label }) => (
               <a
                 key={label}
