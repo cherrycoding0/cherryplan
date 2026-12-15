@@ -6,6 +6,7 @@ import AskArea from './AskJulie'
 import { HERO_AI_ID } from './HeroAiWindow'
 import { usePomodoroContext } from '../../context/PomodoroContext'
 import { jumpToSection } from './sectionJump'
+import BackToTop, { useScrolledPastViewport } from './BackToTop'
 
 // 화면 오른쪽 아래 구석 치즈냥 버튼. 메인 AI 창이 화면 위로 지나가면 통통 튀어나온다.
 // 누르면 Ask Julie 작은 창(PC: 버튼 위 / 768px 미만: 아래에서 올라오는 시트). 질문·남은 횟수는 메인 창과 공유
@@ -17,8 +18,12 @@ const BUBBLES = [
   { text: '프로젝트 구경하고 가요' },
 ]
 
-const BUBBLE_CLASS =
-  'pf-bubble-in absolute right-0 bottom-full mb-3 whitespace-nowrap rounded-full bg-white border border-pf-band px-3.5 py-1.5 text-[13px] font-semibold text-pf-ink shadow-[0_6px_16px_-6px_rgba(255,107,138,0.6)] after:content-[\'\'] after:absolute after:right-6 after:top-full after:border-[6px] after:border-transparent after:border-t-white'
+const BUBBLE_BASE =
+  'pf-bubble-in absolute whitespace-nowrap rounded-full bg-white border border-pf-band px-3.5 py-1.5 text-[13px] font-semibold text-pf-ink shadow-[0_6px_16px_-6px_rgba(255,107,138,0.6)] after:content-[\'\'] after:absolute after:border-[6px] after:border-transparent'
+// 기본: 버튼 위. 위로가기 버튼이 위에 있을 땐 겹치지 않게 버튼 왼쪽(꼬리가 오른쪽).
+// 세로 가운데는 transform 대신 margin(등장 애니메이션이 transform 을 쓰므로)
+const BUBBLE_ABOVE = `${BUBBLE_BASE} right-0 bottom-full mb-3 after:right-6 after:top-full after:border-t-white`
+const BUBBLE_LEFT = `${BUBBLE_BASE} right-full mr-3 top-1/2 -mt-[16px] after:left-full after:top-1/2 after:-translate-y-1/2 after:border-l-white`
 
 // 말풍선 3개를 4초 간격으로 한 바퀴만 돌린다. start 가 처음 true 가 되면 시작
 function useBubbleCycle(start) {
@@ -80,6 +85,10 @@ export default function CornerCat() {
   const shown = pastHero || open
   const bubble = useBubbleCycle(shown)
   const stackBottom = usePomodoroStackBottom()
+  // 위로가기: 화면 1배 이상 내려갔고 Ask Julie 창이 닫혀 있을 때. 치즈냥이 보이면 그 위, 숨었으면 그 자리
+  const pastViewport = useScrolledPastViewport()
+  const backVisible = pastViewport && !open
+  const BUBBLE_CLASS = backVisible ? BUBBLE_LEFT : BUBBLE_ABOVE
 
   // 메인 AI 창이 화면에 보이면 숨김, 화면 위로 지나가면 등장
   useEffect(() => {
@@ -159,6 +168,8 @@ export default function CornerCat() {
           </div>
         </>
       )}
+
+      <BackToTop visible={backVisible} aboveCat={shown} catBottom={stackBottom} />
 
       <div
         className={`pf-corner-cat fixed z-40 right-4 bottom-4 md:right-6 md:bottom-6 ${shown ? '' : 'is-hidden'}`}
