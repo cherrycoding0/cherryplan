@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { heroScript, askSuggestions } from '../../data/portfolio'
-import { prefersReducedMotion } from './motion'
+import { prefersReducedMotion, useInViewOnce } from './motion'
 
 // 메인 01 오른쪽 "julie-ai" 창. 실제 작업 기록을 재구성한 대화를 한 줄씩 재생한다.
 // 질문 영역은 3단계(실제 답변)용 자리. ASK_ENABLED 가 false 면 아예 그리지 않고, true 여도 지금은 요청을 보내지 않는다.
@@ -80,6 +80,8 @@ export default function HeroAiWindow() {
   const [count, setCount] = useState(() => (prefersReducedMotion() ? total : 0))
   const [run, setRun] = useState(0) // 다시 재생할 때마다 +1
   const timers = useRef([])
+  // 창이 화면에 30% 이상 보일 때 처음 한 번 재생 시작
+  const [winRef, seen] = useInViewOnce({ threshold: 0.3 })
 
   useEffect(() => {
     timers.current.forEach(clearTimeout)
@@ -88,17 +90,18 @@ export default function HeroAiWindow() {
       setCount(total)
       return
     }
+    if (!seen) return
     setCount(0)
     for (let i = 1; i <= total; i++) {
       timers.current.push(setTimeout(() => setCount(i), FIRST_MS + (i - 1) * STEP_MS))
     }
     return () => timers.current.forEach(clearTimeout)
-  }, [run, total])
+  }, [run, total, seen])
 
   const playing = count < total
 
   return (
-    <div className="w-full rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.45)] overflow-hidden">
+    <div ref={winRef} className="w-full rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.45)] overflow-hidden">
       {/* 상단 바 */}
       <div className="flex items-center gap-3 px-4 h-12 border-b border-white/10">
         <div className="flex gap-1.5" aria-hidden="true">
