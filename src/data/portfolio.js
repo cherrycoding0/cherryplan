@@ -27,6 +27,16 @@ export const stats = [
   { value: '7년 차', desc: '프론트엔드에서 풀스택으로' },
 ]
 
+// 숫자 줄 아래 "AI와 일하는 방식" 4단계
+export const aiWorkLabel = '작업 흐름'
+export const aiWorkTitle = 'AI와 일하는 방식'
+export const aiWorkSteps = [
+  { title: '기획', desc: 'AI와 기획 방향과 화면 시안을 여러 개 내고, 고르는 건 제가 합니다' },
+  { title: '조사', desc: '코드를 바꾸기 전에 먼저 조사하고 멈춥니다. 승인 후에만 수정합니다' },
+  { title: '구현', desc: '기획 대화와 코딩 작업을 나눠, 바뀌면 안 되는 범위를 먼저 정합니다' },
+  { title: '점검', desc: '비밀값, 공개 범위, 빌드를 직접 확인하고 배포합니다' },
+]
+
 export const careerIntro = {
   label: '경력',
   title: '자동차 부품 이커머스에서 한 일',

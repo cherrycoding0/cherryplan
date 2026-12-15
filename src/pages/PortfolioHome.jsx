@@ -27,6 +27,7 @@ import {
   miniApps,
 } from '../data/portfolio'
 import ProjectCard from '../components/portfolio/ProjectCard'
+import AiWorkflow from '../components/portfolio/AiWorkflow'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 
 const BTN = 'inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] transition-colors'
@@ -129,6 +130,9 @@ export default function PortfolioHome() {
           </div>
         ))}
       </section>
+
+      {/* AI와 일하는 방식 */}
+      <AiWorkflow />
 
       {/* 경력 */}
       <section className="flex flex-col gap-7">
@@ -238,7 +242,7 @@ export default function PortfolioHome() {
                 <div key={line}>{line}</div>
               ))}
             </div>
-            <div className="flex flex-col gap-2">
+            <div id="certs" className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">수료</h3>
               {otherCerts.map((c) => (
                 <div key={c.name}>
