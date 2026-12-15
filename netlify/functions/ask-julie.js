@@ -13,6 +13,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { getStore } from '@netlify/blobs'
 import {
   profile,
+  aboutRole,
   aboutLine,
   aiTools,
   builtWith,
@@ -56,7 +57,7 @@ const RETRY = '잠시 후 다시 시도해 주세요'
 
 // 섹션 id 를 키로 묶은 근거 데이터 (이미지, 링크, 연락처는 뺌)
 const PORTFOLIO = {
-  about: { name: profile.name, nameKo: profile.nameKo, label: profile.label, aboutLine, intro: profile.intro, stats, guestbook: guestbookNote },
+  about: { name: profile.name, nameKo: profile.nameKo, label: profile.label, aboutRole, aboutLine, intro: profile.intro, stats, guestbook: guestbookNote },
   how: { aiTools, builtWith, aiWorkSteps, rules, rulesNote },
   projects: {
     sideProjects: sideProjects.map(({ name, description, design, stack: s, ai, me }) => ({ name, description, design, stack: s, ai, me })),

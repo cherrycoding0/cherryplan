@@ -5,6 +5,7 @@ import { copyEmail } from '../components/portfolio/copyEmail'
 import {
   profile,
   sections,
+  aboutRole,
   aboutLine,
   builtWith,
   sideTitle,
@@ -76,9 +77,11 @@ export default function PortfolioHome() {
             ) : (
               <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
             )}
-            <p className="m-0 text-[17px]">
-              <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted whitespace-nowrap">{aboutLine}</span>
-            </p>
+            <div className="flex flex-col leading-[1.45]">
+              <b className="text-[17px] text-pf-ink">{profile.name}</b>
+              <span className="text-[15px] font-semibold text-pf-ink">{aboutRole}</span>
+              <span className="text-[14px] text-pf-muted whitespace-nowrap">{aboutLine}</span>
+            </div>
           </div>
           <h1 className="m-0 text-[28px] md:text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
             {profile.headline}
