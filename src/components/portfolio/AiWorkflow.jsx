@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   sections,
@@ -10,23 +11,53 @@ import {
   rulesNote,
 } from '../../data/portfolio'
 import { CARD, SectionHead } from './ui'
-import { Reveal, prefersReducedMotion } from './motion'
+import { Reveal } from './motion'
 
-// "수료 내역 보기": Skills 의 수료 접기(폰)를 펼친 뒤 그 위치로 이동
-function openCerts(e) {
-  const box = document.getElementById('certs')
-  if (!box) return
-  e.preventDefault()
-  box.querySelectorAll('details').forEach((d) => {
-    d.open = true
-  })
-  box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+// "Anthropic 교육 과정 n개 수료  수료 내역 보기 ▾": 누르면 바로 아래에 과정 목록(수료증 링크)을 펼침
+function AnthropicCerts() {
+  const [open, setOpen] = useState(false)
+  const list = certificates.filter((c) => c.issuer === 'Anthropic')
+  if (list.length === 0) return null
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="m-0">
+        Anthropic 교육 과정 {list.length}개 수료{' '}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="anthropic-certs"
+          className="p-0 bg-transparent border-0 text-sm text-pf-accent hover:text-pf-accent-hover underline underline-offset-2 cursor-pointer"
+        >
+          {open ? '접기 ▴' : '수료 내역 보기 ▾'}
+        </button>
+      </p>
+      {open && (
+        <ul id="anthropic-certs" className="m-0 p-0 list-none flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+          {list.map((c) => (
+            <li key={c.name}>
+              {c.url ? (
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2"
+                >
+                  {c.name}
+                </a>
+              ) : (
+                <span className="text-pf-ink">{c.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }
 
 // 02 / How I work: 4단계 가로 카드(폰은 세로) + 맡기는 것과 직접 하는 것 규칙
 export default function AiWorkflow() {
-  const anthropicCount = certificates.filter((c) => c.issuer === 'Anthropic').length
-
   return (
     <Reveal className="flex flex-col gap-7">
       <SectionHead id={sections.how.id} label={sections.how.label} title={aiWorkTitle} />
@@ -49,14 +80,7 @@ export default function AiWorkflow() {
         ))}
       </ol>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-pf-muted">
-        {anthropicCount > 0 && (
-          <p className="m-0">
-            Anthropic 교육 과정 {anthropicCount}개 수료{' '}
-            <a href="#certs" onClick={openCerts} className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2">
-              수료 내역 보기
-            </a>
-          </p>
-        )}
+        <AnthropicCerts />
         {howPageLink && (
           <Link to={howPageLink} className="font-semibold text-pf-accent hover:text-pf-accent-hover">
             이 사이트를 만든 과정 보기 →

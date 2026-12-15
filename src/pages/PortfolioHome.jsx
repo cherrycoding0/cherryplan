@@ -28,9 +28,9 @@ import BeforeAfter from '../components/portfolio/BeforeAfter'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 import { Reveal } from '../components/portfolio/motion'
 
-// 알약 모양 테두리 버튼 (메인 GitHub·LinkedIn·Contact)
+// 알약 모양 테두리 버튼 (메인 GitHub·LinkedIn·Contact). 768px 미만은 같은 폭 3칸 한 줄
 const PILL =
-  'inline-flex items-center min-h-[48px] px-6 rounded-full text-[15px] font-semibold bg-transparent border border-pf-line-strong text-pf-ink hover:border-pf-accent hover:text-pf-accent transition-colors'
+  'inline-flex items-center justify-center min-h-[44px] md:min-h-[48px] px-2 md:px-6 rounded-full text-[14px] md:text-[15px] font-semibold bg-transparent border border-pf-line-strong text-pf-ink hover:border-pf-accent hover:text-pf-accent transition-colors'
 
 // 예전 주소(#side 등)로 들어와도 새 섹션으로
 const LEGACY_HASH = { side: 'projects', way: 'how', 'ai-work': 'how', stack: 'skills', posts: 'writing' }
@@ -118,7 +118,7 @@ export default function PortfolioHome() {
               </span>
             ))}
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-3">
             {hasResume && (
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={PILL}>
                 이력서 PDF
