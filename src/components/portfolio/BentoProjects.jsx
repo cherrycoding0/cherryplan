@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { bento, sideProjects } from '../../data/portfolio'
 import { CARD } from './ui'
 import { ProjectInfo } from './ProjectCard'
+import { PopGroup } from './motion'
 
 // 홈 03 / Projects 벤토 그리드. 768px 이상 3열.
 // 768px 미만: 큰 카드(hero, tall)는 세로로, 나머지는 가로로 넘기는 카드 줄. 배치는 portfolio.js 의 bento
@@ -60,14 +61,14 @@ function LiveBand({ text }) {
   )
 }
 
-function BentoCard({ project, cfg }) {
+function BentoCard({ project, cfg, index }) {
   const size = cfg.size
   // 큰 카드가 아니면 768px 미만에서는 숨기고 아래 가로 카드 줄로 보여 줌
-  const wrap = `${CARD} ${HOVER} overflow-hidden flex ${SIZE[size] || ''} ${isBig(cfg) ? '' : 'max-md:hidden'}`
+  const wrap = `pf-pop ${CARD} ${HOVER} overflow-hidden flex ${SIZE[size] || ''} ${isBig(cfg) ? '' : 'max-md:hidden'}`
 
   if (size === 'wide') {
     return (
-      <article className={`${wrap} flex-col md:flex-row`}>
+      <article className={`${wrap} flex-col md:flex-row`} style={{ '--i': index }}>
         <Shot project={project} className="aspect-video md:aspect-auto md:w-1/2 md:min-h-[260px]" />
         <ProjectInfo project={project} className="px-6 py-6 md:w-1/2" />
       </article>
@@ -75,7 +76,7 @@ function BentoCard({ project, cfg }) {
   }
 
   return (
-    <article className={`${wrap} flex-col`}>
+    <article className={`${wrap} flex-col`} style={{ '--i': index }}>
       {size === 'hero' ? <BrowserFrame project={project} /> : <Shot project={project} />}
 
       {cfg.live && <LiveBand text={cfg.live} />}
@@ -97,14 +98,14 @@ function BentoCard({ project, cfg }) {
 }
 
 // 768px 미만 가로 카드: 이미지, 제목, 한 줄 설명, 링크만
-function SwipeCard({ project, cfg }) {
+function SwipeCard({ project, cfg, index }) {
   const links = [
     project.demo && { href: project.demo, label: '사이트' },
     project.repo && { href: project.repo, label: 'GitHub' },
     project.blog && { href: project.blog, label: '제작기' },
   ].filter(Boolean)
   return (
-    <li className={`${CARD} w-[80vw] shrink-0 snap-start overflow-hidden flex flex-col`}>
+    <li style={{ '--i': index }} className={`pf-pop ${CARD} w-[80vw] shrink-0 snap-start overflow-hidden flex flex-col`}>
       <Shot project={project} />
       {cfg.live && <LiveBand text={cfg.live} />}
       <div className="px-5 pt-4 pb-3 flex flex-col gap-1.5 flex-1">
@@ -137,22 +138,23 @@ export default function BentoProjects() {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:grid-flow-dense">
-        {items.map((cfg) => (
-          <BentoCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} />
+      <PopGroup className="grid grid-cols-1 md:grid-cols-3 gap-5 md:grid-flow-dense">
+        {items.map((cfg, i) => (
+          <BentoCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} index={i} />
         ))}
-      </div>
+      </PopGroup>
       {small.length > 0 && (
         <div className="md:hidden flex flex-col gap-2 -mt-2">
           {/* 화면 양 끝까지 넓혀 넘기되, 넘침은 이 줄 안에서만 (페이지는 가로로 흔들리지 않음) */}
-          <ul
+          <PopGroup
+            as="ul"
             aria-label="다른 프로젝트"
             className="m-0 -mx-6 px-6 py-1 list-none flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {small.map((cfg) => (
-              <SwipeCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} />
+            {small.map((cfg, i) => (
+              <SwipeCard key={cfg.id} project={byId[cfg.id]} cfg={cfg} index={i + 1} />
             ))}
-          </ul>
+          </PopGroup>
           <p className="m-0 text-[13px] text-pf-muted">옆으로 넘겨 보기</p>
         </div>
       )}

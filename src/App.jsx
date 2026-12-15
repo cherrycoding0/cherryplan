@@ -9,6 +9,7 @@ import NotFound from './pages/NotFound'
 import Apps from './pages/Apps'
 import PortfolioHeader from './components/portfolio/PortfolioHeader'
 import PortfolioFooter from './components/portfolio/PortfolioFooter'
+import GridBackdrop from './components/portfolio/GridBackdrop'
 import ReadingLog from './pages/ReadingLog'
 import MovieLog from './pages/MovieLog'
 import Pomodoro from './pages/Pomodoro'
@@ -39,7 +40,8 @@ function PomodoroFloat() {
   if (!isActive || location.pathname === '/pomodoro') return null
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+    // data-pomodoro-float: 구석 치즈냥(CornerCat)이 이 위로 올라가 쌓일 때 위치를 재는 표시 (모양·위치 영향 없음)
+    <div data-pomodoro-float className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
       {/* 종료 버튼 */}
       <button
         onClick={handleReset}
@@ -136,7 +138,9 @@ function AppShell() {
   const { pathname } = useLocation()
   const isPortfolio = !MINIAPP_PATHS.includes(pathname.replace(/\/+$/, '') || '/')
   return (
-    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-pf-bg' : ''}`}>
+    // 포트폴리오: 배경은 움직이는 모눈 레이어(GridBackdrop)가 깔리므로 여기엔 배경색을 두지 않음
+    <div className="flex flex-col min-h-screen">
+      {isPortfolio && <GridBackdrop />}
       {isPortfolio ? <PortfolioHeader /> : <Header />}
       <AnimatedRoutes />
       {isPortfolio ? <PortfolioFooter /> : <Footer />}

@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { caseStudies } from '../data/portfolio'
-import { CARD } from '../components/portfolio/ui'
+import { CARD, Squiggle } from '../components/portfolio/ui'
 
 // 사이드 프로젝트 상세 (/projects/:id). 내용은 portfolio.js 의 caseStudies. 빈 값은 블록째 숨김
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))
@@ -9,6 +9,7 @@ function Block({ title, children }) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="m-0 text-[20px] font-bold text-pf-ink">{title}</h2>
+      <Squiggle className="-mt-1.5" />
       {children}
     </section>
   )

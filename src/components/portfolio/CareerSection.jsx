@@ -1,6 +1,6 @@
 import { sections, careerIntro, careerTimeline, careerCardsTitle, careers } from '../../data/portfolio'
 import { CARD, SectionHead } from './ui'
-import { Reveal } from './motion'
+import { PopGroup, Reveal } from './motion'
 
 // 점 색: 오래된 것은 연하게, 최근일수록 진한 체리색
 function dotOpacity(i, total) {
@@ -14,10 +14,10 @@ export default function CareerSection() {
     <Reveal className="flex flex-col gap-7">
       <SectionHead id={sections.career.id} label={sections.career.label} title={careerIntro.title} />
 
-      <ol className="relative m-0 p-0 list-none flex flex-col gap-6 pl-7 max-w-[760px]">
+      <PopGroup as="ol" className="relative m-0 p-0 list-none flex flex-col gap-6 pl-7 max-w-[760px]">
         <span className="absolute left-[7px] top-2 bottom-2 w-px bg-pf-line-strong" aria-hidden="true" />
         {careerTimeline.map((t, i) => (
-          <li key={t.date + t.title} className="relative flex flex-col gap-1">
+          <li key={t.date + t.title} style={{ '--i': i }} className="pf-pop relative flex flex-col gap-1">
             <span
               className="absolute -left-7 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-pf-bg bg-pf-accent"
               style={{ opacity: dotOpacity(i, careerTimeline.length) }}
@@ -28,7 +28,7 @@ export default function CareerSection() {
             <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">{t.desc}</p>
           </li>
         ))}
-      </ol>
+      </PopGroup>
 
       <div className="flex flex-col gap-2 max-w-[760px] mt-4">
         <h3 className="m-0 text-[20px] font-bold text-pf-ink">{careerCardsTitle}</h3>
@@ -38,10 +38,10 @@ export default function CareerSection() {
           <p className="m-0 text-[15px] leading-[1.6] text-pf-muted break-keep md:hidden">{careerIntro.mobileText}</p>
         )}
       </div>
-      <div className="hidden md:grid grid-cols-2 gap-5">
+      <PopGroup className="hidden md:grid grid-cols-2 gap-5">
         {/* 768px 이상: 카드 그대로 */}
-        {careers.map((c) => (
-          <article key={c.title} className={`${CARD} p-6 flex flex-col gap-3`}>
+        {careers.map((c, i) => (
+          <article key={c.title} style={{ '--i': i }} className={`pf-pop ${CARD} p-6 flex flex-col gap-3`}>
             <div className="text-[13px] font-semibold text-pf-accent">{c.tag}</div>
             <h4 className="m-0 text-xl leading-[1.35] font-bold">{c.title}</h4>
             <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
@@ -55,7 +55,7 @@ export default function CareerSection() {
             </p>
           </article>
         ))}
-      </div>
+      </PopGroup>
       {/* 768px 미만: 카드 6장을 한 번 더 접어 둠. 펼치면 카드마다 분류·제목·결과만 보이고, 누르면 문제/한 일 */}
       <details className="md:hidden group/all -mt-3">
         <summary className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-pf-accent cursor-pointer list-none [&::-webkit-details-marker]:hidden">
