@@ -3,7 +3,7 @@ import { CARD } from './ui'
 
 // 사이드 프로젝트 카드. 캡처는 project.image 경로, 없거나 못 불러오면 빈 칸에 이름만 표시.
 export default function ProjectCard({ project }) {
-  const { name, image, description, design, stack, demo, repo } = project
+  const { name, image, description, ai, me, design, stack, demo, repo } = project
   const [imgFailed, setImgFailed] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
 
@@ -28,6 +28,22 @@ export default function ProjectCard({ project }) {
       <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5 flex-1">
         <h3 className="m-0 text-[19px] font-bold text-pf-ink">{name}</h3>
         {description && <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">{description}</p>}
+        {(ai || me) && (
+          <dl className="m-0 flex flex-col gap-1 text-sm leading-[1.6]">
+            {ai && (
+              <div className="flex gap-2">
+                <dt className="shrink-0 font-semibold text-pf-ink">🤖 AI</dt>
+                <dd className="m-0 text-pf-muted">{ai}</dd>
+              </div>
+            )}
+            {me && (
+              <div className="flex gap-2">
+                <dt className="shrink-0 font-semibold text-pf-accent">🙋 내가 결정</dt>
+                <dd className="m-0 text-pf-ink">{me}</dd>
+              </div>
+            )}
+          </dl>
+        )}
         {design && <p className="m-0 text-sm leading-[1.6] text-pf-ink">{design}</p>}
         {stack && <div className="text-[13px] text-pf-muted">{stack}</div>}
         {(demo || repo) && (

@@ -109,6 +109,7 @@ export const sideTitle = '직접 기획하고 배포한 것들'
 // image 가 없으면 캡처 자리에 프로젝트 이름만 표시
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시
 // demo, repo 는 값이 있을 때만 링크로 표시
+// ai(AI가 한 일), me(내가 결정한 일)는 설명 아래 두 줄. 빈 값이면 그 줄 숨김
 export const sideProjects = [
   {
     id: 'quiz',
@@ -119,6 +120,8 @@ export const sideProjects = [
     demo: 'https://the-kings-warden2.vercel.app/',
     repo: '',
     image: '/portfolio/quiz.png',
+    ai: '화면 코드, 결과 계산 로직',
+    me: '문항과 결과 유형 설계, 공유 흐름, X 홍보',
     featured: true,
   },
   {
@@ -130,6 +133,8 @@ export const sideProjects = [
     demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
     repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
     image: '/portfolio/ticket.png',
+    ai: '예매처별 수집기 코드',
+    me: '수집 대상, 일정 표시 규칙, 자동 수집 주기',
     featured: true,
   },
   {
@@ -141,6 +146,8 @@ export const sideProjects = [
     demo: '',
     repo: '',
     image: '/portfolio/shorts.png',
+    ai: '파이프라인 코드, 영상 분석',
+    me: '채널 선정 기준, 자동 실행 구조',
     featured: true,
   },
   {
@@ -152,6 +159,8 @@ export const sideProjects = [
     demo: '',
     repo: '',
     image: '/portfolio/minihome.png',
+    ai: '픽셀 미니룸, 화면 코드',
+    me: '싸이월드 감성 재현 범위, 꾸미기 기능',
     featured: true,
   },
   {
@@ -163,6 +172,8 @@ export const sideProjects = [
     demo: 'https://bday-recap.vercel.app',
     repo: 'https://github.com/cherrycoding0/bday-recap',
     image: '/portfolio/bday.png',
+    ai: '화면 코드, AI 리캡 카드',
+    me: '참여 흐름(월드컵, 테스트, 메시지), 도배 방지 규칙',
     featured: true,
   },
   {
@@ -174,6 +185,8 @@ export const sideProjects = [
     demo: 'https://pic-bti.netlify.app/',
     repo: '',
     image: '/portfolio/pick.png',
+    ai: '사진 분석, 음성 기능 연결',
+    me: '결과 문구 톤, 공유 흐름',
     featured: true,
   },
 ]
