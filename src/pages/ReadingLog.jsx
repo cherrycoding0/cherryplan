@@ -4,7 +4,8 @@ import NotionSyncButton from '../components/NotionSyncButton'
 import DevDiarySection from '../components/DevDiarySection'
 
 const STORAGE_KEY = 'cherryplan_reading-log'
-// 검색은 서버(Netlify Function /api/aladin)를 통해 호출 — API 키 클라이언트 노출 없음
+// 검색은 서버(Netlify Function book-search, 카카오 책 검색)를 통해 호출 — API 키 클라이언트 노출 없음
+const BOOK_SEARCH_URL = '/.netlify/functions/book-search'
 
 const STATUS_META = {
   want:    { label: '읽고 싶음', color: '#FF6B8A', bg: '#FFE4EC' },
@@ -107,29 +108,25 @@ function BookModal({ initial, onSave, onClose }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
+  const [searchFailed, setSearchFailed] = useState(false)
   const [form, setForm] = useState(
     initial ?? { title: '', author: '', cover: '', publisher: '', status: 'want', rating: 0, memo: '', progress: 0 }
   )
   const debounceRef = useRef(null)
 
   async function search(q) {
-    if (!q.trim()) { setResults([]); return }
+    if (!q.trim()) { setResults([]); setSearchFailed(false); return }
     setLoading(true)
+    setSearchFailed(false)
     try {
-      const params = new URLSearchParams({
-        Query: q,
-        QueryType: 'Keyword',
-        MaxResults: '8',
-        SearchTarget: 'Book',
-        output: 'js',
-        Version: '20131101',
-      })
-      // cache: 'no-store' — 예전 http 시절 301 리다이렉트가 URL별로 영구 캐싱되는 문제 차단
-      const res = await fetch(`/api/aladin?${params}`, { cache: 'no-store' })
+      const params = new URLSearchParams({ Query: q, MaxResults: '8' })
+      const res = await fetch(`${BOOK_SEARCH_URL}?${params}`, { cache: 'no-store' })
       const data = await res.json()
+      if (!res.ok || data.error) throw new Error(data.error || String(res.status))
       setResults(data.item || [])
     } catch {
       setResults([])
+      setSearchFailed(true)
     } finally {
       setLoading(false)
     }
@@ -205,7 +202,10 @@ function BookModal({ initial, onSave, onClose }) {
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FF6B8A] transition-colors"
               />
               {loading && <p className="text-sm text-center text-gray-400 py-4">검색 중...</p>}
-              {!loading && results.length === 0 && query && (
+              {!loading && searchFailed && (
+                <p className="text-sm text-center text-gray-400 py-4">검색에 실패했어요</p>
+              )}
+              {!loading && !searchFailed && results.length === 0 && query && (
                 <p className="text-sm text-center text-gray-400 py-4">검색 결과가 없어요</p>
               )}
               <ul className="flex flex-col gap-2">

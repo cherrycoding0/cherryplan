@@ -95,7 +95,7 @@ cherryplan_[앱-id]
 ```
 GEMINI_API_KEY=             # AI 일기·무드 트래커 (gemini-3.6-flash, netlify/functions/anthropic.js)
 TMDB_API_KEY=               # 영화/드라마 검색
-ALADIN_API_KEY=             # 도서 검색
+KAKAO_REST_API_KEY=         # 도서 검색 (카카오 책 검색, netlify/functions/book-search.js)
 NOTION_TOKEN=               # Notion API 토큰
 SYNC_PASSWORD=              # 노션 동기화·AI 비밀번호 (x-sync-password 헤더와 서버에서 비교)
 NOTION_PUBLIC_DB_IDS=       # 비밀번호 없이 query 허용할 DB ID 목록 (쉼표 구분)
