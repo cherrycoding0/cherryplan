@@ -25,8 +25,8 @@ import {
   careers,
   sideProjects,
   caseStudies,
-  stack,
-  education,
+  skillGroups,
+  guestbookNote,
   licenses,
   certificates,
   posts,
@@ -56,7 +56,7 @@ const RETRY = '잠시 후 다시 시도해 주세요'
 
 // 섹션 id 를 키로 묶은 근거 데이터 (이미지, 링크, 연락처는 뺌)
 const PORTFOLIO = {
-  about: { name: profile.name, nameKo: profile.nameKo, label: profile.label, aboutLine, intro: profile.intro, stats },
+  about: { name: profile.name, nameKo: profile.nameKo, label: profile.label, aboutLine, intro: profile.intro, stats, guestbook: guestbookNote },
   how: { aiTools, builtWith, aiWorkSteps, rules, rulesNote },
   projects: {
     sideProjects: sideProjects.map(({ name, description, design, stack: s, ai, me }) => ({ name, description, design, stack: s, ai, me })),
@@ -65,7 +65,15 @@ const PORTFOLIO = {
     ),
   },
   career: { careerIntro, careerTimeline, careers },
-  skills: { stack, education, licenses, certificates: certificates.map(({ url, ...c }) => c) },
+  skills: {
+    stack: skillGroups.map(({ label, items }) => ({
+      label,
+      실무: items.filter((i) => i.kind === 'work').map((i) => i.name),
+      개인프로젝트: items.filter((i) => i.kind === 'side').map((i) => i.name),
+    })),
+    licenses,
+    certificates: certificates.map(({ url, ...c }) => c),
+  },
   writing: { posts: posts.map(({ title }) => title) },
 }
 
@@ -92,6 +100,7 @@ const SYSTEM_PROMPT = `너는 포트폴리오 사이트 방문자의 질문에 �
    "${NOT_IN_PORTFOLIO}"로 답한다.
 8. 출력은 반드시 JSON 하나: {"answer": "...", "sources": ["..."]}
 9. '가장 큰', '대표' 프로젝트를 물으면 회사 경력에서 하나, 개인 프로젝트에서 하나를 나눠서 답한다.
+10. 학력, 학교, 나이처럼 데이터에 없는 개인 정보는 "${NOT_IN_PORTFOLIO}"로 답한다.
 
 <portfolio>
 ${JSON.stringify(PORTFOLIO)}
