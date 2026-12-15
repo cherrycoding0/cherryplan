@@ -59,6 +59,7 @@ export default function PortfolioHome() {
   const location = useLocation()
   const hasResume = useFileExists(profile.resume, 'pdf')
   const featured = sideProjects.filter((p) => p.featured)
+  const moreProjects = sideProjects.filter((p) => !p.featured)
   const visiblePosts = posts.filter((p) => p.url)
   const miniAppCount = apps.filter((a) => !a.external && !a.showcase).length
 
@@ -174,12 +175,14 @@ export default function PortfolioHome() {
             <ProjectCard key={p.id} project={p} />
           ))}
         </div>
-        <Link
-          to="/projects"
-          className="text-[15px] leading-[1.7] text-pf-accent hover:text-pf-accent-hover underline underline-offset-4"
-        >
-          {sideMore}
-        </Link>
+        {moreProjects.length > 0 && (
+          <Link
+            to="/projects"
+            className="text-[15px] leading-[1.7] text-pf-accent hover:text-pf-accent-hover underline underline-offset-4"
+          >
+            {sideMore}: {moreProjects.map((p) => p.name).join(', ')}
+          </Link>
+        )}
       </section>
 
       {/* 쓴 글: url 이 있는 글만, 하나도 없으면 섹션 숨김 */}

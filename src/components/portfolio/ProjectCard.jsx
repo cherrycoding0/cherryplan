@@ -17,11 +17,11 @@ export default function ProjectCard({ project }) {
         {image && !imgFailed && (
           <img
             src={image}
-            alt={imgLoaded ? `${name} 화면` : ''}
+            alt={`${name} 화면`}
             loading="lazy"
             onLoad={() => setImgLoaded(true)}
             onError={() => setImgFailed(true)}
-            className={`absolute inset-0 w-full h-full object-cover ${imgLoaded ? '' : 'opacity-0'}`}
+            className={`absolute inset-0 w-full h-full object-cover object-top ${imgLoaded ? '' : 'opacity-0'}`}
           />
         )}
       </div>

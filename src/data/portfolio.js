@@ -149,7 +149,7 @@ export const sideProjects = [
     demo: 'https://bday-recap.vercel.app',
     repo: 'https://github.com/cherrycoding0/bday-recap',
     image: '/portfolio/bday.png',
-    featured: false,
+    featured: true,
   },
   {
     id: 'picbti',
@@ -157,34 +157,16 @@ export const sideProjects = [
     description: '이미지 분석과 음성 합성',
     design: '',
     stack: '',
-    demo: '',
+    demo: 'https://pic-bti.netlify.app/',
     repo: '',
-    featured: false,
-  },
-  {
-    id: 'guestbook',
-    name: '픽셀 방명록',
-    description: 'PR 기반 개발',
-    design: '',
-    stack: '',
-    demo: '',
-    repo: '',
-    featured: false,
-  },
-  {
-    id: 'notion-diary',
-    name: '노션 로그인 일기 앱',
-    description: 'OAuth 2.0',
-    design: '',
-    stack: '',
-    demo: '',
-    repo: '',
-    featured: false,
+    image: '/portfolio/pick.png',
+    featured: true,
   },
 ]
 
-// 홈의 "더 보기" 줄 (/projects 로 가는 링크)
-export const sideMore = '더 보기: 생일 축하 페이지(실시간 롤링페이퍼), 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
+// 홈의 "더 보기" 줄 (/projects 로 가는 링크). 뒤에 featured: false 항목 이름이 자동으로 붙음
+// featured: false 항목이 하나도 없으면 홈에서 숨김
+export const sideMore = '더 보기'
 
 export const postsLabel = '쓴 글'
 export const postsTitle = '작업하며 정리한 글'
