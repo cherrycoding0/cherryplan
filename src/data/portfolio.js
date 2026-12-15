@@ -79,21 +79,24 @@ export const howPageLink = ''
 
 export const careerIntro = {
   label: '경력',
-  title: '자동차 부품 이커머스에서 한 일',
-  text: '2020년 2월부터 B2C 쇼핑몰, B2B, ERP의 프론트엔드를 담당했습니다. 2026년 9월부터 백엔드와 DB까지 범위를 넓혀, 3개월간 신규 기능 3건을 화면부터 프로시저까지 개발해 운영 배포했습니다.',
+  title: '퍼블리셔에서 풀스택까지',
+  text: '2020년 2월 퍼블리셔로 입사해 2024년부터 React 프론트엔드를, 2026년 9월부터 백엔드와 DB까지 맡고 있습니다.',
   mobileText: '자동차 부품 이커머스에서 B2C 쇼핑몰, B2B, ERP를 맡고 있습니다.', // 768px 미만에서 text·note 대신 이 한 줄
   note: '회사 지원 Claude Max로 업무 전반에 AI를 활용하고, 작업 방식·맥락·인수인계 문서를 만들어 팀원 4명과 공유했습니다.', // 소개 아래 한 줄. 비면 숨김
+  start: '2019년 10월 웹 퍼블리셔로 개발 경력 시작', // 화면에는 안 나오고 Ask Julie 만 읽음 (careerIntro 를 통째로 전달)
 }
 
 // 경력 섹션 맨 위 세로 타임라인 (오래된 것부터, 최근일수록 점 색이 진함)
 export const careerTimeline = [
-  { date: '2020.02', title: '프론트엔드로 입사', desc: 'B2C 쇼핑몰, B2B, ERP 화면을 맡아 개발 요청을 처리했습니다.' },
-  { date: '2024 ~ 2025', title: '쇼핑몰 React 리뉴얼', desc: '사내 유일한 프론트엔드 담당으로 외주 개발사와 조율하고, 게시판과 마이페이지를 직접 개발했습니다.' },
+  { date: '2019.10', title: '웹 퍼블리셔로 시작', desc: 'CJ오쇼핑 V커머스운영팀(계약직)에서 자사몰 2곳의 PC·모바일 화면을 혼자 퍼블리싱했고, 계약을 1개월 연장했습니다.' },
+  { date: '2020.02', title: '퍼블리셔로 입사', desc: '자동차 부품 이커머스에서 JSP 기반 쇼핑몰 퍼블리싱, Adobe XD 시안 제작, jQuery로 UI 개선을 맡았습니다.' },
+  { date: '2024', title: 'React 프론트엔드 전환', desc: 'React 화면 개발을 시작하고, 2025년 쇼핑몰 React 리뉴얼에서 게시판과 마이페이지를 직접 개발했습니다.' },
   { date: '2026', title: '운영 요청 처리 표준화', desc: '반복 요청을 SQL 모음으로 표준화해 건당 처리 시간을 30분~1시간에서 약 15분으로 줄였습니다.' },
   { date: '2026.09', title: '풀스택 전환', desc: 'Java, Spring Boot, SQL Server 저장 프로시저까지 맡아 3개월간 신규 기능 3건을 개발했습니다.' },
   { date: '2026.10', title: '비회원 구매 오픈', desc: '프론트엔드, 백엔드, DB까지 혼자 개발. 화면 17종, API 20개. 오픈 후 2개월간 장애 0건.' },
 ]
-export const careerCardsTitle = '주요 프로젝트'
+// 경력 카드 묶음 제목. 화면에서 뒤에 " N건" 을 붙임 (PC 소제목, 768px 미만 접기 제목 공통)
+export const careerCardsTitle = '자동차 부품 이커머스 · 주요 프로젝트'
 
 export const careers = [
   {
@@ -378,11 +381,15 @@ export const skillGroups = [
   { label: '배포·운영', items: [w('Git'), w('Jenkins'), sd('GitHub Actions'), sd('Vercel'), sd('Netlify')] },
 ]
 
+// 자격. 이 순서 그대로 표시(날짜순 정렬 안 함). date 가 비면 날짜 칸 없이. Ask Julie 도 이 목록을 읽음
 export const licenses = [
-  '정보처리산업기사',
-  'SQLD',
-  'ERP정보관리사(회계, 물류, 인사)',
-  '정보처리기사 필기 합격',
+  { name: '정보처리산업기사', note: '', issuer: '한국산업인력공단', date: '2016.06' },
+  { name: 'SQLD', note: '', issuer: '한국데이터산업진흥원', date: '2023.04' },
+  { name: '정보처리기사', note: '필기 합격 · 실기 2027 응시 예정', issuer: '한국산업인력공단', date: '' },
+  { name: 'ERP정보관리사 2급', note: '회계, 물류, 인사', issuer: '한국생산성본부', date: '2014.06 ~ 2015.05' },
+  { name: '사무자동화산업기사', note: '', issuer: '한국산업인력공단', date: '2015.10' },
+  { name: 'GTQ 1급', note: '', issuer: '한국생산성본부', date: '2019.09' },
+  { name: '컴퓨터활용능력 2급', note: '', issuer: '대한상공회의소', date: '2015.08' },
 ]
 
 // 수료. url 이 있으면 이름에 링크. 홈에서는 Anthropic 과정을 한 줄로 묶어 표시

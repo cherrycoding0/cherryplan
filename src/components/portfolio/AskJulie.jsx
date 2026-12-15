@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { askSuggestions, sections } from '../../data/portfolio'
-import { prefersReducedMotion } from './motion'
+import { jumpToSection } from './sectionJump'
 import { copyEmail } from './copyEmail'
-import { ASK_DAILY, ASK_URL, setAskRemaining, setAskStatus, useAskState } from './askStore'
+import { ASK_DAILY, ASK_URL, getAskChat, setAskChat, setAskRemaining, setAskStatus, useAskState } from './askStore'
 
 // Ask Julie 질문 영역: netlify/functions/ask-julie.js 에 묻고 포폴 근거 답변을 보여 준다.
 // 메인 AI 창(HeroAiWindow)과 구석 치즈냥 창(CornerCat)이 같이 쓴다. 남은 횟수는 askStore 로 공유
@@ -20,16 +20,16 @@ function errorText(status, data) {
 // "04 / Career" → "04 Career"
 const sourceLabel = (id) => (sections[id]?.label || id).replace(' / ', ' ')
 
-function goToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-}
-
 // visible: false 면 자리만 잡고 숨김(메인 창 재생 중). inPanel: 구석 치즈냥 창 안(항상 펼침, 위 구분선 없음)
-export default function AskArea({ visible = true, inPanel = false }) {
+// onSource: 근거 링크를 눌렀을 때. 없으면 바로 섹션으로 이동(메인 창). 구석 창은 창을 닫은 뒤 이동
+export default function AskArea({ visible = true, inPanel = false, onSource = jumpToSection }) {
   const [text, setText] = useState('')
-  const { status, remaining } = useAskState()
-  const [pending, setPending] = useState(false)
-  const [answer, setAnswer] = useState(null) // { q, a, sources, error }
+  const { status, remaining, chats } = useAskState()
+  // 마지막 질문·답변은 askStore 에 창별로 보관 (구석 창을 닫았다 열어도 유지)
+  const scope = inPanel ? 'panel' : 'hero'
+  const { answer, pending } = chats[scope] || getAskChat(scope)
+  const setPending = (v) => setAskChat(scope, { pending: v })
+  const setAnswer = (v) => setAskChat(scope, { answer: v })
   // 768px 미만 메인 창: 처음엔 "Julie에게 질문하기" 버튼만. 누르면 펼치고 입력창에 커서
   const [open, setOpen] = useState(inPanel)
   const inputRef = useRef(null)
@@ -179,7 +179,7 @@ export default function AskArea({ visible = true, inPanel = false }) {
                       <button
                         key={id}
                         type="button"
-                        onClick={() => goToSection(id)}
+                        onClick={() => onSource(id)}
                         className="min-h-[44px] bg-transparent border-0 p-0 text-xs text-[#A0A3B1] underline underline-offset-2 hover:text-white cursor-pointer"
                       >
                         {sourceLabel(id)}

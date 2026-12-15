@@ -5,6 +5,7 @@ import CatAvatar from './CatAvatar'
 import AskArea from './AskJulie'
 import { HERO_AI_ID } from './HeroAiWindow'
 import { usePomodoroContext } from '../../context/PomodoroContext'
+import { jumpToSection } from './sectionJump'
 
 // 화면 오른쪽 아래 구석 치즈냥 버튼. 메인 AI 창이 화면 위로 지나가면 통통 튀어나온다.
 // 누르면 Ask Julie 작은 창(PC: 버튼 위 / 768px 미만: 아래에서 올라오는 시트). 질문·남은 횟수는 메인 창과 공유
@@ -74,6 +75,8 @@ export default function CornerCat() {
   const panelRef = useRef(null)
   const closeRef = useRef(null)
   const wasOpen = useRef(false)
+  // 근거 링크로 닫을 때 갈 섹션 id. 있으면 닫힌 뒤 버튼 대신 그 섹션 제목으로 포커스
+  const jumpTo = useRef(null)
   const shown = pastHero || open
   const bubble = useBubbleCycle(shown)
   const stackBottom = usePomodoroStackBottom()
@@ -102,9 +105,21 @@ export default function CornerCat() {
         document.removeEventListener('keydown', onKey)
       }
     }
-    if (wasOpen.current) buttonRef.current?.focus()
+    if (jumpTo.current) {
+      // 창을 먼저 닫고(이 렌더에서 사라짐) → 섹션으로 스크롤 → 제목 포커스 → 반짝
+      const id = jumpTo.current
+      jumpTo.current = null
+      jumpToSection(id)
+    } else if (wasOpen.current) {
+      buttonRef.current?.focus()
+    }
     return undefined
   }, [open])
+
+  function closeAndJump(id) {
+    jumpTo.current = id
+    setOpen(false)
+  }
 
   const current = !open && bubble >= 0 ? BUBBLES[bubble] : null
 
@@ -139,7 +154,7 @@ export default function CornerCat() {
               </button>
             </div>
             <div className="px-5 pt-4 pb-6 overflow-y-auto overscroll-contain">
-              <AskArea inPanel />
+              <AskArea inPanel onSource={closeAndJump} />
             </div>
           </div>
         </>

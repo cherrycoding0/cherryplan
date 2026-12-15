@@ -219,6 +219,38 @@ body {
   100% { opacity: 0; }
 }
 
+/* 근거 링크로 이동한 섹션 제목: 포커스는 받되 테두리는 안 보이게 (sectionJump.js) */
+.pf-focus-target:focus {
+  outline: none;
+}
+/* 근거 링크로 이동한 섹션: 연분홍 테두리가 1초 반짝였다 사라짐. 동작 줄이기면 아래에서 opacity 만 */
+.pf-flash {
+  position: relative;
+}
+.pf-flash::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 3px solid #FFB8CA;
+  border-radius: 18px;
+  pointer-events: none;
+  animation: pf-flash 1s ease-out both;
+}
+@keyframes pf-flash {
+  0% { opacity: 0; transform: scale(0.98); }
+  20% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.45; }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes pf-flash-fade {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  45% { opacity: 0.45; }
+  65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-reveal,
   .pf-reveal.is-in {
@@ -243,6 +275,9 @@ body {
   }
   .pf-heart {
     display: none;
+  }
+  .pf-flash::after {
+    animation-name: pf-flash-fade;
   }
   .pf-heart-calm {
     display: block;

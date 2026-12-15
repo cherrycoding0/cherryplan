@@ -31,7 +31,10 @@ export default function CareerSection() {
       </PopGroup>
 
       <div className="flex flex-col gap-2 max-w-[760px] mt-4">
-        <h3 className="m-0 text-[20px] font-bold text-pf-ink">{careerCardsTitle}</h3>
+        {/* PC 소제목. 768px 미만은 아래 접기 제목이 같은 문구라 숨김 */}
+        <h3 className="m-0 text-[20px] font-bold text-pf-ink max-md:hidden">
+          {careerCardsTitle} {careers.length}건
+        </h3>
         <p className="m-0 text-base leading-[1.7] text-pf-muted max-md:hidden">{careerIntro.text}</p>
         {careerIntro.note && <p className="m-0 text-base leading-[1.7] text-pf-muted max-md:hidden">{careerIntro.note}</p>}
         {careerIntro.mobileText && (
@@ -59,7 +62,7 @@ export default function CareerSection() {
       {/* 768px 미만: 카드 6장을 한 번 더 접어 둠. 펼치면 카드마다 분류·제목·결과만 보이고, 누르면 문제/한 일 */}
       <details className="md:hidden group/all -mt-3">
         <summary className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-pf-accent cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-          주요 프로젝트 {careers.length}건 보기
+          {careerCardsTitle} {careers.length}건
           <span className="transition-transform group-open/all:rotate-180 motion-reduce:transition-none" aria-hidden="true">
             ▾
           </span>

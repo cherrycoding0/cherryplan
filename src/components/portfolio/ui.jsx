@@ -29,10 +29,17 @@ export function Squiggle({ className = '' }) {
 export function SectionHead({ id, label, title, children }) {
   return (
     <div id={id} className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
-      <div className="text-[13px] font-semibold tracking-[0.04em] text-pf-accent">{label}</div>
+      {/* 근거 링크로 이동할 때 포커스 받는 자리(tabindex=-1, 테두리 안 보임). 제목 없으면 라벨이 받음 */}
+      <div
+        data-section-label
+        tabIndex={title ? undefined : -1}
+        className="pf-focus-target text-[13px] font-semibold tracking-[0.04em] text-pf-accent"
+      >
+        {label}
+      </div>
       {title && (
         <>
-          <h2 className="m-0 text-[24px] md:text-[30px] leading-[1.3] break-keep font-bold text-pf-ink">{title}</h2>
+          <h2 tabIndex={-1} className="pf-focus-target m-0 text-[24px] md:text-[30px] leading-[1.3] break-keep font-bold text-pf-ink">{title}</h2>
           <Squiggle className="-mt-0.5" />
         </>
       )}
