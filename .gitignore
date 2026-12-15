@@ -5,3 +5,7 @@ dist
 .DS_Store
 .claude/
 scripts/
+
+# 포트폴리오 증빙 원본(GA·분석 캡처)은 저장소에 올리지 않음
+public/portfolio/*_ga.png
+public/portfolio/*_anal.*
