@@ -13,7 +13,7 @@ export default function Apps() {
       <section id="showcase" className="flex flex-col gap-7 scroll-mt-24">
         <SectionHead label="미니앱 모음" title={`실전 프로젝트 ${showcaseApps.length}개`}>
           <p className="m-0 text-base leading-[1.7] text-pf-muted">
-            실제 사용자를 위해 기획하고 배포한 서비스예요.
+            실제 사용자를 위해 기획하고 배포한 서비스입니다.
           </p>
         </SectionHead>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -26,7 +26,7 @@ export default function Apps() {
       <section id="miniapps" className="flex flex-col gap-7 scroll-mt-24">
         <SectionHead label="미니앱 모음" title={`연습 미니앱 ${miniApps.length}개`}>
           <p className="m-0 text-base leading-[1.7] text-pf-muted">
-            기능 단위로 빠르게 만들어 본 앱이에요. 카드를 누르면 바로 실행돼요.
+            기능 단위로 빠르게 만들어 본 앱입니다. 카드를 누르면 바로 실행됩니다.
           </p>
         </SectionHead>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

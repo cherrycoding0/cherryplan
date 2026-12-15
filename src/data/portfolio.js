@@ -22,7 +22,7 @@ export const profile = {
 export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contactSubject)}`
 
 export const stats = [
-  { value: '13만 명', desc: '유형 테스트 참여' },
+  { value: '17만 명', desc: '유형 테스트 누적 사용자' },
   { value: '9개', desc: '미니앱 7일 제작' },
   { value: '3개월', desc: '백엔드 전환 후 신규 기능 3건' },
   { value: '7년 차', desc: '프론트엔드에서 풀스택으로' },
@@ -116,7 +116,7 @@ export const sideProjects = [
   {
     id: 'quiz',
     name: '캐릭터 유형 테스트',
-    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 방문자 13만 명을 기록했습니다(Google Analytics 기준, 2026.12).',
+    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 사용자 17만 명 이상을 기록했습니다(Google Analytics, 2026.01~12).',
     design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회를 기록했습니다.',
     stack: 'React, TypeScript, Vite, Vercel',
     demo: 'https://the-kings-warden2.vercel.app/',
@@ -144,7 +144,7 @@ export const sideProjects = [
   {
     id: 'shorts',
     name: '영상 분석 파이프라인',
-    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석하도록 만들었습니다.',
+    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석하도록 만들었습니다. 자동 생성한 쇼츠 최고 조회수 5만 회를 기록했습니다.',
     design: '예약 실행, 알림, 결과 사이트 자동 배포까지 한 흐름으로 묶었습니다.',
     stack: 'Python, LLM API, GitHub Actions',
     demo: '',
@@ -165,7 +165,7 @@ export const sideProjects = [
     repo: '',
     image: '/portfolio/minihome.png',
     ai: '픽셀 미니룸, 화면 코드',
-    me: '싸이월드 감성 재현 범위, 꾸미기 기능',
+    me: '레트로 감성 재현 범위, 꾸미기 기능',
     featured: true,
   },
   {
