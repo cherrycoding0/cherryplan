@@ -7,13 +7,6 @@ export default function Footer() {
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5">
           <a
-            href="mailto:cherrycoding0@gmail.com"
-            className="flex items-center gap-1.5 hover:text-[#FF6B8A] transition-colors"
-          >
-            <span aria-hidden="true">💌</span>
-            cherrycoding0@gmail.com
-          </a>
-          <a
             href="https://cherrycoding0.tistory.com/"
             target="_blank"
             rel="noopener noreferrer"
