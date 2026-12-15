@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react'
 
 export const CARD = 'bg-white border border-pf-line rounded-xl'
 
-// 섹션 위의 작은 라벨 + 제목
+// 섹션 위의 작은 라벨 + 제목 (title 이 없으면 라벨만)
 export function SectionHead({ id, label, title, children }) {
   return (
     <div id={id} className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
       <div className="text-[13px] font-semibold tracking-[0.04em] text-pf-accent">{label}</div>
-      <h2 className="m-0 text-[30px] leading-[1.3] font-bold text-pf-ink">
-        {title}
-      </h2>
+      {title && <h2 className="m-0 text-[30px] leading-[1.3] font-bold text-pf-ink">{title}</h2>}
       {children}
     </div>
   )

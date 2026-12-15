@@ -18,6 +18,21 @@ export const profile = {
 }
 
 
+// 홈 섹션 순서와 제목 위 작은 라벨. id 는 헤더 메뉴·주소(#id) 에 쓰임
+export const sections = {
+  about: { id: 'about', label: '01 / About' },
+  how: { id: 'how', label: '02 / How I work' },
+  projects: { id: 'projects', label: '03 / Projects' },
+  career: { id: 'career', label: '04 / Career' },
+  skills: { id: 'skills', label: '05 / Skills' },
+  writing: { id: 'writing', label: '06 / Writing' },
+  contact: { id: 'contact', label: '07 / Contact' },
+}
+
+// 메인 라벨 아래 한 줄: 이름(굵게) + 이 문구(회색)
+export const aboutLine = '박주리, 풀스택 개발자 7년 차'
+
+// 숫자 줄: value 앞쪽 숫자가 0 부터 카운트업
 export const stats = [
   { value: '17만 명', desc: '유형 테스트 누적 사용자' },
   { value: '9개', desc: '미니앱 7일 제작' },
@@ -34,6 +49,8 @@ export const aiWorkSteps = [
   { title: '구현', desc: '기획 대화와 코딩 작업을 나눠, 바뀌면 안 되는 범위를 먼저 정합니다' },
   { title: '점검', desc: '비밀값, 공개 범위, 빌드를 직접 확인하고 배포합니다' },
 ]
+// 4단계 아래 "이 사이트를 만든 과정 보기 →" 링크 주소. 비어 있으면 숨김 (5단계에서 '/how')
+export const howPageLink = ''
 
 export const careerIntro = {
   label: '경력',
@@ -41,6 +58,16 @@ export const careerIntro = {
   text: '2020년 2월부터 B2C 쇼핑몰, B2B, ERP의 프론트엔드를 담당했습니다. 2026년 9월부터 백엔드와 DB까지 범위를 넓혀, 3개월간 신규 기능 3건을 화면부터 프로시저까지 개발해 운영 배포했습니다.',
   note: '회사 지원 Claude Max로 업무 전반에 AI를 활용하고, 작업 방식·맥락·인수인계 문서를 만들어 팀원 4명과 공유했습니다.', // 소개 아래 한 줄. 비면 숨김
 }
+
+// 경력 섹션 맨 위 세로 타임라인 (오래된 것부터, 최근일수록 점 색이 진함)
+export const careerTimeline = [
+  { date: '2020.02', title: '프론트엔드로 입사', desc: 'B2C 쇼핑몰, B2B, ERP 화면을 맡아 개발 요청을 처리했습니다.' },
+  { date: '2024 ~ 2025', title: '쇼핑몰 React 리뉴얼', desc: '사내 유일한 프론트엔드 담당으로 외주 개발사와 조율하고, 게시판과 마이페이지를 직접 개발했습니다.' },
+  { date: '2026', title: '운영 요청 처리 표준화', desc: '반복 요청을 SQL 모음으로 표준화해 건당 처리 시간을 30분~1시간에서 약 15분으로 줄였습니다.' },
+  { date: '2026.09', title: '풀스택 전환', desc: 'Java, Spring Boot, SQL Server 저장 프로시저까지 맡아 3개월간 신규 기능 3건을 개발했습니다.' },
+  { date: '2026.10', title: '비회원 구매 오픈', desc: '프론트엔드, 백엔드, DB까지 혼자 개발. 화면 17종, API 20개. 오픈 후 2개월간 장애 0건.' },
+]
+export const careerCardsTitle = '주요 프로젝트'
 
 export const careers = [
   {
@@ -282,6 +309,17 @@ export const caseStudies = {
     results: ['공개 후 업데이트 예정 (방문자 수, 방명록 수)'],
   },
 }
+
+// 홈 Projects 벤토 그리드: 놓는 순서와 칸 크기·추가 표시 (id 는 sideProjects 의 id)
+// size: hero(2열×2행) · tall(1열×2행) · wide(3열) · 없으면 1칸
+export const bento = [
+  { id: 'minihome', size: 'hero', tags: ['16일, 커밋 131개'] },
+  { id: 'quiz', size: 'tall', metric: { value: '17만 명', label: '누적 사용자, Google Analytics 2026.01~12' } },
+  { id: 'ticket', live: '운영 중, 매일 자동 수집' },
+  { id: 'bday' },
+  { id: 'picbti' },
+  { id: 'shorts', size: 'wide' },
+]
 
 export const sideMore = '더 보기'
 
