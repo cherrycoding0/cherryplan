@@ -2,7 +2,8 @@
 // 문구를 바꿀 때는 여기만 고치면 됩니다.
 
 export const profile = {
-  name: '박주리',
+  name: 'Julie Park',
+  nameKo: '박주리', // 헤더에서 이름 옆에 작은 글씨로 표시
   label: '풀스택 개발자, 7년 차',
   headline: '기획서 분석부터 운영 배포까지!',
   intro: [
@@ -12,7 +13,7 @@ export const profile = {
   github: 'https://github.com/cherrycoding0',
   linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
-  email: '', // 비어 있으면 푸터에 이메일을 표시하지 않음
+  email: 'wnfl2828@gmail.com', // 비어 있으면 푸터에 이메일을 표시하지 않음
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
 }
 
