@@ -53,11 +53,12 @@ function AskArea({ visible }) {
       .then(async (r) => {
         const data = await r.json().catch(() => ({}))
         if (!alive) return
-        if (r.status === 503) return setStatus('off')
+        // 200 이 아니면(꺼짐 503, 서버 오류 502 등) 질문 버튼 대신 안내 한 줄
+        if (!r.ok) return setStatus('off')
         if (typeof data.remaining === 'number') setRemaining(data.remaining)
         setStatus('on')
       })
-      .catch(() => alive && setStatus('on'))
+      .catch(() => alive && setStatus('off'))
     return () => {
       alive = false
     }

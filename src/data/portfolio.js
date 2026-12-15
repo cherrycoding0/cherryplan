@@ -335,7 +335,7 @@ export const caseStudies = {
 // size: hero(2열×2행) · tall(1열×2행) · wide(3열) · 없으면 1칸
 export const bento = [
   { id: 'minihome', size: 'hero', tags: ['16일, 커밋 131개'] },
-  { id: 'quiz', size: 'tall', metric: { value: '17만 명', label: '누적 사용자, Google Analytics 2026.01~12' } },
+  { id: 'quiz', size: 'tall', metric: { value: '17만 명', caption: '누적 사용자', source: 'Google Analytics 2026.01~12' } },
   { id: 'ticket', live: '운영 중, 매일 자동 수집' },
   { id: 'bday' },
   { id: 'picbti' },
