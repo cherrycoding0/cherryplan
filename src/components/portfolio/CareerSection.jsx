@@ -36,8 +36,9 @@ export default function CareerSection() {
         {careerIntro.note && <p className="m-0 text-base leading-[1.7] text-pf-muted">{careerIntro.note}</p>}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* 768px 이상: 카드 그대로 */}
         {careers.map((c) => (
-          <article key={c.title} className={`${CARD} p-6 flex flex-col gap-3`}>
+          <article key={c.title} className={`${CARD} p-6 flex-col gap-3 hidden md:flex`}>
             <div className="text-[13px] font-semibold text-pf-accent">{c.tag}</div>
             <h4 className="m-0 text-xl leading-[1.35] font-bold">{c.title}</h4>
             <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
@@ -50,6 +51,32 @@ export default function CareerSection() {
               <b>결과</b> {c.result}
             </p>
           </article>
+        ))}
+        {/* 768px 미만: 분류·제목·결과만 보이고, 누르면 문제/한 일이 펼쳐짐 */}
+        {careers.map((c) => (
+          <details key={c.title} className={`${CARD} md:hidden group`}>
+            <summary className="p-5 flex flex-col gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center justify-between gap-3">
+                <span className="text-[13px] font-semibold text-pf-accent">{c.tag}</span>
+                <span className="text-[13px] font-semibold text-pf-muted">
+                  <span className="group-open:hidden">자세히 ▾</span>
+                  <span className="hidden group-open:inline">접기 ▴</span>
+                </span>
+              </span>
+              <h4 className="m-0 text-lg leading-[1.35] font-bold break-keep">{c.title}</h4>
+              <p className="m-0 text-[15px] leading-[1.6] bg-pf-result rounded-lg px-3 py-2.5">
+                <b>결과</b> {c.result}
+              </p>
+            </summary>
+            <div className="px-5 pb-5 -mt-1 flex flex-col gap-3">
+              <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
+                <b className="text-pf-ink">문제</b> {c.problem}
+              </p>
+              <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
+                <b className="text-pf-ink">한 일</b> {c.action}
+              </p>
+            </div>
+          </details>
         ))}
       </div>
     </Reveal>

@@ -7,7 +7,7 @@ export function SectionHead({ id, label, title, children }) {
   return (
     <div id={id} className="flex flex-col gap-2 scroll-mt-32 md:scroll-mt-20">
       <div className="text-[13px] font-semibold tracking-[0.04em] text-pf-accent">{label}</div>
-      {title && <h2 className="m-0 text-[30px] leading-[1.3] font-bold text-pf-ink">{title}</h2>}
+      {title && <h2 className="m-0 text-[24px] md:text-[30px] leading-[1.3] break-keep font-bold text-pf-ink">{title}</h2>}
       {children}
     </div>
   )
