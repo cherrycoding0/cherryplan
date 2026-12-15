@@ -210,10 +210,10 @@ export const postsTitle = '작업하며 정리한 글'
 
 // url 이 빈 항목은 화면에 표시하지 않음. 전부 비어 있으면 "쓴 글" 섹션 자체가 숨겨짐
 export const posts = [
-  { title: 'Claude API로 유튜브 쇼츠 자동화 파이프라인 만들기', url: '' },
-  { title: '7년차 개발자의 첫 바이브코딩 경험담', url: '' },
-  { title: '2026년 프론트엔드 개발자의 직무가 바뀌고 있어', url: '' },
-  { title: 'Claude Cowork에 Figma MCP 연결해서 카드뉴스 만들기', url: '' },
+  { title: 'AI로 조회수 108만 유형 테스트 만든 법', url: 'https://cherrycoding0.tistory.com/9' },
+  { title: 'AI 유형 테스트 주제 잡는 법 + 원샷 프롬프트 공개', url: 'https://cherrycoding0.tistory.com/10' },
+  { title: "카카오 옴니AI 'Kanana-o' 사용기", url: 'https://cherrycoding0.tistory.com/19' },
+  { title: '바이브코딩 후기: 프론트엔드 7년 차의 솔직 리뷰', url: 'https://cherrycoding0.tistory.com/27' },
 ]
 
 export const stackLabel = '기술과 자격'
