@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { CARD } from './ui'
 
-// 사이드 프로젝트 카드. 캡처는 public/portfolio/<id>.png, 없으면 빈 칸에 이름만 표시.
+// 사이드 프로젝트 카드. 캡처는 project.image 경로, 없거나 못 불러오면 빈 칸에 이름만 표시.
 export default function ProjectCard({ project }) {
-  const { id, name, description, design, stack, demo, repo } = project
+  const { name, image, description, design, stack, demo, repo } = project
   const [imgFailed, setImgFailed] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
 
@@ -14,9 +14,9 @@ export default function ProjectCard({ project }) {
         <span className="text-[15px] font-semibold text-pf-muted px-4 text-center" aria-hidden={imgLoaded}>
           {name}
         </span>
-        {!imgFailed && (
+        {image && !imgFailed && (
           <img
-            src={`/portfolio/${id}.png`}
+            src={image}
             alt={imgLoaded ? `${name} 화면` : ''}
             loading="lazy"
             onLoad={() => setImgLoaded(true)}

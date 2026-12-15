@@ -91,7 +91,8 @@ export const rulesNote =
 export const sideLabel = '사이드 프로젝트'
 export const sideTitle = '직접 기획하고 배포한 것들'
 
-// 새 프로젝트 추가: 항목 하나 + public/portfolio/<id>.png
+// 새 프로젝트 추가: 항목 하나 + 캡처를 public/portfolio/ 에 넣고 image 에 경로 지정
+// image 가 없으면 캡처 자리에 프로젝트 이름만 표시
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시
 // demo, repo 는 값이 있을 때만 링크로 표시
 export const sideProjects = [
@@ -103,6 +104,7 @@ export const sideProjects = [
     stack: 'React, TypeScript, Vite, Vercel',
     demo: 'https://the-kings-warden2.vercel.app/',
     repo: '',
+    image: '/portfolio/quiz.png',
     featured: true,
   },
   {
@@ -113,6 +115,7 @@ export const sideProjects = [
     stack: 'Node.js, GitHub Actions, Supabase',
     demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
     repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
+    image: '/portfolio/ticket.png',
     featured: true,
   },
   {
@@ -123,6 +126,7 @@ export const sideProjects = [
     stack: 'Python, LLM API, GitHub Actions',
     demo: '',
     repo: '',
+    image: '/portfolio/shorts.png',
     featured: true,
   },
   {
@@ -133,6 +137,7 @@ export const sideProjects = [
     stack: 'React, TypeScript, Supabase, Vercel',
     demo: '',
     repo: '',
+    image: '/portfolio/minihome.png',
     featured: true,
   },
   {
@@ -143,6 +148,7 @@ export const sideProjects = [
     stack: 'Next.js, TypeScript, Supabase',
     demo: 'https://bday-recap.vercel.app',
     repo: 'https://github.com/cherrycoding0/bday-recap',
+    image: '/portfolio/bday.png',
     featured: false,
   },
   {
