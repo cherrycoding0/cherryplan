@@ -5,17 +5,20 @@ export const profile = {
   name: 'Julie Park',
   nameKo: '박주리', // 헤더에서 이름 옆에 작은 글씨로 표시
   label: '풀스택 개발자, 7년 차',
-  headline: '기획서 분석부터 운영 배포까지!',
+  headline: '아이디어 하나로 서비스 하나를,\n혼자서도 끝까지 만듭니다.', // \n 위치에서 줄바꿈
   intro: [
-    'React로 시작해 Java, Spring Boot와 SQL Server 저장 프로시저까지 맡고 있습니다.',
-    'AI와 함께 빠르게 구현하되 결정과 운영은 직접 책임집니다.',
+    '기획, UI/UX, 개발, 배포, 알리기까지. AI와 역할을 나눠 빠르게 만들고, 결정과 책임은 제가 집니다.',
   ],
   github: 'https://github.com/cherrycoding0',
   linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
   email: 'wnfl2828@gmail.com', // 비어 있으면 푸터에 이메일을 표시하지 않음
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
+  contactSubject: '[작업 문의]', // "작업 문의" 버튼 메일 제목
 }
+
+// "작업 문의" 버튼 링크 (홈 상단, 푸터 공통)
+export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contactSubject)}`
 
 export const stats = [
   { value: '1개월', desc: '신규 기능을 기획서 분석부터 운영 배포까지 단독으로 완료한 기간' },

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { apps } from '../data/apps'
 import {
   profile,
+  contactHref,
   stats,
   careerIntro,
   careers,
@@ -76,7 +77,7 @@ export default function PortfolioHome() {
       {/* 소개 */}
       <section className="flex flex-col gap-6">
         <div className="text-[15px] font-semibold text-pf-accent">{profile.label}</div>
-        <h1 className="m-0 text-[32px] md:text-[52px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px]">
+        <h1 className="m-0 text-[32px] md:text-[52px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line">
           {profile.headline}
         </h1>
         <p className="m-0 text-base md:text-lg leading-[1.7] text-pf-muted max-w-[720px]">
@@ -112,6 +113,9 @@ export default function PortfolioHome() {
             className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
           >
             LinkedIn
+          </a>
+          <a href={contactHref} className={`${BTN} bg-pf-accent hover:bg-pf-accent-hover text-white font-bold`}>
+            작업 문의
           </a>
         </div>
       </section>
