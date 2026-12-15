@@ -27,6 +27,7 @@ import HeroAiWindow from '../components/portfolio/HeroAiWindow'
 import BeforeAfter from '../components/portfolio/BeforeAfter'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 import { Reveal } from '../components/portfolio/motion'
+import CatAvatar from '../components/portfolio/CatAvatar'
 
 // 알약 모양 테두리 버튼 (메인 GitHub·LinkedIn·Contact). 768px 미만은 같은 폭 3칸 한 줄
 const PILL =
@@ -105,9 +106,13 @@ export default function PortfolioHome() {
       <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
           <SectionHead id={sections.about.id} label={sections.about.label} />
-          <p className="m-0 -mt-3 text-[17px]">
-            <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted">{aboutLine}</span>
-          </p>
+          {/* 캐릭터(PC 72px, 768px 미만 56px) + 이름 줄, 세로 가운데 */}
+          <div className="-mt-3 flex items-center gap-3">
+            <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
+            <p className="m-0 text-[17px]">
+              <b className="text-pf-ink">{profile.name}</b> <span className="text-pf-muted whitespace-nowrap">{aboutLine}</span>
+            </p>
+          </div>
           <h1 className="m-0 text-[28px] md:text-[32px] lg:text-[40px] min-[1280px]:text-[46px] leading-[1.25] tracking-[-0.01em] font-bold max-w-[880px] whitespace-pre-line break-keep">
             {profile.headline}
           </h1>
