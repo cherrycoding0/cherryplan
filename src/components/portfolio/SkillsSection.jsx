@@ -61,11 +61,27 @@ export default function SkillsSection() {
       <PopGroup className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
         <div style={{ '--i': 0 }} className={`pf-pop ${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3`}>
           <h3 className="m-0 text-[16px] md:text-[17px] font-bold text-pf-ink">자격</h3>
-          <ul className="m-0 p-0 list-none flex flex-col gap-1 md:gap-1.5 text-[14px] md:text-[15px] leading-[1.6] text-pf-ink">
-            {licenses.map((line) => (
-              <li key={line} className="flex gap-2">
+          {/* 체크 + 이름(굵게) + note(작은 회색) / 오른쪽 발급 기관·날짜. 768px 미만은 이름 줄 아래 "기관 · 날짜" */}
+          <ul className="m-0 p-0 list-none flex flex-col gap-2 md:gap-2.5 text-[14px] md:text-[15px] leading-[1.6] text-pf-ink">
+            {licenses.map((l) => (
+              <li key={l.name} className="flex gap-2">
                 <CheckIcon />
-                {line}
+                <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-baseline md:justify-between md:gap-4">
+                  <p className="m-0 flex flex-wrap items-baseline gap-x-2">
+                    <b className="font-bold">{l.name}</b>
+                    {l.note && <span className="text-[13px] text-pf-muted">{l.note}</span>}
+                  </p>
+                  <p className="m-0 text-[13px] text-pf-muted md:shrink-0 md:text-right">
+                    {l.issuer}
+                    {l.date && (
+                      <>
+                        <span className="md:hidden"> · </span>
+                        <span className="max-md:hidden"> </span>
+                        <span className="tabular-nums md:ml-1">{l.date}</span>
+                      </>
+                    )}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>

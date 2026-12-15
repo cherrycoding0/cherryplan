@@ -378,11 +378,15 @@ export const skillGroups = [
   { label: '배포·운영', items: [w('Git'), w('Jenkins'), sd('GitHub Actions'), sd('Vercel'), sd('Netlify')] },
 ]
 
+// 자격. 이 순서 그대로 표시(날짜순 정렬 안 함). date 가 비면 날짜 칸 없이. Ask Julie 도 이 목록을 읽음
 export const licenses = [
-  '정보처리산업기사',
-  'SQLD',
-  'ERP정보관리사(회계, 물류, 인사)',
-  '정보처리기사 필기 합격',
+  { name: '정보처리산업기사', note: '', issuer: '한국산업인력공단', date: '2016.06' },
+  { name: 'SQLD', note: '', issuer: '한국데이터산업진흥원', date: '2023.04' },
+  { name: '정보처리기사', note: '필기 합격 · 실기 2027 응시 예정', issuer: '한국산업인력공단', date: '' },
+  { name: 'ERP정보관리사 2급', note: '회계, 물류, 인사', issuer: '한국생산성본부', date: '2014.06 ~ 2015.05' },
+  { name: '사무자동화산업기사', note: '', issuer: '한국산업인력공단', date: '2015.10' },
+  { name: 'GTQ 1급', note: '', issuer: '한국생산성본부', date: '2019.09' },
+  { name: '컴퓨터활용능력 2급', note: '', issuer: '대한상공회의소', date: '2015.08' },
 ]
 
 // 수료. url 이 있으면 이름에 링크. 홈에서는 Anthropic 과정을 한 줄로 묶어 표시
