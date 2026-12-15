@@ -36,16 +36,11 @@ function Shot({ project, className = 'aspect-video' }) {
   )
 }
 
-// 미니홈피: 연보라 배경 위 브라우저 창 틀
+// 미니홈피: 연보라 배경 위 둥근 그림자 틀 (캡처에 이미 창 모양이 있어 브라우저 바는 없음)
 function BrowserFrame({ project }) {
   return (
     <div className="bg-[#EDE7F3] p-5 sm:p-8">
       <div className="rounded-lg overflow-hidden border border-[#D9CFE6] bg-white shadow-sm">
-        <div className="flex items-center gap-1.5 px-3 h-7 bg-[#F6F2FA] border-b border-[#E4DCEE]" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F28B82]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F6C26B]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#7FCB8B]" />
-        </div>
         <Shot project={project} />
       </div>
     </div>
