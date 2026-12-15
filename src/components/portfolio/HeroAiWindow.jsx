@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { heroScript, askSuggestions, sections } from '../../data/portfolio'
 import { prefersReducedMotion, useInViewOnce } from './motion'
 import { copyEmail } from './copyEmail'
+import CatAvatar from './CatAvatar'
 
 // 메인 01 오른쪽 "julie-ai" 창. 실제 작업 기록을 재구성한 대화를 한 줄씩 재생한다.
 // 재생이 끝나면 질문 영역(Ask Julie): netlify/functions/ask-julie.js 에 묻고 포폴 근거 답변을 보여 준다.
@@ -53,11 +54,12 @@ function AskArea({ visible }) {
       .then(async (r) => {
         const data = await r.json().catch(() => ({}))
         if (!alive) return
-        if (r.status === 503) return setStatus('off')
+        // 200 이 아니면(꺼짐 503, 서버 오류 502 등) 질문 버튼 대신 안내 한 줄
+        if (!r.ok) return setStatus('off')
         if (typeof data.remaining === 'number') setRemaining(data.remaining)
         setStatus('on')
       })
-      .catch(() => alive && setStatus('on'))
+      .catch(() => alive && setStatus('off'))
     return () => {
       alive = false
     }
@@ -308,7 +310,8 @@ export default function HeroAiWindow() {
             return (
               <li key={i} className="relative flex gap-3">
                 <span className={`shrink-0 w-6 font-bold ${WHO_COLOR[line.who] || 'text-[#E4E4EC]'} ${started ? '' : 'invisible'}`}>
-                  {line.who}
+                  {/* 화자 "나" 는 치즈냥 얼굴(장식), "AI" 는 글자 */}
+                  {line.who === '나' ? <CatAvatar variant="head" size={20} decorative className="mt-px" /> : line.who}
                 </span>
                 <span className="relative flex-1 min-w-0 break-keep">
                   <span className="invisible">{line.text}</span>

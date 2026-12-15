@@ -97,7 +97,7 @@ function localAskJulie(env) {
         if (env.ASK_JULIE_ENABLED === undefined) process.env.ASK_JULIE_ENABLED = 'true'
         // 요청이 중간에 끊겨도(새로고침 등) dev 서버가 죽지 않게 감쌈
         try {
-          const { handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
+          const { askJulie: handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
           let body = ''
           for await (const chunk of req) body += chunk
           const url = new URL(req.url, 'http://localhost')
