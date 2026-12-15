@@ -84,7 +84,9 @@ function AnimatedRoutes() {
     if (LIST_PATHS.includes(prevPath.current) && prevPath.current !== location.pathname) {
       listScrollY.current[prevPath.current] = window.scrollY
     }
-    window.scrollTo(0, LIST_PATHS.includes(location.pathname) ? listScrollY.current[location.pathname] ?? 0 : 0)
+    // 헤더 "맨 위로" 링크(state.toTop)로 왔으면 저장 위치 대신 맨 위
+    const restore = LIST_PATHS.includes(location.pathname) && !location.state?.toTop
+    window.scrollTo(0, restore ? listScrollY.current[location.pathname] ?? 0 : 0)
     prevPath.current = location.pathname
 
     // 동작 줄이기 설정이면 페이지 전환 효과 없이 바로 보여 줌
