@@ -1,0 +1,143 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { profile } from '../../data/portfolio'
+import CatAvatar from './CatAvatar'
+import AskArea from './AskJulie'
+import { HERO_AI_ID } from './HeroAiWindow'
+
+// 화면 오른쪽 아래 구석 치즈냥 버튼. 메인 AI 창이 화면 위로 지나가면 통통 튀어나온다.
+// 누르면 Ask Julie 작은 창(PC: 버튼 위 / 768px 미만: 아래에서 올라오는 시트). 질문·남은 횟수는 메인 창과 공유
+// body 로 포털: 페이지 전환 효과가 <main> 에 transform 을 남겨 fixed 가 화면 대신 main 에 붙는 걸 피함
+const BUBBLE_MS = 4000
+const BUBBLES = [
+  { text: '궁금한 거 물어보세요' },
+  { text: '방명록도 놀러 와요', href: profile.guestbook },
+  { text: '프로젝트 구경하고 가요' },
+]
+
+const BUBBLE_CLASS =
+  'pf-bubble-in absolute right-0 bottom-full mb-3 whitespace-nowrap rounded-full bg-white border border-pf-band px-3.5 py-1.5 text-[13px] font-semibold text-pf-ink shadow-[0_6px_16px_-6px_rgba(255,107,138,0.6)] after:content-[\'\'] after:absolute after:right-6 after:top-full after:border-[6px] after:border-transparent after:border-t-white'
+
+// 말풍선 3개를 4초 간격으로 한 바퀴만 돌린다. start 가 처음 true 가 되면 시작
+function useBubbleCycle(start) {
+  const [index, setIndex] = useState(-1)
+  const timers = useRef(null)
+  // 한 번 시작하면 끝까지 돈다(숨겨져도 이어서). 언마운트 때만 정리
+  useEffect(() => () => timers.current?.forEach(clearTimeout), [])
+  useEffect(() => {
+    if (!start || timers.current) return
+    setIndex(0)
+    timers.current = BUBBLES.map((_, i) =>
+      setTimeout(() => setIndex(i + 1 < BUBBLES.length ? i + 1 : -1), BUBBLE_MS * (i + 1))
+    )
+  }, [start])
+  return index
+}
+
+export default function CornerCat() {
+  const [pastHero, setPastHero] = useState(false)
+  const [open, setOpen] = useState(false)
+  const buttonRef = useRef(null)
+  const panelRef = useRef(null)
+  const closeRef = useRef(null)
+  const wasOpen = useRef(false)
+  const shown = pastHero || open
+  const bubble = useBubbleCycle(shown)
+
+  // 메인 AI 창이 화면에 보이면 숨김, 화면 위로 지나가면 등장
+  useEffect(() => {
+    const el = document.getElementById(HERO_AI_ID)
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting && e.boundingClientRect.top < 0))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  // 열릴 때 입력창(못 쓰면 닫기 버튼)으로 포커스, 닫히면 버튼으로 복귀. Esc 로 닫기
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true
+      const t = setTimeout(() => {
+        const input = panelRef.current?.querySelector('input:not([disabled])')
+        ;(input || closeRef.current)?.focus()
+      }, 0)
+      const onKey = (e) => e.key === 'Escape' && setOpen(false)
+      document.addEventListener('keydown', onKey)
+      return () => {
+        clearTimeout(t)
+        document.removeEventListener('keydown', onKey)
+      }
+    }
+    if (wasOpen.current) buttonRef.current?.focus()
+    return undefined
+  }, [open])
+
+  const current = !open && bubble >= 0 ? BUBBLES[bubble] : null
+
+  return createPortal(
+    <>
+      {open && (
+        <>
+          {/* 768px 미만: 뒤를 살짝 어둡게, 누르면 닫힘 */}
+          <div className="md:hidden fixed inset-0 z-40 bg-pf-ink/40" aria-hidden="true" onClick={() => setOpen(false)} />
+          <div
+            ref={panelRef}
+            id="corner-ask-julie"
+            role="dialog"
+            aria-label="Ask Julie"
+            className="pf-panel-in fixed z-50 inset-x-0 bottom-0 max-h-[85vh] rounded-t-[20px] md:inset-x-auto md:right-6 md:bottom-[104px] md:w-[380px] md:max-h-[calc(100vh-128px)] md:rounded-[20px] bg-pf-ink shadow-[0_24px_60px_-12px_rgba(26,26,46,0.55)] flex flex-col overflow-hidden"
+          >
+            <div className="flex items-center gap-2.5 pl-4 pr-1 h-12 border-b border-white/10 shrink-0">
+              <CatAvatar variant="head" size={24} decorative />
+              <span className="pf-mono text-[13px] text-[#C9CAD6]">Ask Julie</span>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Ask Julie 닫기"
+                className="ml-auto w-11 h-11 flex items-center justify-center bg-transparent border-0 rounded-full text-[#C9CAD6] hover:text-white cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
+            <div className="px-5 pt-4 pb-6 overflow-y-auto overscroll-contain">
+              <AskArea inPanel />
+            </div>
+          </div>
+        </>
+      )}
+
+      <div
+        className={`pf-corner-cat fixed z-40 right-4 bottom-4 md:right-6 md:bottom-6 ${shown ? '' : 'is-hidden'}`}
+        aria-hidden={!shown}
+      >
+        {current &&
+          (current.href ? (
+            <a key={bubble} href={current.href} target="_blank" rel="noopener noreferrer" className={`${BUBBLE_CLASS} hover:text-pf-accent`}>
+              {current.text} →<span className="sr-only">(새 탭)</span>
+            </a>
+          ) : (
+            <p key={bubble} className={`m-0 pointer-events-none ${BUBBLE_CLASS}`} aria-hidden="true">
+              {current.text}
+            </p>
+          ))}
+        <div className="pf-float">
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Ask Julie 열기"
+            aria-expanded={open}
+            aria-controls={open ? 'corner-ask-julie' : undefined}
+            className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border-2 border-pf-band shadow-[0_8px_20px_-4px_rgba(255,107,138,0.6)] hover:shadow-[0_10px_24px_-4px_rgba(232,67,147,0.6)] flex items-center justify-center cursor-pointer transition-shadow"
+          >
+            <CatAvatar variant="head" size={40} decorative className="md:!w-11 md:!h-11" />
+          </button>
+        </div>
+      </div>
+    </>,
+    document.body
+  )
+}

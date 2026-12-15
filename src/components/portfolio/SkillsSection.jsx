@@ -1,6 +1,6 @@
 import { sections, skillsTitle, skillGroups, licenses, certificates } from '../../data/portfolio'
 import { CARD, SectionHead } from './ui'
-import { Reveal } from './motion'
+import { PopGroup, Reveal } from './motion'
 
 const anthropicCerts = certificates.filter((c) => c.issuer === 'Anthropic')
 const otherCerts = certificates.filter((c) => c.issuer !== 'Anthropic')
@@ -11,10 +11,12 @@ const CHIP = {
   side: { dot: '○', className: 'bg-white border-pf-line-strong text-pf-muted', label: '개인 프로젝트' },
 }
 
-function SkillChip({ name, kind }) {
+function SkillChip({ name, kind, index, delay }) {
   const c = CHIP[kind] || CHIP.side
   return (
-    <li className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 md:px-3 md:py-1 rounded-full border text-[13px] md:text-[14px] leading-[1.5] font-medium ${c.className}`}>
+    <li
+      style={{ '--i': index, '--d': `${delay}ms` }}
+      className={`pf-pop pf-pop-chip inline-flex items-center gap-1.5 px-2.5 py-0.5 md:px-3 md:py-1 rounded-full border text-[13px] md:text-[14px] leading-[1.5] font-medium ${c.className}`}>
       <span className="text-[10px]" aria-hidden="true">
         {c.dot}
       </span>
@@ -42,21 +44,22 @@ export default function SkillsSection() {
         </p>
       </SectionHead>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
-        {skillGroups.map(({ label, items }) => (
-          <div key={label} className={`${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3`}>
+      <PopGroup className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
+        {skillGroups.map(({ label, items }, gi) => (
+          <div key={label} style={{ '--i': gi }} className={`pf-pop ${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3`}>
             <h3 className="m-0 text-[16px] md:text-[17px] font-bold text-pf-ink">{label}</h3>
             <ul className="m-0 p-0 list-none flex flex-wrap gap-1.5 md:gap-2">
-              {items.map((it) => (
-                <SkillChip key={it.name} {...it} />
+              {/* 칩은 카드가 자리 잡은 뒤(카드 순서 × 70ms + 0.2초)부터 순서대로 */}
+              {items.map((it, ci) => (
+                <SkillChip key={it.name} {...it} index={ci} delay={gi * 70 + 200} />
               ))}
             </ul>
           </div>
         ))}
-      </div>
+      </PopGroup>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
-        <div className={`${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3`}>
+      <PopGroup className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
+        <div style={{ '--i': 0 }} className={`pf-pop ${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3`}>
           <h3 className="m-0 text-[16px] md:text-[17px] font-bold text-pf-ink">자격</h3>
           <ul className="m-0 p-0 list-none flex flex-col gap-1 md:gap-1.5 text-[14px] md:text-[15px] leading-[1.6] text-pf-ink">
             {licenses.map((line) => (
@@ -68,7 +71,7 @@ export default function SkillsSection() {
           </ul>
         </div>
 
-        <div id="certs" className={`${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3 scroll-mt-32 md:scroll-mt-20`}>
+        <div id="certs" style={{ '--i': 1 }} className={`pf-pop ${CARD} p-4 md:p-6 flex flex-col gap-2.5 md:gap-3 scroll-mt-32 md:scroll-mt-20`}>
           <h3 className="m-0 text-[16px] md:text-[17px] font-bold text-pf-ink">수료</h3>
           <div className="flex flex-col gap-1 md:gap-2 text-[14px] md:text-[15px] leading-[1.6] text-pf-ink">
             {anthropicCerts.length > 0 && (
@@ -102,7 +105,7 @@ export default function SkillsSection() {
             ))}
           </div>
         </div>
-      </div>
+      </PopGroup>
     </Reveal>
   )
 }

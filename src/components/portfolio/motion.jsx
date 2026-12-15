@@ -41,3 +41,13 @@ export function Reveal({ as: Tag = 'section', className = '', children, ...rest 
     </Tag>
   )
 }
+
+// 카드·칩 묶음: 묶음이 화면에 들어오면 안의 .pf-pop 이 순서대로(style --i) 살짝 커졌다 자리 잡음 (index.css .pf-pop)
+export function PopGroup({ as: Tag = 'div', className = '', children, ...rest }) {
+  const [ref, seen] = useInViewOnce()
+  return (
+    <Tag ref={ref} className={`pf-pop-group ${seen ? 'is-in' : ''} ${className}`} {...rest}>
+      {children}
+    </Tag>
+  )
+}

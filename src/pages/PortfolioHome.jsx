@@ -19,12 +19,13 @@ import AiWorkflow from '../components/portfolio/AiWorkflow'
 import BentoProjects from '../components/portfolio/BentoProjects'
 import CareerSection from '../components/portfolio/CareerSection'
 import ContactBand from '../components/portfolio/ContactBand'
-import HeroAiWindow from '../components/portfolio/HeroAiWindow'
 import BeforeAfter from '../components/portfolio/BeforeAfter'
 import SkillsSection from '../components/portfolio/SkillsSection'
 import { CARD, SectionHead, useFileExists } from '../components/portfolio/ui'
 import { Reveal } from '../components/portfolio/motion'
-import CatAvatar from '../components/portfolio/CatAvatar'
+import PetCat from '../components/portfolio/PetCat'
+import CornerCat from '../components/portfolio/CornerCat'
+import HeroAiWindow, { ASK_ENABLED } from '../components/portfolio/HeroAiWindow'
 
 // 알약 모양 테두리 버튼 (메인 GitHub·Contact). 768px 미만은 같은 폭 칸으로 한 줄
 const PILL =
@@ -50,33 +51,15 @@ export default function PortfolioHome() {
   }, [location.hash])
 
   return (
-    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink max-md:break-keep">
+    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-[152px] md:pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink max-md:break-keep">
       {/* 01 / About. 넓은 화면(761px~)은 2단: 왼쪽 소개, 오른쪽 AI 창. 760px 이하는 소개 아래로 */}
       <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
           <SectionHead id={sections.about.id} label={sections.about.label} />
           {/* 캐릭터(PC 72px, 768px 미만 56px) + 이름 줄, 세로 가운데 */}
           <div className="-mt-3 flex items-center gap-3">
-            {/* 캐릭터 → 치즈냥 마을 방명록(새 탭). 768px 이상에서만 hover·포커스 말풍선 */}
-            {profile.guestbook ? (
-              <a
-                href={profile.guestbook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="치즈냥 마을 방명록으로 이동(새 탭)"
-                className="group relative shrink-0 rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <CatAvatar variant="full" size={72} decorative className="max-md:!w-14 max-md:!h-14" />
-                <span
-                  className="max-md:hidden pointer-events-none absolute left-1/2 bottom-full mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-pf-ink px-3 py-1 text-[12px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 after:content-[''] after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-pf-ink"
-                  aria-hidden="true"
-                >
-                  놀러 와요
-                </span>
-              </a>
-            ) : (
-              <CatAvatar variant="full" size={72} className="max-md:!w-14 max-md:!h-14" />
-            )}
+            {/* 캐릭터: 누르면 깡충 + 픽셀 하트 (방명록은 구석 치즈냥 말풍선·Contact 띠 링크로) */}
+            <PetCat />
             <div className="flex flex-col leading-[1.45]">
               <b className="text-[17px] text-pf-ink">{profile.name}</b>
               <span className="text-[15px] font-semibold text-pf-ink">{aboutRole}</span>
@@ -196,6 +179,9 @@ export default function PortfolioHome() {
 
       {/* 07 / Contact */}
       <ContactBand />
+
+      {/* 구석 치즈냥 (Ask Julie 작은 창). 폰은 위 pb 로 버튼 높이만큼 여백을 둠 */}
+      {ASK_ENABLED && <CornerCat />}
     </div>
   )
 }

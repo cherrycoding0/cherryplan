@@ -11,7 +11,7 @@ import {
   rulesNote,
 } from '../../data/portfolio'
 import { CARD, SectionHead } from './ui'
-import { Reveal } from './motion'
+import { PopGroup, Reveal } from './motion'
 
 // "Anthropic 교육 과정 n개 수료  수료 내역 보기 ▾": 누르면 바로 아래에 과정 목록(수료증 링크)을 펼침
 function AnthropicCerts() {
@@ -62,11 +62,12 @@ export default function AiWorkflow() {
     <Reveal className="flex flex-col gap-7">
       <SectionHead id={sections.how.id} label={sections.how.label} title={aiWorkTitle} />
       {/* 768px 이상: 4단계 카드 / 미만: 테두리 없는 번호 목록 */}
-      <ol className="m-0 p-0 list-none grid grid-cols-1 md:grid-cols-4 gap-4">
+      <PopGroup as="ol" className="m-0 p-0 list-none grid grid-cols-1 md:grid-cols-4 gap-4">
         {aiWorkSteps.map((s, i) => (
           <li
             key={s.title}
-            className="flex gap-3 md:flex-col md:gap-2 md:p-5 md:bg-white md:border md:border-pf-line md:rounded-xl"
+            style={{ '--i': i }}
+            className="pf-pop flex gap-3 md:flex-col md:gap-2 md:p-5 md:bg-white md:border md:border-pf-line md:rounded-xl"
           >
             <span className="md:hidden shrink-0 w-6 h-6 mt-0.5 rounded-full bg-pf-band text-pf-accent text-xs font-bold flex items-center justify-center">
               {i + 1}
@@ -78,7 +79,7 @@ export default function AiWorkflow() {
             </div>
           </li>
         ))}
-      </ol>
+      </PopGroup>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-pf-muted">
         <AnthropicCerts />
         {howPageLink && (
