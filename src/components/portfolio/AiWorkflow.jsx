@@ -10,7 +10,18 @@ import {
   rulesNote,
 } from '../../data/portfolio'
 import { CARD, SectionHead } from './ui'
-import { Reveal } from './motion'
+import { Reveal, prefersReducedMotion } from './motion'
+
+// "수료 내역 보기": Skills 의 수료 접기(폰)를 펼친 뒤 그 위치로 이동
+function openCerts(e) {
+  const box = document.getElementById('certs')
+  if (!box) return
+  e.preventDefault()
+  box.querySelectorAll('details').forEach((d) => {
+    d.open = true
+  })
+  box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
 
 // 02 / How I work: 4단계 가로 카드(폰은 세로) + 맡기는 것과 직접 하는 것 규칙
 export default function AiWorkflow() {
@@ -41,7 +52,7 @@ export default function AiWorkflow() {
         {anthropicCount > 0 && (
           <p className="m-0">
             Anthropic 교육 과정 {anthropicCount}개 수료{' '}
-            <a href="#certs" className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2">
+            <a href="#certs" onClick={openCerts} className="text-pf-accent hover:text-pf-accent-hover underline underline-offset-2">
               수료 내역 보기
             </a>
           </p>

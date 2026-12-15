@@ -100,7 +100,7 @@ export default function PortfolioHome() {
   }, [location.hash])
 
   return (
-    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink">
+    <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-20 flex flex-col gap-14 md:gap-[88px] text-pf-ink max-md:break-keep">
       {/* 01 / About. 넓은 화면(761px~)은 2단: 왼쪽 소개, 오른쪽 AI 창. 760px 이하는 소개 아래로 */}
       <Reveal className="grid grid-cols-1 min-[761px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_400px] gap-10 items-center">
         <div className="flex flex-col gap-6 min-w-0">
@@ -203,18 +203,31 @@ export default function PortfolioHome() {
             <h3 className="m-0 text-[17px] font-bold text-pf-ink">기술</h3>
             {stack.map(({ label, items }) => (
               <div key={label}>
-                <b className="text-pf-ink">{label}</b> {items}
+                {/* 768px 이상: 한 줄 글 / 미만: 작은 꼬리표 줄바꿈 */}
+                <div className="hidden md:block">
+                  <b className="text-pf-ink">{label}</b> {items}
+                </div>
+                <div className="md:hidden flex flex-wrap items-center gap-1.5">
+                  <b className="text-sm text-pf-ink mr-1">{label}</b>
+                  <ul className="contents">
+                    {items.split(', ').map((it) => (
+                      <li key={it} className="px-2.5 py-1 rounded-full bg-pf-bg border border-pf-line text-[13px] leading-[1.4] text-pf-ink">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
-          <div className={`${CARD} p-6 flex flex-col gap-6 text-[15px] leading-[1.7] text-pf-muted`}>
-            <div className="flex flex-col gap-2">
+          <div className={`${CARD} p-6 flex flex-col gap-4 md:gap-6 text-[14px] leading-[1.5] md:text-[15px] md:leading-[1.7] text-pf-muted`}>
+            <div className="flex flex-col gap-1 md:gap-2">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">학력</h3>
               {education.map((line) => (
                 <div key={line}>{line}</div>
               ))}
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1 md:gap-2">
               <h3 className="m-0 text-[17px] font-bold text-pf-ink">자격</h3>
               {licenses.map((line) => (
                 <div key={line}>{line}</div>

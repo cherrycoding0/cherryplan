@@ -39,6 +39,12 @@ function AskArea({ visible }) {
   const [remaining, setRemaining] = useState(ASK_DAILY)
   const [pending, setPending] = useState(false)
   const [answer, setAnswer] = useState(null) // { q, a, sources, error }
+  // 768px 미만: 처음엔 "Julie에게 질문하기" 버튼만. 누르면 펼치고 입력창에 커서
+  const [open, setOpen] = useState(false)
+  const inputRef = useRef(null)
+  useEffect(() => {
+    if (open) inputRef.current?.focus()
+  }, [open])
 
   // 켜짐 여부와 오늘 남은 횟수 (Gemini 호출 없음)
   useEffect(() => {
@@ -102,7 +108,18 @@ function AskArea({ visible }) {
 
   return (
     // 재생 중에도 자리를 미리 잡아 두어(visibility) 끝날 때 아래 화면이 밀리지 않게 함
-    <div className={`mt-5 pt-5 border-t border-white/15 flex flex-col gap-3 ${visible ? '' : 'invisible'}`} aria-hidden={!visible}>
+    <div className={`mt-5 pt-5 border-t border-white/15 ${visible ? '' : 'invisible'}`} aria-hidden={!visible}>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded="false"
+          className="md:hidden w-full min-h-[44px] px-4 rounded-full border border-pf-accent bg-transparent text-[15px] font-semibold text-white hover:bg-white/5 cursor-pointer"
+        >
+          Julie에게 질문하기
+        </button>
+      )}
+      <div className={`flex flex-col gap-3 ${open ? '' : 'max-md:hidden'}`}>
       <p className="m-0 text-[15px] font-semibold text-white">이제 Julie에 대해 물어보세요</p>
       <div className="flex flex-wrap gap-2">
         {askSuggestions.map((q) => (
@@ -125,6 +142,7 @@ function AskArea({ visible }) {
         }}
       >
         <input
+          ref={inputRef}
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value.slice(0, ASK_MAX))}
@@ -146,7 +164,7 @@ function AskArea({ visible }) {
         </button>
       </form>
       <p className="m-0 text-xs leading-[1.5] text-[#A0A3B1] break-keep">
-        질문 내용은 답변 개선을 위해 30일간 보관 후 삭제됩니다. 개인정보는 입력하지 마세요.
+        질문은 답변 생성을 위해 Google Gemini로 전달되고, 답변 개선을 위해 30일간 보관 후 삭제됩니다. 개인정보는 입력하지 마세요.
       </p>
       <div className="flex justify-between gap-3 text-xs text-[#A0A3B1]">
         <span className="break-keep">AI가 포폴 내용만 근거로 요약한 답변입니다</span>
@@ -161,9 +179,10 @@ function AskArea({ visible }) {
             <button
               type="button"
               onClick={copyEmail}
+              aria-label="메일 주소 복사"
               className="self-start min-h-[44px] px-4 rounded-full bg-white text-pf-ink text-sm font-semibold border-0 cursor-pointer hover:bg-[#FFE4EC]"
             >
-              메일 주소 복사
+              복사
             </button>
           </div>
         )}
@@ -196,6 +215,7 @@ function AskArea({ visible }) {
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   )

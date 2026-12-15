@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../../data/portfolio'
 
-// 메일 주소 복사 (홈 상단 Contact 버튼, 푸터 [복사] 공통). 결과는 CopyToast 가 화면 아래에 보여 준다.
+// 메일 주소 복사 (홈 상단 Contact 버튼, Contact 띠 [복사] 공통). 결과는 CopyToast 가 화면 아래에 보여 준다.
 const EVENT = 'pf-copy-toast'
 
 function copyWithInput(text) {

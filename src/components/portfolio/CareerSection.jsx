@@ -32,13 +32,16 @@ export default function CareerSection() {
 
       <div className="flex flex-col gap-2 max-w-[760px] mt-4">
         <h3 className="m-0 text-[20px] font-bold text-pf-ink">{careerCardsTitle}</h3>
-        <p className="m-0 text-base leading-[1.7] text-pf-muted">{careerIntro.text}</p>
-        {careerIntro.note && <p className="m-0 text-base leading-[1.7] text-pf-muted">{careerIntro.note}</p>}
+        <p className="m-0 text-base leading-[1.7] text-pf-muted max-md:hidden">{careerIntro.text}</p>
+        {careerIntro.note && <p className="m-0 text-base leading-[1.7] text-pf-muted max-md:hidden">{careerIntro.note}</p>}
+        {careerIntro.mobileText && (
+          <p className="m-0 text-[15px] leading-[1.6] text-pf-muted break-keep md:hidden">{careerIntro.mobileText}</p>
+        )}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="hidden md:grid grid-cols-2 gap-5">
         {/* 768px 이상: 카드 그대로 */}
         {careers.map((c) => (
-          <article key={c.title} className={`${CARD} p-6 flex-col gap-3 hidden md:flex`}>
+          <article key={c.title} className={`${CARD} p-6 flex flex-col gap-3`}>
             <div className="text-[13px] font-semibold text-pf-accent">{c.tag}</div>
             <h4 className="m-0 text-xl leading-[1.35] font-bold">{c.title}</h4>
             <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">
@@ -52,9 +55,18 @@ export default function CareerSection() {
             </p>
           </article>
         ))}
-        {/* 768px 미만: 분류·제목·결과만 보이고, 누르면 문제/한 일이 펼쳐짐 */}
+      </div>
+      {/* 768px 미만: 카드 6장을 한 번 더 접어 둠. 펼치면 카드마다 분류·제목·결과만 보이고, 누르면 문제/한 일 */}
+      <details className="md:hidden group/all -mt-3">
+        <summary className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-pf-accent cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+          주요 프로젝트 {careers.length}건 보기
+          <span className="transition-transform group-open/all:rotate-180 motion-reduce:transition-none" aria-hidden="true">
+            ▾
+          </span>
+        </summary>
+        <div className="flex flex-col gap-3 pt-2">
         {careers.map((c) => (
-          <details key={c.title} className={`${CARD} md:hidden group`}>
+          <details key={c.title} className={`${CARD} group`}>
             <summary className="p-5 flex flex-col gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <span className="flex items-center justify-between gap-3">
                 <span className="text-[13px] font-semibold text-pf-accent">{c.tag}</span>
@@ -78,7 +90,8 @@ export default function CareerSection() {
             </div>
           </details>
         ))}
-      </div>
+        </div>
+      </details>
     </Reveal>
   )
 }
