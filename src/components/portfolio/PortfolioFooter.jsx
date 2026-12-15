@@ -1,4 +1,5 @@
-import { profile, contactHref } from '../../data/portfolio'
+import { profile } from '../../data/portfolio'
+import { copyEmail, CopyToast } from './copyEmail'
 
 const ICON = 'w-4 h-4 shrink-0'
 
@@ -31,7 +32,6 @@ const LINK = 'inline-flex items-center gap-1.5 min-h-[44px] text-pf-ink hover:te
 
 export default function PortfolioFooter() {
   const links = [
-    profile.email && { href: `mailto:${profile.email}`, label: profile.email, Icon: MailIcon },
     profile.linkedin && { href: profile.linkedin, label: 'LinkedIn', Icon: LinkedInIcon, external: true },
     profile.github && { href: profile.github, label: 'GitHub', Icon: GitHubIcon, external: true },
   ].filter(Boolean)
@@ -39,33 +39,42 @@ export default function PortfolioFooter() {
   return (
     <footer className="mt-auto">
       <div className="max-w-[1080px] mx-auto px-6 pt-10 pb-8 border-t border-pf-line flex flex-col gap-6">
-        {profile.email && (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="m-0 text-lg font-bold text-pf-ink">함께 만들 일이 있다면</p>
-            <a
-              href={contactHref}
-              className="inline-flex items-center min-h-[48px] px-[22px] rounded-lg text-[15px] font-bold text-white bg-pf-accent hover:bg-pf-accent-hover transition-colors"
-            >
-              작업 문의
-            </a>
+        <div className="flex flex-col gap-1">
+          <p className="m-0 text-lg font-bold text-pf-ink">Contact</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+            {profile.email && (
+              <span className="inline-flex items-center gap-1.5 min-h-[44px] text-pf-ink">
+                <MailIcon />
+                {profile.email}
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="메일 주소 복사"
+                  className="ml-1 min-h-[32px] px-2.5 rounded-md border border-pf-line-strong bg-transparent text-xs font-semibold text-pf-muted hover:border-pf-accent hover:text-pf-accent cursor-pointer"
+                >
+                  복사
+                </button>
+              </span>
+            )}
+            {links.map(({ href, label, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                className={LINK}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <Icon />
+                {label}
+              </a>
+            ))}
           </div>
-        )}
+        </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
-          {links.map(({ href, label, Icon, external }) => (
-            <a
-              key={label}
-              href={href}
-              className={LINK}
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              <Icon />
-              {label}
-            </a>
-          ))}
           <span className="text-pf-muted">© {profile.name}</span>
           {profile.updated && <span className="text-pf-muted">마지막 업데이트 {profile.updated}</span>}
         </div>
       </div>
+      <CopyToast />
     </footer>
   )
 }

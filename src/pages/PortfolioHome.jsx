@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { apps } from '../data/apps'
+import { copyEmail } from '../components/portfolio/copyEmail'
 import {
   profile,
-  contactHref,
   stats,
   careerIntro,
   careers,
@@ -95,7 +95,7 @@ export default function PortfolioHome() {
               href={profile.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-pf-accent hover:bg-pf-accent-hover text-white font-bold`}
+              className={`${BTN} font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent`}
             >
               이력서 PDF
             </a>
@@ -116,9 +116,15 @@ export default function PortfolioHome() {
           >
             LinkedIn
           </a>
-          <a href={contactHref} className={`${BTN} bg-pf-accent hover:bg-pf-accent-hover text-white font-bold`}>
-            작업 문의
-          </a>
+          {profile.email && (
+            <button
+              type="button"
+              onClick={copyEmail}
+              className={`${BTN} bg-transparent font-semibold border border-pf-line-strong hover:border-pf-accent hover:text-pf-accent cursor-pointer`}
+            >
+              Contact
+            </button>
+          )}
         </div>
       </section>
 

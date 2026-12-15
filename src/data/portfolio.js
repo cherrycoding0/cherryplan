@@ -12,14 +12,11 @@ export const profile = {
   github: 'https://github.com/cherrycoding0',
   linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
-  email: 'wnfl2828@gmail.com', // 비어 있으면 푸터에 이메일을 표시하지 않음
+  email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
-  contactSubject: '[작업 문의]', // "작업 문의" 버튼 메일 제목
   updated: '2026.12', // 푸터 "마지막 업데이트"
 }
 
-// "작업 문의" 버튼 링크 (홈 상단, 푸터 공통)
-export const contactHref = `mailto:${profile.email}?subject=${encodeURIComponent(profile.contactSubject)}`
 
 export const stats = [
   { value: '17만 명', desc: '유형 테스트 누적 사용자' },
