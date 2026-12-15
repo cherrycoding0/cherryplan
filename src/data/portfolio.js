@@ -361,19 +361,16 @@ export const posts = [
   { title: '바이브코딩 후기: 프론트엔드 7년 차의 솔직 리뷰', url: 'https://cherrycoding0.tistory.com/27' },
 ]
 
-export const stackLabel = '기술과 자격'
-export const stackTitle = '쓰는 기술, 학력, 자격'
+export const skillsTitle = '실무 스킬과 자격'
 
-export const stack = [
-  { label: '프론트엔드', items: 'React, JavaScript, TypeScript, Vite, Tailwind CSS' },
-  { label: '백엔드', items: 'Java, Spring Boot, REST API' },
-  { label: 'DB', items: 'SQL Server 저장 프로시저, PostgreSQL' },
-  { label: '배포', items: 'Git, Jenkins, GitHub Actions, Vercel, Netlify' },
-]
-
-export const education = [
-  '한국방송통신대학교 컴퓨터과학과 학사 (2023.02)',
-  '한양여자대학교 정보경영과 전문학사 (2016.02)',
+// kind: 'work' 실무 / 'side' 개인 프로젝트
+const w = (name) => ({ name, kind: 'work' })
+const sd = (name) => ({ name, kind: 'side' })
+export const skillGroups = [
+  { label: '프론트엔드', items: [w('React'), w('TypeScript'), w('Recoil'), w('Vite'), w('Tailwind CSS'), sd('Next.js')] },
+  { label: '백엔드', items: [w('Java'), w('Spring Boot'), w('MyBatis'), w('REST API')] },
+  { label: 'DB', items: [w('SQL Server'), w('저장 프로시저'), sd('PostgreSQL'), sd('Supabase')] },
+  { label: '배포·운영', items: [w('Git'), w('Jenkins'), sd('GitHub Actions'), sd('Vercel'), sd('Netlify')] },
 ]
 
 export const licenses = [
@@ -385,7 +382,7 @@ export const licenses = [
 
 // 수료. url 이 있으면 이름에 링크. 홈에서는 Anthropic 과정을 한 줄로 묶어 표시
 export const certificates = [
-  { name: 'Google Analytics Individual Qualification', issuer: 'Google', date: '2026.02 (2027.02 만료)', url: '' },
+  { name: 'Google Analytics 개인 자격(GAIQ)', issuer: 'Google', date: '2026.02', url: '' },
   { name: 'Claude Code in Action', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/iyb643a9mkrs' },
   { name: 'Claude Code 101', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/xzy52i5mavvj' },
   { name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/is798rxk68yo' },
