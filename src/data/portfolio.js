@@ -110,7 +110,7 @@ export const sideTitle = '직접 기획하고 배포한 것들'
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시
 // demo(사이트), repo(GitHub), blog(제작기) 는 값이 있을 때만 링크로 표시
 // badge 는 이름 옆 작은 배지(예: '운영 중'). 비어 있으면 숨김
-// ai(AI가 한 일), me(내가 결정한 일)는 설명 아래 두 줄. 빈 값이면 그 줄 숨김
+// me(내가 결정한 일), ai(AI가 한 일)는 설명 아래 두 줄(결정 줄 먼저). 빈 값이면 그 줄 숨김
 export const sideProjects = [
   {
     id: 'quiz',
