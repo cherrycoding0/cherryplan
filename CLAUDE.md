@@ -34,26 +34,36 @@ Claude Code로 7일 만에 완성. Netlify에 배포.
 
 ## 파일 구조
 
+주요 폴더만. `/` = 포트폴리오 홈, `/apps` = 미니앱 목록.
+
 ```
+netlify/functions/
+├── anthropic.js        # AI 일기·무드 트래커 (Gemini 호출, 파일명은 예전 그대로)
+├── ask-julie.js        # Ask Julie — 포폴 데이터 기반 Q&A (Gemini + Netlify Blobs)
+├── book-search.js      # 도서 검색 프록시 (카카오 책 검색)
+├── notion-proxy.js     # Notion API 프록시
+└── tmdb.js             # 영화/드라마 검색 프록시
 src/
 ├── components/
-│   ├── Header.jsx     # sticky 헤더, 앱 내부에서 "← 홈으로" 표시
-│   ├── Footer.jsx     # 공통 푸터
-│   └── AppCard.jsx    # 앱 카드 (클릭 → 라우팅)
+│   ├── portfolio/      # 포트폴리오 홈 섹션 (HeroAiWindow=Ask Julie 창, BentoProjects, SkillsSection, CareerSection 등)
+│   ├── Header.jsx · Footer.jsx · AppCard.jsx   # 미니앱 공통
+│   └── NotionSyncButton.jsx · PasswordModal.jsx · MovieModal.jsx · DevDiarySection.jsx
 ├── pages/
-│   ├── Home.jsx       # 메인 허브 (히어로 + 카드 그리드 + 통계)
-│   ├── ReadingLog.jsx
-│   ├── MenuPicker.jsx
-│   ├── Pomodoro.jsx
-│   ├── RetroBoard.jsx
-│   ├── HabitTracker.jsx
-│   ├── Budget.jsx
-│   └── AiDiary.jsx
+│   ├── PortfolioHome.jsx   # /
+│   ├── Projects.jsx · CaseStudy.jsx   # /projects, /projects/:id
+│   ├── Apps.jsx            # /apps — 미니앱 카드 + 개발 일지
+│   ├── NotFound.jsx
+│   └── (미니앱) ReadingLog · MovieLog · Pomodoro · RetroBoard · HabitTracker · Budget · AiDiary · MoodTracker · Dashboard · PicBti · DevLog
 ├── data/
-│   └── apps.js        # 앱 메타데이터 배열 (Single Source of Truth)
-├── App.jsx            # BrowserRouter + Routes + 페이지 전환 fade
-├── main.jsx
-└── index.css          # Tailwind directives + 전역 스타일
+│   ├── portfolio.js    # 포트폴리오 홈 데이터 (Ask Julie 답변 근거)
+│   ├── apps.js         # 미니앱 메타데이터 (Single Source of Truth)
+│   └── devlog.js · certs.js
+├── context/PomodoroContext.jsx
+├── utils/              # notionSync.js, syncAuth.js
+├── App.jsx             # BrowserRouter + Routes
+└── index.css           # Tailwind directives + 전역 스타일
+public/portfolio/       # 포트폴리오 이미지·캐릭터
+vite.config.js          # 로컬 dev에서 book-search·ask-julie 함수 재현
 ```
 
 ## 새 앱 추가하는 방법
@@ -93,23 +103,27 @@ cherryplan_[앱-id]
 서버 전용 (Netlify 환경변수, `VITE_` 접두사 금지):
 
 ```
-GEMINI_API_KEY=             # AI 일기·무드 트래커 (gemini-3.6-flash, netlify/functions/anthropic.js)
-TMDB_API_KEY=               # 영화/드라마 검색
-KAKAO_REST_API_KEY=         # 도서 검색 (카카오 책 검색, netlify/functions/book-search.js)
-NOTION_TOKEN=               # Notion API 토큰
-SYNC_PASSWORD=              # 노션 동기화·AI 비밀번호 (x-sync-password 헤더와 서버에서 비교)
+GEMINI_API_KEY=             # AI 일기·무드 트래커·Ask Julie (gemini-3.6-flash, anthropic.js / ask-julie.js)
+TMDB_API_KEY=               # 영화/드라마 검색 (tmdb.js)
+KAKAO_REST_API_KEY=         # 도서 검색 (카카오 책 검색, book-search.js)
+NOTION_TOKEN=               # Notion API 토큰 (notion-proxy.js)
+SYNC_PASSWORD=              # 노션 동기화·AI·Ask Julie 질문 기록 조회 비밀번호 (x-sync-password 헤더와 서버에서 비교)
 NOTION_PUBLIC_DB_IDS=       # 비밀번호 없이 query 허용할 DB ID 목록 (쉼표 구분)
 NOTION_PUBLIC_DIARY_DB_ID=  # AI 일기 DB — 비밀번호 없이 조회 시 공개=true 강제
+ASK_JULIE_ENABLED=          # 'true'일 때만 Ask Julie 켜짐 (GEMINI_API_KEY·ASK_IP_SALT도 있어야 함)
+ASK_IP_SALT=                # Ask Julie 횟수 제한용 IP 해시 솔트 (IP 원문 저장 안 함)
 ```
 
-클라이언트 (`VITE_`, 번들에 포함 — 비밀값 금지): `VITE_NOTION_PARENT_PAGE_ID`, `VITE_NOTION_MOVIE_DB_ID`, `VITE_NOTION_MOOD_DB_ID`
+클라이언트 (`VITE_`, 번들에 포함 — 비밀값 금지): `VITE_NOTION_PARENT_PAGE_ID`, `VITE_NOTION_MOVIE_DB_ID`, `VITE_NOTION_MOOD_DB_ID` (`src/utils/notionSync.js`)
 
 - 비밀번호를 `VITE_` 변수로 두지 말 것. 판정은 서버 응답(401)으로 한다 (`src/utils/syncAuth.js`).
+- `ASK_LOCAL`은 `vite.config.js`가 로컬 dev에서 자동 설정 — 등록 불필요.
 - `.env.example` 참고. 실제 키는 `.env` 파일에 (gitignore됨).
 
 ## 절대 하지 말 것
 
 - ❌ 외부 DB 연결 (Firebase, Supabase 등) — localStorage만 사용
+  - Ask Julie 횟수 제한·질문 기록은 Netlify Blobs 사용(허용)
 - ❌ 로그인/인증 구현
 - ❌ 단일 컴포넌트 500줄 초과 — 분리할 것
 - ❌ 한국어 UI가 깨지는 폰트 사용 (system-ui 단독 사용 금지)
