@@ -79,7 +79,7 @@ export const howPageLink = ''
 
 export const careerIntro = {
   label: '경력',
-  title: '자동차 부품 이커머스에서 한 일',
+  title: '퍼블리셔에서 풀스택까지',
   text: '2020년 2월 퍼블리셔로 입사해 2024년부터 React 프론트엔드를, 2026년 9월부터 백엔드와 DB까지 맡고 있습니다.',
   mobileText: '자동차 부품 이커머스에서 B2C 쇼핑몰, B2B, ERP를 맡고 있습니다.', // 768px 미만에서 text·note 대신 이 한 줄
   note: '회사 지원 Claude Max로 업무 전반에 AI를 활용하고, 작업 방식·맥락·인수인계 문서를 만들어 팀원 4명과 공유했습니다.', // 소개 아래 한 줄. 비면 숨김
@@ -95,7 +95,8 @@ export const careerTimeline = [
   { date: '2026.09', title: '풀스택 전환', desc: 'Java, Spring Boot, SQL Server 저장 프로시저까지 맡아 3개월간 신규 기능 3건을 개발했습니다.' },
   { date: '2026.10', title: '비회원 구매 오픈', desc: '프론트엔드, 백엔드, DB까지 혼자 개발. 화면 17종, API 20개. 오픈 후 2개월간 장애 0건.' },
 ]
-export const careerCardsTitle = '주요 프로젝트'
+// 경력 카드 묶음 제목. 화면에서 뒤에 " N건" 을 붙임 (PC 소제목, 768px 미만 접기 제목 공통)
+export const careerCardsTitle = '자동차 부품 이커머스 · 주요 프로젝트'
 
 export const careers = [
   {
