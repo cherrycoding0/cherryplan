@@ -6,11 +6,6 @@
   directory = "netlify/functions"
 
 [[redirects]]
-  from = "/api/aladin"
-  to = "/.netlify/functions/aladin"
-  status = 200
-
-[[redirects]]
   from = "/api/tmdb"
   to = "/.netlify/functions/tmdb"
   status = 200
