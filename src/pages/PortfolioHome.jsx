@@ -138,7 +138,10 @@ export default function PortfolioHome() {
       {/* 경력 */}
       <section className="flex flex-col gap-7">
         <SectionHead id="career" label={careerIntro.label} title={careerIntro.title} />
-        <p className="m-0 text-base leading-[1.7] text-pf-muted max-w-[760px]">{careerIntro.text}</p>
+        <div className="flex flex-col gap-2 max-w-[760px]">
+          <p className="m-0 text-base leading-[1.7] text-pf-muted">{careerIntro.text}</p>
+          {careerIntro.note && <p className="m-0 text-base leading-[1.7] text-pf-muted">{careerIntro.note}</p>}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {careers.map((c) => (
             <article key={c.title} className={`${CARD} p-6 flex flex-col gap-3`}>
