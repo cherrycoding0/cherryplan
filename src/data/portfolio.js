@@ -15,6 +15,7 @@ export const profile = {
   email: 'wnfl2828@gmail.com', // 비어 있으면 푸터에 이메일을 표시하지 않음
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
   contactSubject: '[작업 문의]', // "작업 문의" 버튼 메일 제목
+  updated: '2026.12', // 푸터 "마지막 업데이트"
 }
 
 // "작업 문의" 버튼 링크 (홈 상단, 푸터 공통)

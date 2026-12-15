@@ -63,6 +63,7 @@ export default function PortfolioFooter() {
             </a>
           ))}
           <span className="text-pf-muted">© {profile.name}</span>
+          {profile.updated && <span className="text-pf-muted">마지막 업데이트 {profile.updated}</span>}
         </div>
       </div>
     </footer>
