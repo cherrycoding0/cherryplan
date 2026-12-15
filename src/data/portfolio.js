@@ -188,7 +188,7 @@ export const sideProjects = [
     badge: '운영 중',
     design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 하도록 했습니다.',
     stack: 'Node.js, GitHub Actions, Supabase',
-    demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
+    demo: 'https://ticket-please.pages.dev/',
     repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
     image: '/portfolio/ticket.png',
     ai: '예매처별 수집기 코드',
@@ -252,7 +252,7 @@ export const sideProjects = [
     id: 'archive',
     name: '생일 아카이브',
     description:
-      '팬 커뮤니티용 생일 아카이브를 12일간 커밋 211개로 만들었습니다(2026.11.18~11.29). 한국어·영어 전환, 갤러리와 영상 아카이브, 하트 수에 따라 카드가 열리는 미션, 촛불 끄기와 나라별 참여 순위를 넣었습니다.',
+      '한국어·영어 전환과 사진·영상 아카이브를 갖춘 팬 커뮤니티용 생일 아카이브입니다. 2026.11.18부터 11.29까지 12일간 커밋 211개로 만들었습니다.',
     design: '',
     stack: 'Next.js, TypeScript, Supabase, Vercel',
     demo: 'https://wooyoung-day.vercel.app/',
@@ -267,7 +267,7 @@ export const sideProjects = [
     name: '모션 스터디 갤러리',
     description:
       '코드로 만든 모션 작품을 감상하고, 작품마다 제작 프롬프트와 응용 템플릿을 복사해 나만의 버전으로 다시 만들 수 있는 갤러리입니다.',
-    design: '',
+    design: '코드로 만든 모션을 보고, 제작 프롬프트를 복사해 바꿔 만들고, 다시 공유하는 흐름으로 설계했습니다.',
     stack: 'HTML, CSS, Vanilla JS',
     demo: 'https://cherryplan-motion.vercel.app/',
     repo: '',
@@ -370,8 +370,8 @@ export const caseStudies = {
     summary: '작품 속 캐릭터 5유형 중 나와 맞는 유형을 찾아 주는 테스트로, 누적 사용자 17만 명 이상을 기록했습니다.',
     image: '/portfolio/quiz.png',
     overview: [
-      { label: '기간', value: '2026.02.22 ~ 2026.02.24 (3일, 커밋 31개)' },
-      { label: '역할', value: '' },
+      { label: '기간', value: '기획 포함 5일, 개발 3일(2026.02.22 ~ 02.24, 커밋 31개)' },
+      { label: '역할', value: '기획, 문항·결과 설계, 개발, 배포, 홍보 전부 혼자' },
       {
         label: '기술',
         value: 'React 18, TypeScript, Vite 5, Tailwind CSS v3, React Router, Firebase(Firestore), Google Analytics, Vercel',
@@ -379,7 +379,7 @@ export const caseStudies = {
       { label: '상태', value: '운영 중 (사이트 접속 가능, 2026.12 확인)' },
     ],
     demo: 'https://the-kings-warden2.vercel.app/',
-    why: '',
+    why: '영화를 본 관객이 자기와 닮은 캐릭터를 찾아보고 결과를 공유하며 놀 수 있게 만들고 싶었습니다.',
     decisions: [
       {
         title: '동점이면 마지막 선택 우선',
@@ -394,7 +394,11 @@ export const caseStudies = {
         body: '결과 화면에서 Firestore 참여자 수를 1 올리되, 같은 브라우저 세션에서는 다시 올리지 않게 했습니다.',
       },
     ],
-    aiSplit: { ai: '', me: '', how: '' },
+    aiSplit: {
+      ai: '화면 코드, 결과 계산 로직',
+      me: '문항과 결과 유형 설계, 결과 문구, 공유 흐름, X 홍보',
+      how: '문항과 점수 구조를 먼저 정해 넘기고, AI가 만든 화면을 직접 테스트하며 고쳤습니다.',
+    },
     features: [
       '인트로, 10문항(문항당 선택지 4개), 결과 분석 로딩, 결과 화면 순서',
       '진행률 표시(현재 문항 / 전체 문항)',
@@ -425,7 +429,7 @@ export const caseStudies = {
       { label: '상태', value: '운영 중 (하루 4회 자동 수집)' },
     ],
     demo: 'https://ticket-please.pages.dev/',
-    why: '',
+    why: '예매처마다 오픈 일정과 취소표 일정을 따로 확인해야 하는 게 번거로워서, 한 화면에 모아 보려고 만들었습니다.',
     decisions: [
       {
         title: '서비스 키는 비밀값에만, 화면은 읽기만',
@@ -449,8 +453,8 @@ export const caseStudies = {
       },
     ],
     aiSplit: {
-      ai: '',
-      me: '',
+      ai: '예매처별 수집기 코드',
+      me: '수집 대상, 일정 표시 규칙, 자동 수집 주기',
       how: '작업 맥락 문서 하나에 구조와 결정 사항을 쌓아 두고, 새 작업은 그 문서를 읽고 이어가게 했습니다. 다음 단계는 제가 보낼 때까지 시작하지 않게 했습니다.',
     },
     features: [
@@ -520,8 +524,8 @@ export const caseStudies = {
       },
     ],
     aiSplit: {
-      ai: '',
-      me: '',
+      ai: '화면 코드, AI 리캡 카드',
+      me: '참여 흐름(월드컵, 테스트, 메시지), 도배 방지 규칙',
       how: 'AI가 스스로 판단한 사항은 확신도와 되돌리는 방법을 구현 노트에 함께 기록하게 했습니다.',
     },
     features: [
