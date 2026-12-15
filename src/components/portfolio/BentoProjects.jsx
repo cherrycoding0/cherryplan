@@ -82,8 +82,12 @@ function BentoCard({ project, cfg }) {
 
       {cfg.metric && (
         <div className="px-6 pt-5 flex flex-col gap-1">
-          <span className="text-[44px] leading-none font-bold text-pf-ink">{cfg.metric.value}</span>
-          <span className="text-[13px] text-pf-muted">{cfg.metric.label}</span>
+          {/* 숫자 + 설명 같은 줄 (좁으면 단어 단위로 줄바꿈), 아래 출처 */}
+          <p className="m-0 flex flex-wrap items-baseline gap-x-2 break-keep">
+            <span className="text-[24px] md:text-[28px] leading-tight font-bold text-pf-ink">{cfg.metric.value}</span>
+            <span className="text-[15px] text-pf-muted">{cfg.metric.caption}</span>
+          </p>
+          {cfg.metric.source && <span className="text-[13px] text-pf-muted">{cfg.metric.source}</span>}
         </div>
       )}
 
