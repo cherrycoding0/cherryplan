@@ -2,33 +2,54 @@
 // 문구를 바꿀 때는 여기만 고치면 됩니다.
 
 export const profile = {
-  name: '박주리',
+  name: 'Julie Park',
+  nameKo: '박주리', // 헤더에서 이름 옆에 작은 글씨로 표시
   label: '풀스택 개발자, 7년 차',
-  headline: '기획서 분석부터 운영 배포까지!',
+  headline: '아이디어 하나로 서비스 하나를,\n혼자서도 끝까지 만듭니다.', // \n 위치에서 줄바꿈
   intro: [
-    'React로 시작해 Java, Spring Boot와 SQL Server 저장 프로시저까지 맡고 있습니다.',
-    'AI와 함께 빠르게 구현하되 결정과 운영은 직접 책임집니다.',
+    '기획, UI/UX, 개발, 배포, 알리기까지. AI와 역할을 나눠 빠르게 만들고, 결정과 책임은 제가 집니다.',
   ],
   github: 'https://github.com/cherrycoding0',
+  linkedin: 'https://www.linkedin.com/in/joori-p-3198a1285/',
   blog: 'https://cherrycoding0.tistory.com',
-  email: '', // 비어 있으면 푸터에 [이메일] 자리로 표시
+  email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
+  updated: '2026.12', // 푸터 "마지막 업데이트"
 }
 
+
 export const stats = [
-  { value: '1개월', desc: '신규 기능을 기획서 분석부터 운영 배포까지 단독으로 완료한 기간' },
-  { value: '약 3초, 중복 0건', desc: '선착순 쿠폰이 회차마다 마감된 시간과 중복 발급 건수' },
-  { value: '171건', desc: '2년 3개월간 처리한 개발 요청. 그중 기능 개발 54건' },
-  { value: '1일', desc: '로그인 토큰 갱신 오류의 원인 분석부터 운영 반영까지' },
+  { value: '17만 명', desc: '유형 테스트 누적 사용자' },
+  { value: '9개', desc: '미니앱 7일 제작' },
+  { value: '3개월', desc: '백엔드 전환 후 신규 기능 3건' },
+  { value: '7년 차', desc: '프론트엔드에서 풀스택으로' },
+]
+
+// 숫자 줄 아래 "AI와 일하는 방식" 4단계
+export const aiWorkLabel = '작업 흐름'
+export const aiWorkTitle = 'AI와 일하는 방식'
+export const aiWorkSteps = [
+  { title: '기획', desc: 'AI와 기획 방향과 화면 시안을 여러 개 내고, 고르는 건 제가 합니다' },
+  { title: '조사', desc: '코드를 바꾸기 전에 먼저 조사하고 멈춥니다. 승인 후에만 수정합니다' },
+  { title: '구현', desc: '기획 대화와 코딩 작업을 나눠, 바뀌면 안 되는 범위를 먼저 정합니다' },
+  { title: '점검', desc: '비밀값, 공개 범위, 빌드를 직접 확인하고 배포합니다' },
 ]
 
 export const careerIntro = {
   label: '경력',
   title: '자동차 부품 이커머스에서 한 일',
-  text: '2020년 2월부터 B2C 쇼핑몰, B2B, ERP를 담당했습니다. 프론트엔드로 시작해 2026년부터 백엔드와 DB까지 맡고 있습니다.',
+  text: '2020년 2월부터 B2C 쇼핑몰, B2B, ERP의 프론트엔드를 담당했습니다. 2026년 9월부터 백엔드와 DB까지 범위를 넓혀, 3개월간 신규 기능 3건을 화면부터 프로시저까지 개발해 운영 배포했습니다.',
+  note: '회사 지원 Claude Max로 업무 전반에 AI를 활용하고, 작업 방식·맥락·인수인계 문서를 만들어 팀원 4명과 공유했습니다.', // 소개 아래 한 줄. 비면 숨김
 }
 
 export const careers = [
+  {
+    tag: '신규 기능, 2026',
+    title: '비회원 구매와 주문조회',
+    problem: '회원가입을 해야만 구매할 수 있어 구매 문턱이 높았습니다.',
+    action: '기획팀 기획서를 바탕으로 프론트엔드, 백엔드, DB까지 혼자 개발했습니다. 회원 전용이던 장바구니, 주문, 결제 흐름에 비회원 경로를 추가하고, 미결 안건 12건을 의사결정표로 정리해 확정했습니다. 화면 17종과 API 20개를 설계, 구현했습니다.',
+    result: '4주 만에 운영 배포. 2026.10 오픈 후 2개월간 장애 0건. 단위 테스트 134개, 기존 회원 흐름은 변경 없이 유지했습니다.',
+  },
   {
     tag: '신규 기능, 2026',
     title: '차량번호 없이 차량등록',
@@ -62,14 +83,7 @@ export const careers = [
     title: '운영 요청 처리 절차',
     problem: '데이터 수정 요청 처리가 담당자 경험에 의존했습니다.',
     action: '유형별 처리 절차 12종과 검증된 SQL, 복구 쿼리를 만들었습니다.',
-    result: '1만여 개 업체의 잔액을 전수 점검해 불일치 6곳을 찾았습니다.',
-  },
-  {
-    tag: '신규 기능, 2026',
-    title: '비회원 구매',
-    problem: '내용 추가 예정',
-    action: '내용 추가 예정',
-    result: '2026년 11월 운영 반영',
+    result: '반복 요청을 SQL 모음으로 표준화해 건당 처리 시간을 30분~1시간에서 약 15분으로, 하루 처리량을 5~6건에서 15건 이상으로 늘렸습니다. 1만여 개 업체의 잔액을 전수 점검해 불일치 6곳을 찾았습니다.',
   },
 ]
 
@@ -90,84 +104,203 @@ export const rulesNote =
 export const sideLabel = '사이드 프로젝트'
 export const sideTitle = '직접 기획하고 배포한 것들'
 
-// 새 프로젝트 추가: 항목 하나 + public/portfolio/<id>.png
+// 새 프로젝트 추가: 항목 하나 + 캡처를 public/portfolio/ 에 넣고 image 에 경로 지정
+// image 가 없으면 캡처 자리에 프로젝트 이름만 표시
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시
-// demo, repo 는 값이 있을 때만 링크로 표시
+// demo(사이트), repo(GitHub), blog(제작기) 는 값이 있을 때만 링크로 표시
+// badge 는 이름 옆 작은 배지(예: '운영 중'). 비어 있으면 숨김
+// me(내가 결정한 일), ai(AI가 한 일)는 설명 아래 두 줄(결정 줄 먼저). 빈 값이면 그 줄 숨김
 export const sideProjects = [
+  {
+    id: 'quiz',
+    name: '캐릭터 유형 테스트',
+    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 사용자 17만 명 이상을 기록했습니다(Google Analytics, 2026.01~12).',
+    design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회를 기록했습니다.',
+    stack: 'React, TypeScript, Vite, Vercel',
+    demo: 'https://the-kings-warden2.vercel.app/',
+    repo: '',
+    blog: 'https://cherrycoding0.tistory.com/9',
+    image: '/portfolio/quiz.png',
+    ai: '화면 코드, 결과 계산 로직',
+    me: '문항과 결과 유형 설계, 공유 흐름, X 홍보',
+    featured: true,
+  },
   {
     id: 'ticket',
     name: '티켓 오픈 캘린더',
-    description: '예매처 3곳의 일정을 수집기로 모아 하루 2회 자동 갱신하는 캘린더입니다.',
-    design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 합니다.',
+    description: '예매처 3곳에서 공연 72개, 일정 257건을 매일 자동 수집하는 캘린더를 만들었습니다(2026.12 기준).',
+    badge: '운영 중',
+    design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 하도록 했습니다.',
     stack: 'Node.js, GitHub Actions, Supabase',
     demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
     repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
+    image: '/portfolio/ticket.png',
+    ai: '예매처별 수집기 코드',
+    me: '수집 대상, 일정 표시 규칙, 자동 수집 주기',
     featured: true,
   },
   {
     id: 'shorts',
     name: '영상 분석 파이프라인',
-    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석합니다.',
+    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석하도록 만들었습니다. 자동 생성한 쇼츠 최고 조회수 5만 회를 기록했습니다.',
     design: '예약 실행, 알림, 결과 사이트 자동 배포까지 한 흐름으로 묶었습니다.',
     stack: 'Python, LLM API, GitHub Actions',
     demo: '',
     repo: '',
+    image: '/portfolio/shorts.png',
+    ai: '파이프라인 코드, 영상 분석',
+    me: '채널 선정 기준, 자동 실행 구조',
+    featured: true,
+  },
+  {
+    id: 'minihome',
+    name: '레트로 미니홈피',
+    description: '팬 커뮤니티용 레트로 미니홈피를 16일간 커밋 131개로 만들었습니다.',
+    badge: '2026.12 공개 예정',
+    design: '테이블 7개와 RPC 함수 14개를 설계했고, 앨범 첫 화면 이미지를 14.4MB에서 1.1MB로 줄였습니다.',
+    stack: 'React, TypeScript, Supabase, Vercel',
+    demo: 'https://woosan-minihome.vercel.app/',
+    repo: '',
+    image: '/portfolio/minihome.png',
+    ai: '픽셀 미니룸, 화면 코드',
+    me: '레트로 감성 재현 범위, 꾸미기 기능',
     featured: true,
   },
   {
     id: 'bday',
     name: '생일 축하 페이지',
-    description: '실시간 롤링페이퍼와 AI 리캡 카드를 제공한 팬 프로젝트입니다.',
-    design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 둡니다.',
+    description: '팬 커뮤니티용 생일 축하 페이지로, 실시간 롤링페이퍼와 AI 리캡 카드를 제공했습니다.',
+    design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 두었습니다.',
     stack: 'Next.js, TypeScript, Supabase',
     demo: 'https://bday-recap.vercel.app',
     repo: 'https://github.com/cherrycoding0/bday-recap',
-    featured: true,
-  },
-  {
-    id: 'minihome',
-    name: '싸이월드 감성 미니홈피',
-    description: '12일간 커밋 114개로 만든 팬 사이트입니다.',
-    design: '테이블 7개와 RPC 함수 14개를 설계했고, 앨범 첫 화면 이미지를 14.4MB에서 1.1MB로 줄였습니다.',
-    stack: 'React, TypeScript, Supabase, Vercel',
-    demo: '',
-    repo: '',
+    image: '/portfolio/bday.png',
+    ai: '화면 코드, AI 리캡 카드',
+    me: '참여 흐름(월드컵, 테스트, 메시지), 도배 방지 규칙',
     featured: true,
   },
   {
     id: 'picbti',
     name: '픽BTI',
-    description: '이미지 분석과 음성 합성',
+    description: '이미지 분석과 음성 합성을 하나의 흐름으로 연결했습니다.',
     design: '',
     stack: '',
-    demo: '',
+    demo: 'https://pic-bti.netlify.app/',
     repo: '',
-    featured: false,
-  },
-  {
-    id: 'guestbook',
-    name: '픽셀 방명록',
-    description: 'PR 기반 개발',
-    design: '',
-    stack: '',
-    demo: '',
-    repo: '',
-    featured: false,
-  },
-  {
-    id: 'notion-diary',
-    name: '노션 로그인 일기 앱',
-    description: 'OAuth 2.0',
-    design: '',
-    stack: '',
-    demo: '',
-    repo: '',
-    featured: false,
+    image: '/portfolio/pick.png',
+    ai: '사진 분석, 음성 기능 연결',
+    me: '결과 문구 톤, 공유 흐름',
+    featured: true,
   },
 ]
 
-// 홈의 "더 보기" 줄 (/projects 로 가는 링크)
-export const sideMore = '더 보기: 픽BTI(이미지 분석과 음성 합성), 픽셀 방명록(PR 기반 개발), 노션 로그인 일기 앱(OAuth 2.0)'
+// 홈의 "더 보기" 줄 (/projects 로 가는 링크). 뒤에 featured: false 항목 이름이 자동으로 붙음
+// featured: false 항목이 하나도 없으면 홈에서 숨김
+// 사이드 프로젝트 상세 페이지 (/projects/:id). 키는 sideProjects 의 id 와 같게. 빈 값('' 또는 [])은 화면에서 숨김
+export const caseStudies = {
+  minihome: {
+    title: '레트로 미니홈피',
+    summary:
+      '2000년대 미니홈피 감성을 되살린 팬 커뮤니티용 크리스마스 사이트를, 기획부터 UI/UX, 개발, 운영까지 혼자 만들었습니다.',
+    image: '/portfolio/minihome.png',
+    overview: [
+      { label: '기간', value: '2026.11.29 ~ 2026.12.14 (16일, 커밋 131개)' },
+      { label: '역할', value: '기획, UI/UX, 이미지 소품 제작, 개발, 배포 전부 혼자' },
+      {
+        label: '기술',
+        value: 'React 19, TypeScript, Vite, Tailwind CSS v4, Supabase(PostgreSQL, RPC 함수), Vercel(Routing Middleware, Functions)',
+      },
+      { label: '상태', value: '2026.12.24 공개 예정' },
+    ],
+    demo: 'https://woosan-minihome.vercel.app/',
+    why:
+      '좋아하는 두 멤버의 팬들이 크리스마스에 함께 머물 수 있는 공간을 만들고 싶었습니다. 단순한 축하 페이지가 아니라, 팬들이 익숙하게 느끼는 레트로 미니홈피 형식을 빌려 들어와서 둘러보고 흔적을 남기는 사이트로 기획했습니다.',
+    decisions: [
+      {
+        title: '홈은 두 개, 서로 이웃으로 연결',
+        body: '멤버별 홈을 완전히 분리하고(미니룸, 방명록, 일촌평이 따로) 이웃 이동으로 오가게 했습니다.',
+      },
+      {
+        title: '팬이 쓰는 곳은 방명록 하나',
+        body: '관리 부담을 줄이려고 사진 댓글 등은 빼고, 참여를 방명록에 모았습니다.',
+      },
+      {
+        title: '방명록이 트리를 꾸미게',
+        body: '방명록 하나가 미니룸 트리의 오너먼트 하나가 되도록 해, 글을 남길수록 방이 꾸며지게 했습니다.',
+      },
+      {
+        title: '오래 둘 수 있는 디자인',
+        body: '프레임은 원래 미니홈피 형식을 지키고, 크리스마스 요소는 미니룸 소품에만 넣어 시즌이 지나도 유지할 수 있게 했습니다.',
+      },
+      {
+        title: '공개 전 기대감',
+        body: '데스크톱 화면에 공개 카운트다운과 월드컵, 취향표, 게임 아이콘을 두어 공개 전에도 즐길 거리를 만들었습니다.',
+      },
+      {
+        title: '방명록 도배는 서버에서 막기',
+        body: '한 사람 30초에 1개, 1시간에 10개, 같은 글 10분 내 재작성 금지, 사이트 전체 1분 60개로 제한하고, 삭제 비밀번호는 bcrypt로 저장했습니다.',
+      },
+    ],
+    aiSplit: {
+      ai: '화면 코드, 기능 구현, 버그 수정',
+      me: '기획, 화면 구성 결정, 미니룸 소품 이미지, 10문 10답과 사진 선정, BGM 목록, 공개 범위 판단',
+      how: '기능마다 AI가 먼저 조사하고 멈추면, 제가 범위를 승인한 뒤 수정하게 했습니다. 바뀌면 안 되는 부분을 먼저 정해 두고 작업했습니다.',
+    },
+    features: [
+      '로딩 화면과 데스크톱(홈 아이콘, 공개 카운트다운)',
+      '미니룸(픽셀 소품, 트리 오너먼트, 걸어 다니는 캐릭터와 말풍선)',
+      '탭: Home, Profile, Diary, Album, Visitor',
+      'BGM 플레이어(탭과 홈을 옮겨도 이어서 재생)',
+      '방명록, 일촌평, 방문자 수(실제 집계)',
+      '방명록 도배 방지',
+      '한국어/영어 전환(브라우저 언어로 첫 선택)',
+      '사진 월드컵과 실시간 랭킹, 결과 카드 이미지 저장',
+      '3×3 취향표 만들기(내 기기 사진, 직접 쓴 글, 영상), 이미지 저장과 공유',
+      '데스크톱 미니 게임',
+      '사진 하트, 앨범 검색',
+      '다이어리: 교환일기, N년 전 오늘, 달력',
+      '눈 내리기 켜기·끄기',
+      '공개 전 잠금 화면과 시간 잠금',
+      '모바일 대응: 좁은 화면은 한 단, 터치 영역 40px 이상, 아이폰 입력칸 확대 방지',
+    ],
+    troubles: [
+      {
+        problem: '폰에서만 타자 효과, 눈 내리기, 월드컵 하트, 캐릭터 걷기가 사라졌습니다.',
+        cause:
+          'iOS "동작 줄이기"와 안드로이드 "애니메이션 제거" 설정이 켜져 있으면 브라우저가 동작 줄이기 신호를 보내는데, 코드가 이 신호를 받으면 효과를 통째로 껐습니다. 사용자가 직접 켠 눈도 CSS가 다시 멈추게 덮어쓰고 있었습니다.',
+        solution:
+          '끄는 대신 줄이는 쪽으로 바꿨습니다. 타자 효과는 속도만 2배로, 하트는 작은 하트 하나가 떠올랐다 사라지게 했고, 사용자가 켠 눈은 덮어쓰지 않게 했습니다. 아이폰·안드로이드 에뮬레이션에서 설정을 켠 경우와 끈 경우를 모두 확인했습니다.',
+      },
+      {
+        problem: '사진 하트 수와 월드컵 집계가 사진과 어긋났습니다. 앨범 글 안의 사진 순서가 바뀌거나 같은 사진이 여러 폴더에 있으면, 같은 사진인데도 하트와 집계가 따로 쌓였습니다.',
+        cause:
+          '사진을 "글 번호 + 글 안 순서"로 구분하고 있어서, 데이터를 정리할 때마다 같은 사진의 식별 키가 바뀌었습니다. 하트, 월드컵 집계, 실시간 랭킹이 모두 이 키를 기준으로 저장되고 있었습니다.',
+        solution:
+          '사진 주소에서 뽑은, 순서가 바뀌어도 같은 값이 나오는 키로 바꿨습니다. 하트·월드컵 집계·랭킹이 모두 같은 키를 쓰게 하고, DB의 하트 테이블 제약을 새 키 형식만 받도록 다시 만들었습니다. 랭킹은 지금 앨범에 있는 사진만 보여 주게 했습니다.',
+      },
+    ],
+    results: ['공개 후 업데이트 예정 (방문자 수, 방명록 수)'],
+  },
+}
+
+export const sideMore = '더 보기'
+
+// UI/UX 전후 비교. 비어 있으면 홈에서 섹션 숨김
+// 형식: { title: '', before: '/portfolio/xxx-before.png', after: '/portfolio/xxx-after.png', change: '한 줄 설명' }
+export const beforeAfterLabel = 'UI/UX'
+export const beforeAfterTitle = '바꾸기 전과 후'
+export const beforeAfter = []
+
+export const postsLabel = '쓴 글'
+export const postsTitle = '작업하며 정리한 글'
+
+// url 이 빈 항목은 화면에 표시하지 않음. 전부 비어 있으면 "쓴 글" 섹션 자체가 숨겨짐
+export const posts = [
+  { title: 'AI로 조회수 108만 유형 테스트 만든 법', url: 'https://cherrycoding0.tistory.com/9' },
+  { title: 'AI 유형 테스트 주제 잡는 법 + 원샷 프롬프트 공개', url: 'https://cherrycoding0.tistory.com/10' },
+  { title: "카카오 옴니AI 'Kanana-o' 사용기", url: 'https://cherrycoding0.tistory.com/19' },
+  { title: '바이브코딩 후기: 프론트엔드 7년 차의 솔직 리뷰', url: 'https://cherrycoding0.tistory.com/27' },
+]
 
 export const stackLabel = '기술과 자격'
 export const stackTitle = '쓰는 기술, 학력, 자격'
@@ -180,10 +313,25 @@ export const stack = [
 ]
 
 export const education = [
-  '한국방송통신대학교 컴퓨터과학과 학사',
-  '한양여자대학교 정보경영과 전문학사',
-  '정보처리산업기사, SQLD, ERP정보관리사(회계, 물류, 인사)',
+  '한국방송통신대학교 컴퓨터과학과 학사 (2023.02)',
+  '한양여자대학교 정보경영과 전문학사 (2016.02)',
+]
+
+export const licenses = [
+  '정보처리산업기사',
+  'SQLD',
+  'ERP정보관리사(회계, 물류, 인사)',
   '정보처리기사 필기 합격',
+]
+
+// 수료. url 이 있으면 이름에 링크. 홈에서는 Anthropic 과정을 한 줄로 묶어 표시
+export const certificates = [
+  { name: 'Google Analytics Individual Qualification', issuer: 'Google', date: '2026.02 (2027.02 만료)', url: '' },
+  { name: 'Claude Code in Action', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/iyb643a9mkrs' },
+  { name: 'Claude Code 101', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/xzy52i5mavvj' },
+  { name: 'AI Fluency Framework & Foundations', issuer: 'Anthropic', date: '2026.04', url: 'https://verify.skilljar.com/c/is798rxk68yo' },
+  { name: 'Introduction to Claude Cowork', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/zj68rjizu9wc' },
+  { name: 'Claude 101', issuer: 'Anthropic', date: '2026.03', url: 'https://verify.skilljar.com/c/4sggmzss489r' },
 ]
 
 // {count} 는 apps.js 의 연습용 앱 개수로 바뀜

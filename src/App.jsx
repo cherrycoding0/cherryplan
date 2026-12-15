@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import PortfolioHome from './pages/PortfolioHome'
 import Projects from './pages/Projects'
+import CaseStudy from './pages/CaseStudy'
+import NotFound from './pages/NotFound'
 import Apps from './pages/Apps'
 import PortfolioHeader from './components/portfolio/PortfolioHeader'
 import PortfolioFooter from './components/portfolio/PortfolioFooter'
@@ -103,6 +105,7 @@ function AnimatedRoutes() {
       <Routes location={location}>
         <Route path="/" element={<PortfolioHome />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<CaseStudy />} />
         <Route path="/apps" element={<Apps />} />
         <Route path="/reading-log" element={<ReadingLog />} />
         <Route path="/movie-log" element={<MovieLog />} />
@@ -115,19 +118,23 @@ function AnimatedRoutes() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/pic-bti" element={<PicBti />} />
         <Route path="/devlog" element={<DevLog />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
   )
 }
 
-// 포트폴리오 화면은 새 헤더·푸터, 미니앱 페이지는 기존 헤더·푸터
-const PORTFOLIO_PATHS = ['/', '/apps', '/projects']
+// 미니앱 페이지는 기존 헤더·푸터, 그 밖(포트폴리오·상세·404)은 새 헤더·푸터
+const MINIAPP_PATHS = [
+  '/reading-log', '/movie-log', '/pomodoro', '/retro-board', '/habit-tracker', '/budget',
+  '/ai-diary', '/mood-tracker', '/dashboard', '/pic-bti', '/devlog',
+]
 
 function AppShell() {
   const { pathname } = useLocation()
-  const isPortfolio = PORTFOLIO_PATHS.includes(pathname)
+  const isPortfolio = !MINIAPP_PATHS.includes(pathname.replace(/\/+$/, '') || '/')
   return (
-    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-[#F6F7F4]' : ''}`}>
+    <div className={`flex flex-col min-h-screen ${isPortfolio ? 'bg-pf-bg' : ''}`}>
       {isPortfolio ? <PortfolioHeader /> : <Header />}
       <AnimatedRoutes />
       {isPortfolio ? <PortfolioFooter /> : <Footer />}

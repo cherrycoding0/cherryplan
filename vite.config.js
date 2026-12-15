@@ -54,21 +54,34 @@ function localAiProxy(env) {
   }
 }
 
+// 로컬 개발용 도서 검색 — Netlify Function(book-search.js)을 그대로 불러 npm run dev에서 재현
+function localBookSearch(env) {
+  return {
+    name: 'local-book-search',
+    configureServer(server) {
+      server.middlewares.use('/.netlify/functions/book-search', async (req, res) => {
+        const { handler } = await server.ssrLoadModule('/netlify/functions/book-search.js')
+        if (env.KAKAO_REST_API_KEY) process.env.KAKAO_REST_API_KEY = env.KAKAO_REST_API_KEY
+        const url = new URL(req.url, 'http://localhost')
+        const result = await handler({
+          httpMethod: req.method,
+          queryStringParameters: Object.fromEntries(url.searchParams),
+        })
+        res.statusCode = result.statusCode
+        for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)
+        res.end(result.body)
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '') // '' = VITE_ 접두사 없는 변수도 로드
 
   return {
-    plugins: [react(), localAiProxy(env)],
+    plugins: [react(), localAiProxy(env), localBookSearch(env)],
     server: {
       proxy: {
-        '/api/aladin': {
-          target: 'https://www.aladin.co.kr',
-          changeOrigin: true,
-          followRedirects: true,
-          rewrite: (path) =>
-            path.replace(/^\/api\/aladin/, '/ttb/api/ItemSearch.aspx') +
-            `&ttbkey=${env.ALADIN_API_KEY || ''}`,
-        },
         '/api/notion': {
           target: 'https://api.notion.com',
           changeOrigin: true,

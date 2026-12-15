@@ -36,7 +36,7 @@ API 키와 비밀번호는 **서버(Netlify Functions)에서만** 사용하므�
 |------|------|------|
 | `GEMINI_API_KEY` | AI 일기 / 무드 트래커 (Google Gemini `gemini-3.6-flash`) | 서버 전용 |
 | `TMDB_API_KEY` | 영화·드라마 검색 | 서버 전용 |
-| `ALADIN_API_KEY` | 도서 검색 (알라딘 TTBKey) | 서버 전용 |
+| `KAKAO_REST_API_KEY` | 도서 검색 (카카오 책 검색) | 서버 전용 |
 | `NOTION_TOKEN` | 노션 동기화 | 서버 전용 |
 | `SYNC_PASSWORD` | 노션 동기화·AI 기능 비밀번호. 서버가 `x-sync-password` 헤더와 비교해 다르면 401 | 서버 전용 |
 | `NOTION_PUBLIC_DB_IDS` | 비밀번호 없이 조회를 허용할 노션 DB ID (쉼표 구분, 목록 밖은 403) | 서버 전용 |
@@ -91,7 +91,7 @@ API 키와 비밀번호는 **서버(Netlify Functions)에서만** 사용하므�
 ```
 ├── index.html
 ├── netlify.toml           # 배포·리다이렉트 설정
-├── netlify/functions/     # aladin / tmdb / anthropic / notion-proxy (API 키 서버 처리)
+├── netlify/functions/     # book-search / tmdb / anthropic / notion-proxy (API 키 서버 처리)
 └── src/
     ├── components/        # Header, Footer, AppCard, DevDiarySection ...
     ├── context/           # 전역 포모도로 상태
