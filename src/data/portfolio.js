@@ -108,17 +108,19 @@ export const sideTitle = '직접 기획하고 배포한 것들'
 // 새 프로젝트 추가: 항목 하나 + 캡처를 public/portfolio/ 에 넣고 image 에 경로 지정
 // image 가 없으면 캡처 자리에 프로젝트 이름만 표시
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시
-// demo, repo 는 값이 있을 때만 링크로 표시
+// demo(사이트), repo(GitHub), blog(제작기) 는 값이 있을 때만 링크로 표시
+// badge 는 이름 옆 작은 배지(예: '운영 중'). 비어 있으면 숨김
 // ai(AI가 한 일), me(내가 결정한 일)는 설명 아래 두 줄. 빈 값이면 그 줄 숨김
 export const sideProjects = [
   {
     id: 'quiz',
     name: '캐릭터 유형 테스트',
-    description: '영화 캐릭터 매칭 유형 테스트입니다. 공개 후 7일간 활성 사용자 11만 명, 이벤트 192만 건을 기록했습니다(GA 기준).',
+    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 방문자 13만 명을 기록했습니다(Google Analytics 기준, 2026.12).',
     design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회.',
     stack: 'React, TypeScript, Vite, Vercel',
     demo: 'https://the-kings-warden2.vercel.app/',
     repo: '',
+    blog: 'https://cherrycoding0.tistory.com/9',
     image: '/portfolio/quiz.png',
     ai: '화면 코드, 결과 계산 로직',
     me: '문항과 결과 유형 설계, 공유 흐름, X 홍보',
@@ -127,7 +129,8 @@ export const sideProjects = [
   {
     id: 'ticket',
     name: '티켓 오픈 캘린더',
-    description: '예매처 3곳의 일정을 수집기로 모아 하루 2회 자동 갱신하는 캘린더입니다.',
+    description: '예매처 3곳에서 공연 72개, 일정 257건을 매일 자동 수집하는 캘린더를 만들었습니다(2026.12 기준).',
+    badge: '운영 중',
     design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 합니다.',
     stack: 'Node.js, GitHub Actions, Supabase',
     demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
@@ -152,11 +155,12 @@ export const sideProjects = [
   },
   {
     id: 'minihome',
-    name: '싸이월드 감성 미니홈피',
-    description: '12일간 커밋 114개로 만든 팬 사이트입니다.',
+    name: '레트로 미니홈피',
+    description: '팬 커뮤니티용 레트로 미니홈피를 12일간 커밋 114개로 만들었습니다.',
+    badge: '2026.12 공개 예정',
     design: '테이블 7개와 RPC 함수 14개를 설계했고, 앨범 첫 화면 이미지를 14.4MB에서 1.1MB로 줄였습니다.',
     stack: 'React, TypeScript, Supabase, Vercel',
-    demo: '',
+    demo: 'https://woosan-minihome.vercel.app/',
     repo: '',
     image: '/portfolio/minihome.png',
     ai: '픽셀 미니룸, 화면 코드',
@@ -166,7 +170,7 @@ export const sideProjects = [
   {
     id: 'bday',
     name: '생일 축하 페이지',
-    description: '실시간 롤링페이퍼와 AI 리캡 카드를 제공한 팬 프로젝트입니다.',
+    description: '팬 커뮤니티용 생일 축하 페이지로, 실시간 롤링페이퍼와 AI 리캡 카드를 제공했습니다.',
     design: 'AI 요약 호출을 IP당 분당 5회로 제한하고 1시간 캐시를 둡니다.',
     stack: 'Next.js, TypeScript, Supabase',
     demo: 'https://bday-recap.vercel.app',

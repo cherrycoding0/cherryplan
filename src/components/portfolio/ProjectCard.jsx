@@ -3,7 +3,12 @@ import { CARD } from './ui'
 
 // 사이드 프로젝트 카드. 캡처는 project.image 경로, 없거나 못 불러오면 빈 칸에 이름만 표시.
 export default function ProjectCard({ project }) {
-  const { name, image, description, ai, me, design, stack, demo, repo } = project
+  const { name, badge, image, description, ai, me, design, stack, demo, repo, blog } = project
+  const links = [
+    demo && { href: demo, label: '사이트' },
+    repo && { href: repo, label: 'GitHub' },
+    blog && { href: blog, label: '제작기' },
+  ].filter(Boolean)
   const [imgFailed, setImgFailed] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
 
@@ -26,7 +31,14 @@ export default function ProjectCard({ project }) {
         )}
       </div>
       <div className="px-6 pt-5 pb-6 flex flex-col gap-2.5 flex-1">
-        <h3 className="m-0 text-[19px] font-bold text-pf-ink">{name}</h3>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 className="m-0 text-[19px] font-bold text-pf-ink">{name}</h3>
+          {badge && (
+            <span className="text-xs font-semibold text-pf-accent border border-pf-accent rounded-lg px-2 py-0.5">
+              {badge}
+            </span>
+          )}
+        </div>
         {description && <p className="m-0 text-[15px] leading-[1.6] text-pf-muted">{description}</p>}
         {(ai || me) && (
           <dl className="m-0 flex flex-col gap-1 text-sm leading-[1.6]">
@@ -46,18 +58,19 @@ export default function ProjectCard({ project }) {
         )}
         {design && <p className="m-0 text-sm leading-[1.6] text-pf-ink">{design}</p>}
         {stack && <div className="text-[13px] text-pf-muted">{stack}</div>}
-        {(demo || repo) && (
+        {links.length > 0 && (
           <div className="flex flex-wrap gap-x-5 mt-auto pt-1 text-sm font-semibold">
-            {demo && (
-              <a href={demo} target="_blank" rel="noopener noreferrer" className="py-2 text-pf-accent hover:text-pf-accent-hover">
-                데모 보기
+            {links.map(({ href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 text-pf-accent hover:text-pf-accent-hover"
+              >
+                {label}
               </a>
-            )}
-            {repo && (
-              <a href={repo} target="_blank" rel="noopener noreferrer" className="py-2 text-pf-accent hover:text-pf-accent-hover">
-                코드 보기
-              </a>
-            )}
+            ))}
           </div>
         )}
       </div>
