@@ -16,7 +16,7 @@ import {
   miniApps,
 } from '../data/portfolio'
 import AiWorkflow from '../components/portfolio/AiWorkflow'
-import BentoProjects from '../components/portfolio/BentoProjects'
+import { ProjectGrid } from '../components/portfolio/ProjectCard'
 import CareerSection from '../components/portfolio/CareerSection'
 import ContactBand from '../components/portfolio/ContactBand'
 import BeforeAfter from '../components/portfolio/BeforeAfter'
@@ -38,6 +38,7 @@ const LEGACY_HASH = { side: 'projects', way: 'how', 'ai-work': 'how', stack: 'sk
 export default function PortfolioHome() {
   const location = useLocation()
   const hasResume = useFileExists(profile.resume, 'pdf')
+  const mainProjects = sideProjects.filter((p) => p.featured)
   const moreProjects = sideProjects.filter((p) => !p.featured)
   const visiblePosts = posts.filter((p) => p.url)
   const miniAppCount = apps.filter((a) => !a.external && !a.showcase).length
@@ -127,7 +128,7 @@ export default function PortfolioHome() {
       {/* 04 / Projects */}
       <Reveal className="flex flex-col gap-7">
         <SectionHead id={sections.projects.id} label={sections.projects.label} title={sideTitle} />
-        <BentoProjects />
+        <ProjectGrid projects={mainProjects} />
         {moreProjects.length > 0 && (
           <Link
             to="/projects"

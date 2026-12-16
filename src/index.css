@@ -62,15 +62,6 @@ body {
   transform: none;
 }
 
-/* 운영 중 표시 초록 점 깜빡임 */
-@keyframes pf-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.8); }
-}
-.pf-pulse {
-  animation: pf-pulse 1.6s ease-in-out infinite;
-}
-
 /* 메인 AI 창: 고정폭 글꼴(한글은 Pretendard 로), 줄 등장, 커서 깜빡임 */
 .pf-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Pretendard', monospace;
@@ -269,7 +260,6 @@ body {
     transform: none;
     transition: none;
   }
-  .pf-pulse,
   .pf-line-in,
   .pf-blink,
   .pf-float,

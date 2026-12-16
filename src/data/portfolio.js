@@ -162,25 +162,11 @@ export const sideTitle = '직접 기획하고 배포한 것들'
 
 // 새 프로젝트 추가: 항목 하나 + 캡처를 public/portfolio/ 에 넣고 image 에 경로 지정
 // image 가 없으면 캡처 자리에 프로젝트 이름만 표시
-// featured: true 면 홈에도 표시, false 면 /projects 에만 표시
+// featured: true 면 홈에도 표시, false 면 /projects 에만 표시. 홈과 /projects 순서는 이 배열 순서
 // demo(사이트), repo(GitHub), blog(제작기) 는 값이 있을 때만 링크로 표시
 // badge 는 이름 옆 작은 배지(예: '운영 중'). 비어 있으면 숨김
 // me(내가 결정한 일), ai(AI가 한 일)는 설명 아래 두 줄(결정 줄 먼저). 빈 값이면 그 줄 숨김
 export const sideProjects = [
-  {
-    id: 'quiz',
-    name: '캐릭터 유형 테스트',
-    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 사용자 17만 명 이상을 기록했습니다(Google Analytics, 2026.01~12).',
-    design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회를 기록했습니다.',
-    stack: 'React, TypeScript, Vite, Vercel',
-    demo: 'https://the-kings-warden2.vercel.app/',
-    repo: '',
-    blog: 'https://cherrycoding0.tistory.com/9',
-    image: '/portfolio/quiz.png',
-    ai: '화면 코드, 결과 계산 로직',
-    me: '문항과 결과 유형 설계, 공유 흐름, X 홍보',
-    featured: true,
-  },
   {
     id: 'ticket',
     name: '티켓 오픈 캘린더',
@@ -196,16 +182,17 @@ export const sideProjects = [
     featured: true,
   },
   {
-    id: 'shorts',
-    name: '영상 분석 파이프라인',
-    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석하도록 만들었습니다. 자동 생성한 쇼츠 최고 조회수 5만 회를 기록했습니다.',
-    design: '예약 실행, 알림, 결과 사이트 자동 배포까지 한 흐름으로 묶었습니다.',
-    stack: 'Python, LLM API, GitHub Actions',
-    demo: '',
+    id: 'quiz',
+    name: '캐릭터 유형 테스트',
+    description: '영화 캐릭터 매칭 유형 테스트를 5일 만에 만들어 누적 사용자 17만 명 이상을 기록했습니다(Google Analytics, 2026.01~12).',
+    design: '화면 흐름과 점수 구조를 먼저 정하고, 공유하고 싶은 결과 문구를 중심으로 설계했습니다. 제작 과정을 올린 X 게시물은 조회 108만 회를 기록했습니다.',
+    stack: 'React, TypeScript, Vite, Vercel',
+    demo: 'https://the-kings-warden2.vercel.app/',
     repo: '',
-    image: '/portfolio/shorts.png',
-    ai: '파이프라인 코드, 영상 분석',
-    me: '채널 선정 기준, 자동 실행 구조',
+    blog: 'https://cherrycoding0.tistory.com/9',
+    image: '/portfolio/quiz.png',
+    ai: '화면 코드, 결과 계산 로직',
+    me: '문항과 결과 유형 설계, 공유 흐름, X 홍보',
     featured: true,
   },
   {
@@ -236,19 +223,6 @@ export const sideProjects = [
     featured: true,
   },
   {
-    id: 'picbti',
-    name: '픽BTI',
-    description: '이미지 분석과 음성 합성을 하나의 흐름으로 연결했습니다.',
-    design: '',
-    stack: '',
-    demo: 'https://pic-bti.netlify.app/',
-    repo: '',
-    image: '/portfolio/pick.png',
-    ai: '사진 분석, 음성 기능 연결',
-    me: '결과 문구 톤, 공유 흐름',
-    featured: true,
-  },
-  {
     id: 'motion',
     name: '모션 스터디 갤러리',
     description:
@@ -261,6 +235,32 @@ export const sideProjects = [
     ai: '',
     me: '',
     featured: true,
+  },
+  {
+    id: 'shorts',
+    name: '영상 분석 파이프라인',
+    description: '채널을 스캔해 이슈 점수를 매기고, 자막과 댓글로 쇼츠 구간을 AI로 분석하도록 만들었습니다. 자동 생성한 쇼츠 최고 조회수 5만 회를 기록했습니다.',
+    design: '예약 실행, 알림, 결과 사이트 자동 배포까지 한 흐름으로 묶었습니다.',
+    stack: 'Python, LLM API, GitHub Actions',
+    demo: '',
+    repo: '',
+    image: '/portfolio/shorts.png',
+    ai: '파이프라인 코드, 영상 분석',
+    me: '채널 선정 기준, 자동 실행 구조',
+    featured: true,
+  },
+  {
+    id: 'picbti',
+    name: '픽BTI',
+    description: '이미지 분석과 음성 합성을 하나의 흐름으로 연결했습니다.',
+    design: '',
+    stack: '',
+    demo: 'https://pic-bti.netlify.app/',
+    repo: '',
+    image: '/portfolio/pick.png',
+    ai: '사진 분석, 음성 기능 연결',
+    me: '결과 문구 톤, 공유 흐름',
+    featured: false,
   },
 ]
 
@@ -608,18 +608,6 @@ export const caseStudies = {
     results: [],
   },
 }
-
-// 홈 Projects 벤토 그리드: 놓는 순서와 칸 크기·추가 표시 (id 는 sideProjects 의 id)
-// size: hero(2열×2행) · tall(1열×2행) · wide(3열) · 없으면 1칸
-export const bento = [
-  { id: 'minihome', size: 'hero', tags: ['16일, 커밋 131개'] },
-  { id: 'quiz', size: 'tall', metric: { value: '17만 명', caption: '누적 사용자', source: 'Google Analytics 2026.01~12' } },
-  { id: 'ticket', live: '운영 중, 매일 자동 수집' },
-  { id: 'bday' },
-  { id: 'picbti' },
-  { id: 'shorts', size: 'wide' },
-  { id: 'motion', size: 'wide' },
-]
 
 export const sideMore = '더 보기'
 
