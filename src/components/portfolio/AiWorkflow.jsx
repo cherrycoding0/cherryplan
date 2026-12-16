@@ -92,14 +92,6 @@ export default function AiWorkflow() {
       {/* 맡기는 것과 직접 하는 것 (기존 "일하는 방식" 규칙) */}
       <div className="flex flex-col gap-4 mt-4">
         <h3 className="m-0 text-[20px] font-bold text-pf-ink break-keep">{workTitle}</h3>
-        <details className="group">
-          <summary className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-pf-accent hover:text-pf-accent-hover cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            규칙 {rules.length}가지 더 보기
-            <span className="transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true">
-              ▾
-            </span>
-          </summary>
-          <div className="flex flex-col gap-4 pt-3">
         <ol className={`${CARD} m-0 px-6 md:px-8 py-7 list-none flex flex-col gap-4`}>
           {rules.map((r, i) => (
             <li key={r.title} className="flex gap-4 items-baseline">
@@ -113,8 +105,6 @@ export default function AiWorkflow() {
           ))}
         </ol>
         <p className="m-0 text-[15px] leading-[1.7] text-pf-muted max-w-[760px]">{rulesNote}</p>
-          </div>
-        </details>
       </div>
     </Reveal>
   )
