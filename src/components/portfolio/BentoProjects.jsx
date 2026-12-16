@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { bento, sideProjects } from '../../data/portfolio'
+import { Link } from 'react-router-dom'
+import { bento, caseStudies, sideProjects } from '../../data/portfolio'
 import { CARD } from './ui'
 import { ProjectInfo } from './ProjectCard'
 import { PopGroup } from './motion'
 
-// 홈 03 / Projects 벤토 그리드. 768px 이상 3열.
+// 홈 04 / Projects 벤토 그리드. 768px 이상 3열.
 // 768px 미만: 큰 카드(hero, tall)는 세로로, 나머지는 가로로 넘기는 카드 줄. 배치는 portfolio.js 의 bento
 const SIZE = {
   hero: 'md:col-span-2 md:row-span-2',
@@ -104,6 +105,7 @@ function SwipeCard({ project, cfg, index }) {
     project.repo && { href: project.repo, label: 'GitHub' },
     project.blog && { href: project.blog, label: '제작기' },
   ].filter(Boolean)
+  const hasDetail = Boolean(caseStudies[project.id])
   return (
     <li style={{ '--i': index }} className={`pf-pop ${CARD} w-[80vw] shrink-0 snap-start overflow-hidden flex flex-col`}>
       <Shot project={project} />
@@ -111,8 +113,13 @@ function SwipeCard({ project, cfg, index }) {
       <div className="px-5 pt-4 pb-3 flex flex-col gap-1.5 flex-1">
         <h3 className="m-0 text-[17px] font-bold text-pf-ink">{project.name}</h3>
         <p className="m-0 text-sm leading-[1.6] text-pf-muted line-clamp-1">{project.description}</p>
-        {links.length > 0 && (
+        {(links.length > 0 || hasDetail) && (
           <div className="flex gap-x-5 mt-auto text-sm font-semibold">
+            {hasDetail && (
+              <Link to={`/projects/${project.id}`} className="py-2.5 text-pf-accent hover:text-pf-accent-hover">
+                자세히 보기
+              </Link>
+            )}
             {links.map(({ href, label }) => (
               <a
                 key={label}

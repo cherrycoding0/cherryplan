@@ -25,9 +25,9 @@ export const guestbookNote =
 // 홈 섹션 순서와 제목 위 작은 라벨. id 는 헤더 메뉴·주소(#id) 에 쓰임
 export const sections = {
   about: { id: 'about', label: '01 / About' },
-  how: { id: 'how', label: '02 / How I work' },
-  projects: { id: 'projects', label: '03 / Projects' },
-  career: { id: 'career', label: '04 / Career' },
+  career: { id: 'career', label: '02 / Career' },
+  how: { id: 'how', label: '03 / How I work' },
+  projects: { id: 'projects', label: '04 / Projects' },
   skills: { id: 'skills', label: '05 / Skills' },
   writing: { id: 'writing', label: '06 / Writing' },
   contact: { id: 'contact', label: '07 / Contact' },
@@ -188,7 +188,7 @@ export const sideProjects = [
     badge: '운영 중',
     design: '서비스 키는 배포 비밀값에만 두고, 화면은 공개 키와 행 수준 보안으로 읽기만 하도록 했습니다.',
     stack: 'Node.js, GitHub Actions, Supabase',
-    demo: 'https://cherrycoding0.github.io/ticket-open-calendar/',
+    demo: 'https://ticket-please.pages.dev/',
     repo: 'https://github.com/cherrycoding0/ticket-open-calendar',
     image: '/portfolio/ticket.png',
     ai: '예매처별 수집기 코드',
@@ -247,6 +247,34 @@ export const sideProjects = [
     ai: '사진 분석, 음성 기능 연결',
     me: '결과 문구 톤, 공유 흐름',
     featured: true,
+  },
+  {
+    id: 'archive',
+    name: '생일 아카이브',
+    description:
+      '한국어·영어 전환과 사진·영상 아카이브를 갖춘 팬 커뮤니티용 생일 아카이브입니다. 2026.11.18부터 11.29까지 12일간 커밋 211개로 만들었습니다.',
+    design: '',
+    stack: 'Next.js, TypeScript, Supabase, Vercel',
+    demo: 'https://wooyoung-day.vercel.app/',
+    repo: '',
+    image: '',
+    ai: '',
+    me: '',
+    featured: false,
+  },
+  {
+    id: 'motion',
+    name: '모션 스터디 갤러리',
+    description:
+      '코드로 만든 모션 작품을 감상하고, 작품마다 제작 프롬프트와 응용 템플릿을 복사해 나만의 버전으로 다시 만들 수 있는 갤러리입니다.',
+    design: '코드로 만든 모션을 보고, 제작 프롬프트를 복사해 바꿔 만들고, 다시 공유하는 흐름으로 설계했습니다.',
+    stack: 'HTML, CSS, Vanilla JS',
+    demo: 'https://cherryplan-motion.vercel.app/',
+    repo: '',
+    image: '',
+    ai: '',
+    me: '',
+    featured: false,
   },
 ]
 
@@ -336,6 +364,192 @@ export const caseStudies = {
       },
     ],
     results: ['공개 후 업데이트 예정 (방문자 수, 방명록 수)'],
+  },
+  quiz: {
+    title: '캐릭터 유형 테스트',
+    summary: '작품 속 캐릭터 5유형 중 나와 맞는 유형을 찾아 주는 테스트로, 누적 사용자 17만 명 이상을 기록했습니다.',
+    image: '/portfolio/quiz.png',
+    overview: [
+      { label: '기간', value: '기획 포함 5일, 개발 3일(2026.02.22 ~ 02.24, 커밋 31개)' },
+      { label: '역할', value: '기획, 문항·결과 설계, 개발, 배포, 홍보 전부 혼자' },
+      {
+        label: '기술',
+        value: 'React 18, TypeScript, Vite 5, Tailwind CSS v3, React Router, Firebase(Firestore), Google Analytics, Vercel',
+      },
+      { label: '상태', value: '운영 중 (사이트 접속 가능, 2026.12 확인)' },
+    ],
+    demo: 'https://the-kings-warden2.vercel.app/',
+    why: '영화를 본 관객이 자기와 닮은 캐릭터를 찾아보고 결과를 공유하며 놀 수 있게 만들고 싶었습니다.',
+    decisions: [
+      {
+        title: '동점이면 마지막 선택 우선',
+        body: '선택지마다 유형 점수를 2~3점 더하고, 최고 점수가 같으면 마지막에 고른 유형을, 그래도 같으면 정해 둔 순서를 따르게 했습니다.',
+      },
+      {
+        title: '참여 흐름을 단계별로 측정',
+        body: '테스트 시작, 문항 응답, 테스트 완료, 결과 유형을 Google Analytics 이벤트로 남겼습니다.',
+      },
+      {
+        title: '참여자 수는 한 세션에 한 번만',
+        body: '결과 화면에서 Firestore 참여자 수를 1 올리되, 같은 브라우저 세션에서는 다시 올리지 않게 했습니다.',
+      },
+    ],
+    aiSplit: {
+      ai: '화면 코드, 결과 계산 로직',
+      me: '문항과 결과 유형 설계, 결과 문구, 공유 흐름, X 홍보',
+      how: '문항과 점수 구조를 먼저 정해 넘기고, AI가 만든 화면을 직접 테스트하며 고쳤습니다.',
+    },
+    features: [
+      '인트로, 10문항(문항당 선택지 4개), 결과 분석 로딩, 결과 화면 순서',
+      '진행률 표시(현재 문항 / 전체 문항)',
+      '캐릭터 5유형 결과: 이미지, 한 줄 타이틀, 설명, 공유용 문구',
+      '결과 문구 복사, 다시 테스트하기',
+      '누적 참여자 수 표시',
+      '모바일 우선 레이아웃(최대 폭 480px, 터치 영역 44px)',
+    ],
+    troubles: [],
+    results: [
+      '누적 사용자 17만 명 이상 (Google Analytics, 2026.01~12)',
+      '제작 과정을 올린 X 게시물 조회 108만 회',
+    ],
+  },
+  ticket: {
+    title: '티켓 오픈 캘린더',
+    summary:
+      '예매처 3곳의 콘서트 티켓 오픈 공지를 자동으로 모아, 선예매·일반 예매·취소 마감 일정을 한 캘린더로 보여 주는 서비스입니다.',
+    image: '/portfolio/ticket.png',
+    overview: [
+      { label: '기간', value: '2026.12.08 ~ 2026.12.14 (7일, 커밋 65개)' },
+      { label: '역할', value: '기획, 개발, 배포, 운영 혼자' },
+      {
+        label: '기술',
+        value:
+          'HTML, CSS, Vanilla JavaScript(빌드 없음), Node.js 20(외부 의존성 없는 수집기), Supabase(PostgreSQL, RLS, Auth), GitHub Actions, Cloudflare Pages',
+      },
+      { label: '상태', value: '운영 중 (하루 4회 자동 수집)' },
+    ],
+    demo: 'https://ticket-please.pages.dev/',
+    why: '예매처마다 오픈 일정과 취소표 일정을 따로 확인해야 하는 게 번거로워서, 한 화면에 모아 보려고 만들었습니다.',
+    decisions: [
+      {
+        title: '서비스 키는 비밀값에만, 화면은 읽기만',
+        body: 'service 키는 GitHub Actions 비밀값에만 두고, 화면에는 공개 키만 넣었습니다. 행 수준 보안(RLS)으로 화면용 테이블 6개만 누구나 읽게 하고, 쓰기는 관리자 계정만 가능하게 했습니다.',
+      },
+      {
+        title: '예매처마다 수집기를 따로',
+        body: '예매처마다 페이지 구조가 달라 수집기를 파일 단위로 나눴습니다. 한 곳이 실패해도 나머지는 계속 수집하고, 모든 수집기에 DB에 쓰지 않는 시험 실행과 저장한 표본 재사용 옵션을 두어 예매처에 요청을 다시 보내지 않고 파서를 고칠 수 있게 했습니다.',
+      },
+      {
+        title: '같은 공연은 합치고, 애매하면 사람이 판단',
+        body: '공연장 이름, 첫 공연일, 제목 유사도로 같은 공연을 판정해 확실하면 자동으로 합치고, 애매하면 관리자 화면의 합치기 후보로 올리게 했습니다.',
+      },
+      {
+        title: '예매처 요청은 최소로',
+        body: '새 공지만 상세를 읽고, 요청 사이에 2초 간격을 두었습니다.',
+      },
+      {
+        title: '스키마는 마이그레이션 파일로',
+        body: '다른 서비스와 같이 쓰는 DB라 기존 객체를 덮어쓰는 SQL을 쓰지 않았습니다. 새 컬럼이 아직 없어도 화면과 수집기가 멈추지 않게 폴백을 넣었습니다.',
+      },
+    ],
+    aiSplit: {
+      ai: '예매처별 수집기 코드',
+      me: '수집 대상, 일정 표시 규칙, 자동 수집 주기',
+      how: '작업 맥락 문서 하나에 구조와 결정 사항을 쌓아 두고, 새 작업은 그 문서를 읽고 이어가게 했습니다. 다음 단계는 제가 보낼 때까지 시작하지 않게 했습니다.',
+    },
+    features: [
+      '예매처 3곳 공지 자동 수집(GitHub Actions 예약 실행)',
+      '월간 캘린더, 날짜순 리스트, 임박한 일정, 모바일 점 캘린더',
+      '공연 상세: 회차별 취소 마감, 취소표 지점과 그날까지의 수수료',
+      '인기 공연 필터(찜 수·공지 조회수 1,000 이상)',
+      '회차 딥링크, 구글 캘린더 링크 복사, .ics 내려받기',
+      '관리자 화면: 일정 수정, 공연 숨기기, 상품 URL 직접 추가, 합치기 후보 처리',
+      '하단 방문자 수(브라우저당 하루 1회, 관리자 제외)',
+    ],
+    troubles: [
+      {
+        problem: '로그인한 상태에서 화면이 "불러오는 중…"에서 멈췄습니다.',
+        cause: '로그인 상태 변화 콜백 안에서 권한 확인 RPC를 기다리는 동안, 토큰 갱신 잠금과 맞물려 이후 쿼리가 끝없이 대기했습니다.',
+        solution: '권한 확인을 콜백 밖(setTimeout 0)에서 실행하게 바꿔, 로그인 상태에서도 정상으로 불러오게 했습니다.',
+      },
+      {
+        problem: '첫 수집에서 service 키로도 쓰기가 권한 오류(42501)로 거부됐습니다.',
+        cause: 'SQL 에디터로 만든 테이블에 역할별 GRANT가 자동으로 붙지 않았습니다.',
+        solution: 'GRANT를 마이그레이션 파일로 명시하고, 테이블을 추가할 때마다 GRANT를 함께 넣는 규칙을 정했습니다.',
+      },
+    ],
+    results: ['공연 72개, 일정 257건 수집 (2026.12 기준)'],
+  },
+  bday: {
+    title: '생일 축하 페이지',
+    summary: '팬 커뮤니티용 온라인 생일 페이지로, 카운트다운과 실시간 롤링페이퍼, 유형 테스트, AI 리캡 카드를 제공했습니다.',
+    image: '/portfolio/bday.png',
+    overview: [
+      { label: '기간', value: '2026.08.13 ~ 2026.08.21 (9일, 커밋 28개)' },
+      { label: '역할', value: '기획, 개발, 배포 전부 (AI 페어 프로그래밍 활용)' },
+      {
+        label: '기술',
+        value: 'Next.js 16(App Router), React 19, TypeScript, Tailwind CSS v4, Supabase(PostgreSQL, Auth, RLS, Realtime), Vercel, Canvas API, LLM API',
+      },
+      { label: '상태', value: '사이트 접속 가능 (2026.12 확인)' },
+    ],
+    demo: 'https://bday-recap.vercel.app',
+    why: '팬 커뮤니티가 생일을 함께 축하하며 메시지를 남길 수 있는 온라인 생일 페이지로 기획했습니다.',
+    decisions: [
+      {
+        title: '테스트에서 메시지로 이어지는 흐름',
+        body: '유형 테스트나 사진 월드컵을 끝내야 메시지 폼이 열리고, 메시지를 남기면 닉네임과 순번이 새겨진 카드를 받게 해 참여를 롤링페이퍼로 이었습니다.',
+      },
+      {
+        title: '하트는 +1만 가능하게',
+        body: '익명 사용자가 메시지 내용은 못 바꾸고 하트만 1씩 올리도록 security definer RPC로 막았습니다.',
+      },
+      {
+        title: '삭제 권한은 DB에서',
+        body: '관리자 삭제를 화면에서 숨기는 대신 RLS 정책으로 걸어, 직접 REST 호출로도 지울 수 없게 했습니다.',
+      },
+      {
+        title: 'AI 호출 비용 막기',
+        body: 'AI 리캡은 1시간 캐시와 IP당 분당 5회 제한을 두고, 키가 없거나 실패하면 통계 기반 리캡과 유형별 문구로 대신해 카드 발급이 멈추지 않게 했습니다.',
+      },
+      {
+        title: '콘텐츠는 설정 파일 하나로',
+        body: '문항, 유형, 사진 같은 콘텐츠를 설정 파일로 분리해 다음 생일 때 코드 수정 없이 바꿀 수 있게 했습니다.',
+      },
+    ],
+    aiSplit: {
+      ai: '화면 코드, AI 리캡 카드',
+      me: '참여 흐름(월드컵, 테스트, 메시지), 도배 방지 규칙',
+      how: 'AI가 스스로 판단한 사항은 확신도와 되돌리는 방법을 구현 노트에 함께 기록하게 했습니다.',
+    },
+    features: [
+      '생일 카운트다운, 당일 자정 축하 모드',
+      '실시간 롤링페이퍼(하트, 하트순 정렬, 메시지 띠배너)',
+      '유형 테스트(5문항, 6유형)와 결과 카드',
+      '사진 월드컵(32강)과 명예의 전당',
+      '메시지 목표 진행바(실시간)',
+      '메시지 필터(비속어·링크·연락처·도배 차단)와 의심 메시지 AI 2차 심사',
+      'AI 리캡 카드와 카드용 한 줄 코멘트',
+      '관리자 로그인과 메시지 삭제',
+    ],
+    troubles: [
+      {
+        problem: '유형 테스트 결과가 한 유형에 32%, 다른 유형에 5%로 쏠렸습니다.',
+        cause: '경계 규칙으로 나누는 분류 방식에 사각지대가 있었습니다.',
+        solution: '답 조합 243개를 모두 시뮬레이션하고, 대표점에서 가장 가까운 유형으로 나누는 방식으로 바꿔 유형별 12~19%로 고르게 했습니다.',
+      },
+      {
+        problem: 'iOS(카카오톡·사파리·크롬)에서 메시지 띠배너가 멈췄습니다.',
+        cause: 'iOS WebKit의 CSS 키프레임 애니메이션 문제였습니다.',
+        solution: 'requestAnimationFrame과 translate3d로 직접 움직이게 바꿨습니다.',
+      },
+      {
+        problem: '"ㅇ" 한 글자 메시지가 등록됐습니다.',
+        cause: '메시지 길이 검증이 없었습니다.',
+        solution: '10자 규칙과 자모 도배 차단을 넣고, DB CHECK 제약으로 한 번 더 막았습니다.',
+      },
+    ],
+    results: [],
   },
 }
 
