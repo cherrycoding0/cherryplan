@@ -125,6 +125,9 @@ ALLOWED_ORIGIN_SUFFIX=      # Ask Julie 허용 미리보기 주소 끝 (예: .�
 
 바인딩 (wrangler.toml): `ASK_DB` = D1 데이터베이스 (Ask Julie 횟수·질문 기록)
 
+- 규칙: Text 변수는 `wrangler.toml` `[vars]`(지금은 `ASK_JULIE_ENABLED`), 비밀값과 Notion ID 는 대시보드 Secret. `wrangler.toml` 이 기준이라 대시보드 Text 변수는 배포 때 지워짐
+- 빌드용 `VITE_` 공개 값(노션 DB ID)은 `.env.production` (커밋됨, 비밀값 금지)
+
 클라이언트 (`VITE_`, 번들에 포함 — 비밀값 금지): `VITE_NOTION_PARENT_PAGE_ID`, `VITE_NOTION_MOVIE_DB_ID`, `VITE_NOTION_MOOD_DB_ID` (`src/utils/notionSync.js`)
 
 - 비밀번호를 `VITE_` 변수로 두지 말 것. 판정은 서버 응답(401)으로 한다 (`src/utils/syncAuth.js`).

@@ -11,3 +11,8 @@ binding = "ASK_DB"
 database_name = "cherryplan-ask-julie"
 database_id = "6f7fa4af-a4f3-49f4-8ab7-878eb648051f"
 migrations_dir = "migrations"
+
+# Text 변수 (Production / Preview 같은 값). 이 파일이 기준이라 대시보드 Text 변수는 배포 때 지워짐
+# 비밀값과 Notion ID 는 여기 넣지 말고 대시보드 Secret 으로
+[vars]
+ASK_JULIE_ENABLED = "true"
