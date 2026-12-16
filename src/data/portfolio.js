@@ -51,7 +51,7 @@ export const askSuggestions = ['가장 큰 프로젝트는?', 'AI를 어떻게 �
 // 메인 Built with 줄 (도구 이름만, 로고 없음)
 export const builtWith = {
   ai: ['Claude Code', 'Claude', 'Claude API', 'Gemini API'],
-  ship: ['GitHub Actions', 'Supabase', 'Netlify', 'Vercel'],
+  ship: ['GitHub Actions', 'Supabase', 'Cloudflare Pages', 'Vercel'],
 }
 
 // Ask Julie 근거용 문장 (화면 표시 없음)
@@ -637,7 +637,7 @@ export const skillGroups = [
   { label: '프론트엔드', items: [w('React'), w('TypeScript'), w('Recoil'), w('Vite'), w('Tailwind CSS'), sd('Next.js')] },
   { label: '백엔드', items: [w('Java'), w('Spring Boot'), w('MyBatis'), w('REST API')] },
   { label: 'DB', items: [w('SQL Server'), w('저장 프로시저'), sd('PostgreSQL'), sd('Supabase')] },
-  { label: '배포·운영', items: [w('Git'), w('Jenkins'), sd('GitHub Actions'), sd('Vercel'), sd('Netlify')] },
+  { label: '배포·운영', items: [w('Git'), w('Jenkins'), sd('GitHub Actions'), sd('Vercel'), sd('Cloudflare Pages')] },
 ]
 
 // 자격. 이 순서 그대로 표시(날짜순 정렬 안 함). date 가 비면 날짜 칸 없이. Ask Julie 도 이 목록을 읽음
