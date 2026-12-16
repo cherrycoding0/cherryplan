@@ -8,7 +8,7 @@ function dotOpacity(i, total) {
   return 0.3 + (0.7 * i) / (total - 1)
 }
 
-// 04 / Career: 세로 타임라인 + 주요 프로젝트 카드(문제/한 일/결과)
+// 02 / Career: 세로 타임라인 + 주요 프로젝트 카드(문제/한 일/결과)
 export default function CareerSection() {
   return (
     <Reveal className="flex flex-col gap-7">

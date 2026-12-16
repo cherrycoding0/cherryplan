@@ -5,7 +5,7 @@ import { CARD } from './ui'
 import { ProjectInfo } from './ProjectCard'
 import { PopGroup } from './motion'
 
-// 홈 03 / Projects 벤토 그리드. 768px 이상 3열.
+// 홈 04 / Projects 벤토 그리드. 768px 이상 3열.
 // 768px 미만: 큰 카드(hero, tall)는 세로로, 나머지는 가로로 넘기는 카드 줄. 배치는 portfolio.js 의 bento
 const SIZE = {
   hero: 'md:col-span-2 md:row-span-2',

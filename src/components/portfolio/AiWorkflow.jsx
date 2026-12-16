@@ -56,7 +56,7 @@ function AnthropicCerts() {
   )
 }
 
-// 02 / How I work: 4단계 가로 카드(폰은 세로) + 맡기는 것과 직접 하는 것 규칙
+// 03 / How I work: 4단계 가로 카드(폰은 세로) + 맡기는 것과 직접 하는 것 규칙
 export default function AiWorkflow() {
   return (
     <Reveal className="flex flex-col gap-7">

@@ -118,10 +118,13 @@ export default function PortfolioHome() {
         </div>
       </Reveal>
 
-      {/* 02 / How I work */}
+      {/* 02 / Career */}
+      <CareerSection />
+
+      {/* 03 / How I work */}
       <AiWorkflow />
 
-      {/* 03 / Projects */}
+      {/* 04 / Projects */}
       <Reveal className="flex flex-col gap-7">
         <SectionHead id={sections.projects.id} label={sections.projects.label} title={sideTitle} />
         <BentoProjects />
@@ -149,9 +152,6 @@ export default function PortfolioHome() {
 
       {/* UI/UX 전후: beforeAfter 가 비면 숨김 */}
       <BeforeAfter />
-
-      {/* 04 / Career */}
-      <CareerSection />
 
       {/* 05 / Skills */}
       <SkillsSection />

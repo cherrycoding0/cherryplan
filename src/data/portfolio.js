@@ -25,9 +25,9 @@ export const guestbookNote =
 // 홈 섹션 순서와 제목 위 작은 라벨. id 는 헤더 메뉴·주소(#id) 에 쓰임
 export const sections = {
   about: { id: 'about', label: '01 / About' },
-  how: { id: 'how', label: '02 / How I work' },
-  projects: { id: 'projects', label: '03 / Projects' },
-  career: { id: 'career', label: '04 / Career' },
+  career: { id: 'career', label: '02 / Career' },
+  how: { id: 'how', label: '03 / How I work' },
+  projects: { id: 'projects', label: '04 / Projects' },
   skills: { id: 'skills', label: '05 / Skills' },
   writing: { id: 'writing', label: '06 / Writing' },
   contact: { id: 'contact', label: '07 / Contact' },
