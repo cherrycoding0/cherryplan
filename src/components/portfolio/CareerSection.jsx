@@ -59,8 +59,8 @@ export default function CareerSection() {
           </article>
         ))}
       </PopGroup>
-      {/* 768px 미만: 카드 6장을 한 번 더 접어 둠. 펼치면 카드마다 분류·제목·결과만 보이고, 누르면 문제/한 일 */}
-      <details className="md:hidden group/all -mt-3">
+      {/* 768px 미만: 카드 6장 묶음. 처음엔 펼친 상태(제목 누르면 접힘). 카드마다 분류·제목·결과만 보이고, 누르면 문제/한 일 */}
+      <details open className="md:hidden group/all -mt-3">
         <summary className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-pf-accent cursor-pointer list-none [&::-webkit-details-marker]:hidden">
           {careerCardsTitle} {careers.length}건
           <span className="transition-transform group-open/all:rotate-180 motion-reduce:transition-none" aria-hidden="true">
