@@ -4,9 +4,9 @@ import { prefersReducedMotion } from './motion'
 import CatAvatar from './CatAvatar'
 
 export const SECTION_LINKS = [
-  { id: sections.projects.id, label: 'Projects' },
   { id: sections.career.id, label: 'Career' },
   { id: sections.how.id, label: 'How I work' },
+  { id: sections.projects.id, label: 'Projects' },
   { id: sections.contact.id, label: 'Contact' },
 ]
 
