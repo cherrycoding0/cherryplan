@@ -5,9 +5,9 @@ pages_build_output_dir = "dist"
 compatibility_date = "2026-12-16"
 
 # Ask Julie 저장소. 표는 migrations/ (wrangler d1 migrations apply cherryplan-ask-julie --remote)
-# database_id 는 비밀값이 아님: wrangler d1 create cherryplan-ask-julie 로 만든 뒤 나온 ID 로 바꿀 것
+# database_id 는 비밀값이 아님 (원격 D1 cherryplan-ask-julie)
 [[d1_databases]]
 binding = "ASK_DB"
 database_name = "cherryplan-ask-julie"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "6f7fa4af-a4f3-49f4-8ab7-878eb648051f"
 migrations_dir = "migrations"
