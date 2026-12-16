@@ -44,8 +44,8 @@ function idList(value) {
 const sha256 = (s) => createHash('sha256').update(String(s)).digest()
 
 // 'ok' | 'missing' | 'wrong' | 'unset'
-function checkPassword(headers) {
-  const expected = process.env.SYNC_PASSWORD
+function checkPassword(headers, env) {
+  const expected = env.SYNC_PASSWORD
   if (!expected) return 'unset'
   const given = headers['x-sync-password'] ?? headers['X-Sync-Password']
   if (!given) return 'missing'
@@ -75,10 +75,9 @@ function buildQueryBody(raw, forcePublic) {
   return JSON.stringify(out)
 }
 
-export const handler = async (event) => {
-  const notionPath = (event.path || '')
-    .replace(/^\/api\/notion/, '')
-    .replace(/^\/\.netlify\/functions\/notion-proxy/, '')
+// env: 환경변수 (Pages 는 context.env). 경로는 /api/notion/v1/... → /v1/...
+export const handler = async (event, env = process.env) => {
+  const notionPath = (event.path || '').replace(/^\/api\/notion(?=\/|$)/, '')
   const method = (event.httpMethod || '').toUpperCase()
 
   const route = matchRoute(method, notionPath)
@@ -88,15 +87,15 @@ export const handler = async (event) => {
     return json(400, { error: 'ID 형식이 올바르지 않아요' })
   }
 
-  const auth = checkPassword(event.headers || {})
+  const auth = checkPassword(event.headers || {}, env)
   const id = route.id ? normId(route.id) : null
-  const diaryDbId = idList(process.env.NOTION_PUBLIC_DIARY_DB_ID)[0] || null
+  const diaryDbId = idList(env.NOTION_PUBLIC_DIARY_DB_ID)[0] || null
   const isQuery = route.kind === 'query'
   const isDiaryQuery = isQuery && id === diaryDbId
 
   if (auth !== 'ok') {
     const isPublicQuery = isQuery
-      && (isDiaryQuery || idList(process.env.NOTION_PUBLIC_DB_IDS).includes(id))
+      && (isDiaryQuery || idList(env.NOTION_PUBLIC_DB_IDS).includes(id))
     if (!isPublicQuery) {
       // 비밀번호 없이 목록 밖 DB 조회 → 403
       if (isQuery && auth !== 'wrong') return json(403, { error: '허용되지 않은 DB예요' })
@@ -116,7 +115,7 @@ export const handler = async (event) => {
     const res = await fetch(`https://api.notion.com${notionPath}`, {
       method,
       headers: {
-        'Authorization': `Bearer ${process.env.NOTION_TOKEN}`,
+        'Authorization': `Bearer ${env.NOTION_TOKEN}`,
         'Notion-Version': '2022-06-28',
         'Content-Type': 'application/json',
       },

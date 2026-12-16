@@ -49,7 +49,7 @@ export function SectionHead({ id, label, title, children }) {
 }
 
 // public/ 아래 파일이 실제로 있는지 확인.
-// 배포(netlify.toml)와 vite dev 모두 없는 경로에 index.html을 200으로 돌려주므로
+// 배포(Cloudflare Pages SPA 대체)와 vite dev 모두 없는 경로에 index.html을 돌려주므로
 // 상태 코드가 아니라 content-type으로 판단한다.
 export function useFileExists(url, typeHint) {
   const [exists, setExists] = useState(false)

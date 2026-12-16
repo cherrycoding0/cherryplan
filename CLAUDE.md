@@ -3,7 +3,7 @@
 ## 프로젝트 개요
 
 바이브코딩으로 만든 9개 미니앱을 모아둔 개인 포트폴리오 허브.
-Claude Code로 7일 만에 완성. Netlify에 배포.
+Claude Code로 7일 만에 완성. Cloudflare Pages(+ Pages Functions, D1)에 배포.
 
 ## 기술 스택
 
@@ -37,12 +37,19 @@ Claude Code로 7일 만에 완성. Netlify에 배포.
 주요 폴더만. `/` = 포트폴리오 홈, `/apps` = 미니앱 목록.
 
 ```
-netlify/functions/
+functions/api/          # Pages Functions 진입점 (파일 위치 = 경로). 본체는 server/ 를 불러 onRequest 로 감쌈
+├── anthropic.js · ask-julie.js · book-search.js · tmdb.js
+└── notion/[[path]].js  # /api/notion/*
+server/
+├── http.js             # Request → event, 결과 → Response 변환
 ├── anthropic.js        # AI 일기·무드 트래커 (Gemini 호출, 파일명은 예전 그대로)
-├── ask-julie.js        # Ask Julie — 포폴 데이터 기반 Q&A (Gemini + Netlify Blobs)
+├── ask-julie.js        # Ask Julie — 포폴 데이터 기반 Q&A (Gemini)
+├── ask-julie-store.js  # Ask Julie 저장소 (D1 / 로컬 메모리)
 ├── book-search.js      # 도서 검색 프록시 (카카오 책 검색)
 ├── notion-proxy.js     # Notion API 프록시
 └── tmdb.js             # 영화/드라마 검색 프록시
+migrations/             # D1 표 (0001_ask_julie.sql)
+wrangler.toml           # Pages 설정, D1 바인딩 ASK_DB
 src/
 ├── components/
 │   ├── portfolio/      # 포트폴리오 홈 섹션 (HeroAiWindow=Ask Julie 창, BentoProjects, SkillsSection, CareerSection 등)
@@ -100,10 +107,10 @@ cherryplan_[앱-id]
 
 ## 환경 변수
 
-서버 전용 (Netlify 환경변수, `VITE_` 접두사 금지):
+서버 전용 (Cloudflare Pages 환경변수·비밀값, Production/Preview 각각, `VITE_` 접두사 금지):
 
 ```
-GEMINI_API_KEY=             # AI 일기·무드 트래커·Ask Julie (gemini-3.6-flash, anthropic.js / ask-julie.js)
+GEMINI_API_KEY=             # AI 일기·무드 트래커·Ask Julie (gemini-3.6-flash, server/anthropic.js / ask-julie.js)
 TMDB_API_KEY=               # 영화/드라마 검색 (tmdb.js)
 KAKAO_REST_API_KEY=         # 도서 검색 (카카오 책 검색, book-search.js)
 NOTION_TOKEN=               # Notion API 토큰 (notion-proxy.js)
@@ -112,18 +119,25 @@ NOTION_PUBLIC_DB_IDS=       # 비밀번호 없이 query 허용할 DB ID 목록 (
 NOTION_PUBLIC_DIARY_DB_ID=  # AI 일기 DB — 비밀번호 없이 조회 시 공개=true 강제
 ASK_JULIE_ENABLED=          # 'true'일 때만 Ask Julie 켜짐 (GEMINI_API_KEY·ASK_IP_SALT도 있어야 함)
 ASK_IP_SALT=                # Ask Julie 횟수 제한용 IP 해시 솔트 (IP 원문 저장 안 함)
+ALLOWED_ORIGINS=            # Ask Julie 허용 출처 전체 주소, 쉼표 구분 (비우면 같은 출처만)
+ALLOWED_ORIGIN_SUFFIX=      # Ask Julie 허용 미리보기 주소 끝 (예: .프로젝트명.pages.dev)
 ```
+
+바인딩 (wrangler.toml): `ASK_DB` = D1 데이터베이스 (Ask Julie 횟수·질문 기록)
+
+- 규칙: Text 변수는 `wrangler.toml` `[vars]`(지금은 `ASK_JULIE_ENABLED`), 비밀값과 Notion ID 는 대시보드 Secret. `wrangler.toml` 이 기준이라 대시보드 Text 변수는 배포 때 지워짐
+- 빌드용 `VITE_` 공개 값(노션 DB ID)은 `.env.production` (커밋됨, 비밀값 금지)
 
 클라이언트 (`VITE_`, 번들에 포함 — 비밀값 금지): `VITE_NOTION_PARENT_PAGE_ID`, `VITE_NOTION_MOVIE_DB_ID`, `VITE_NOTION_MOOD_DB_ID` (`src/utils/notionSync.js`)
 
 - 비밀번호를 `VITE_` 변수로 두지 말 것. 판정은 서버 응답(401)으로 한다 (`src/utils/syncAuth.js`).
-- `ASK_LOCAL`은 `vite.config.js`가 로컬 dev에서 자동 설정 — 등록 불필요.
-- `.env.example` 참고. 실제 키는 `.env` 파일에 (gitignore됨).
+- 로컬 `npm run dev`는 `vite.config.js`가 Ask Julie 를 메모리 저장소로 돌림 — D1 불필요.
+- `.env.example` 참고. 실제 키는 `.env`(vite) / `.dev.vars`(wrangler pages dev)에 (둘 다 gitignore됨).
 
 ## 절대 하지 말 것
 
 - ❌ 외부 DB 연결 (Firebase, Supabase 등) — localStorage만 사용
-  - Ask Julie 횟수 제한·질문 기록은 Netlify Blobs 사용(허용)
+  - Ask Julie 횟수 제한·질문 기록은 Cloudflare D1 사용(허용)
 - ❌ 로그인/인증 구현
 - ❌ 단일 컴포넌트 500줄 초과 — 분리할 것
 - ❌ 한국어 UI가 깨지는 폰트 사용 (system-ui 단독 사용 금지)
@@ -131,11 +145,12 @@ ASK_IP_SALT=                # Ask Julie 횟수 제한용 IP 해시 솔트 (IP �
 
 ## 배포
 
-- 플랫폼: Netlify
-- 배포 URL: https://cherryplan.netlify.app/
+- 플랫폼: Cloudflare Pages + Pages Functions + D1 (이전 전 주소: https://cherryplan.netlify.app/)
 - 빌드 커맨드: `npm run build`
-- publish 디렉토리: `dist`
-- SPA 리다이렉트: `public/_redirects` 파일에 `/* /index.html 200` 추가 필요
+- 출력 디렉토리: `dist` (`wrangler.toml` 의 `pages_build_output_dir`)
+- Node 버전: `.nvmrc`
+- SPA 대체: 최상위 `404.html` 을 만들지 말 것 — 없으면 Pages 가 없는 경로에 `index.html` 을 돌려줌 (`_redirects` 불필요)
+- D1 표 적용: `npx wrangler d1 migrations apply cherryplan-ask-julie --remote` (로컬은 `--local`)
 
 ## 후원 버튼
 

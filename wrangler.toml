@@ -1,0 +1,18 @@
+# Cloudflare Pages 설정. 이 파일이 있으면 대시보드의 같은 항목(바인딩, 변수)은 보기만 되고 여기서 바꾼다
+name = "cherryplan"
+pages_build_output_dir = "dist"
+# 2026-08-04 이후 날짜는 nodejs_compat 이 기본 → node:crypto, Buffer, process.env 사용 가능
+compatibility_date = "2026-12-16"
+
+# Ask Julie 저장소. 표는 migrations/ (wrangler d1 migrations apply cherryplan-ask-julie --remote)
+# database_id 는 비밀값이 아님 (원격 D1 cherryplan-ask-julie)
+[[d1_databases]]
+binding = "ASK_DB"
+database_name = "cherryplan-ask-julie"
+database_id = "6f7fa4af-a4f3-49f4-8ab7-878eb648051f"
+migrations_dir = "migrations"
+
+# Text 변수 (Production / Preview 같은 값). 이 파일이 기준이라 대시보드 Text 변수는 배포 때 지워짐
+# 비밀값과 Notion ID 는 여기 넣지 말고 대시보드 Secret 으로
+[vars]
+ASK_JULIE_ENABLED = "true"

@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// 로컬 개발용 AI 프록시 — Netlify Function(anthropic.js)과 동일한 동작을 npm run dev에서 재현
+// 로컬 개발용 AI 프록시 — Pages Function(server/anthropic.js)과 동일한 동작을 npm run dev에서 재현
 // 클라이언트의 Claude 형식 요청을 Gemini로 변환해 호출하고, Claude 형식으로 감싸서 응답
 function localAiProxy(env) {
   return {
@@ -54,19 +54,18 @@ function localAiProxy(env) {
   }
 }
 
-// 로컬 개발용 도서 검색 — Netlify Function(book-search.js)을 그대로 불러 npm run dev에서 재현
+// 로컬 개발용 도서 검색 — server/book-search.js 를 그대로 불러 npm run dev에서 재현
 function localBookSearch(env) {
   return {
     name: 'local-book-search',
     configureServer(server) {
-      server.middlewares.use('/.netlify/functions/book-search', async (req, res) => {
-        const { handler } = await server.ssrLoadModule('/netlify/functions/book-search.js')
-        if (env.KAKAO_REST_API_KEY) process.env.KAKAO_REST_API_KEY = env.KAKAO_REST_API_KEY
+      server.middlewares.use('/api/book-search', async (req, res) => {
+        const { handler } = await server.ssrLoadModule('/server/book-search.js')
         const url = new URL(req.url, 'http://localhost')
-        const result = await handler({
-          httpMethod: req.method,
-          queryStringParameters: Object.fromEntries(url.searchParams),
-        })
+        const result = await handler(
+          { httpMethod: req.method, queryStringParameters: Object.fromEntries(url.searchParams) },
+          env,
+        )
         res.statusCode = result.statusCode
         for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)
         res.end(result.body)
@@ -75,38 +74,37 @@ function localBookSearch(env) {
   }
 }
 
-// 로컬 개발용 Ask Julie — Netlify Function(ask-julie.js)을 그대로 불러 실행. Blobs 대신 메모리 저장소
+// 로컬 개발용 Ask Julie — server/ask-julie.js 를 그대로 불러 실행. D1 대신 메모리 저장소(같은 메서드)
+// 허용 출처는 같은 출처(지금 dev 서버 주소)만. 메모리라 dev 서버를 다시 켜면 횟수가 초기화됨
 function localAskJulie(env) {
-  const mem = new Map()
-  const memStore = {
-    async get(key) { return mem.has(key) ? JSON.parse(mem.get(key)) : null },
-    async setJSON(key, v) { mem.set(key, JSON.stringify(v)) },
-    async delete(key) { mem.delete(key) },
-    async list({ prefix = '' } = {}) { return { blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) } },
+  const askEnv = {
+    ...env,
+    ASK_IP_SALT: env.ASK_IP_SALT || 'local-dev-salt',
+    ASK_JULIE_ENABLED: env.ASK_JULIE_ENABLED ?? 'true',
   }
+  let memStore = null
   return {
     name: 'local-ask-julie',
     configureServer(server) {
-      server.middlewares.use('/.netlify/functions/ask-julie', async (req, res) => {
-        globalThis.__askJulieStore = memStore
-        process.env.ASK_LOCAL = '1'
-        for (const k of ['GEMINI_API_KEY', 'SYNC_PASSWORD', 'ASK_IP_SALT', 'ASK_JULIE_ENABLED']) {
-          if (env[k] !== undefined) process.env[k] = env[k]
-        }
-        if (!process.env.ASK_IP_SALT) process.env.ASK_IP_SALT = 'local-dev-salt'
-        if (env.ASK_JULIE_ENABLED === undefined) process.env.ASK_JULIE_ENABLED = 'true'
+      server.middlewares.use('/api/ask-julie', async (req, res) => {
         // 요청이 중간에 끊겨도(새로고침 등) dev 서버가 죽지 않게 감쌈
         try {
-          const { askJulie: handler } = await server.ssrLoadModule('/netlify/functions/ask-julie.js')
+          const { askJulie: handler } = await server.ssrLoadModule('/server/ask-julie.js')
+          if (!memStore) memStore = (await server.ssrLoadModule('/server/ask-julie-store.js')).memoryStore()
           let body = ''
           for await (const chunk of req) body += chunk
           const url = new URL(req.url, 'http://localhost')
-          const result = await handler({
-            httpMethod: req.method,
-            headers: { ...req.headers, 'x-nf-client-connection-ip': req.socket.remoteAddress },
-            queryStringParameters: Object.fromEntries(url.searchParams),
-            body,
-          })
+          const result = await handler(
+            {
+              httpMethod: req.method,
+              headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },
+              queryStringParameters: Object.fromEntries(url.searchParams),
+              body,
+              selfOrigin: `http://${req.headers.host}`,
+            },
+            askEnv,
+            memStore,
+          )
           if (res.writableEnded || res.destroyed) return
           res.statusCode = result.statusCode
           for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v)

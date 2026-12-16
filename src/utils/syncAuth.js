@@ -1,5 +1,5 @@
 // 노션 동기화·AI 기능 비밀번호
-// 비밀번호 판정은 서버(Netlify Function)가 한다. 클라이언트는 사용자가 입력한 값을
+// 비밀번호 판정은 서버(Pages Function)가 한다. 클라이언트는 사용자가 입력한 값을
 // 이번 탭 세션 동안 보관했다가 x-sync-password 헤더로 보내고, 401이 오면 지운다.
 const KEY = 'cherryplan_sync_pw'
 const LEGACY_KEY = 'cherryplan_sync_auth' // 예전 방식('true' 저장) 키

@@ -4,8 +4,8 @@ import NotionSyncButton from '../components/NotionSyncButton'
 import DevDiarySection from '../components/DevDiarySection'
 
 const STORAGE_KEY = 'cherryplan_reading-log'
-// 검색은 서버(Netlify Function book-search, 카카오 책 검색)를 통해 호출 — API 키 클라이언트 노출 없음
-const BOOK_SEARCH_URL = '/.netlify/functions/book-search'
+// 검색은 서버(Pages Function /api/book-search, 카카오 책 검색)를 통해 호출 — API 키 클라이언트 노출 없음
+const BOOK_SEARCH_URL = '/api/book-search'
 
 const STATUS_META = {
   want:    { label: '읽고 싶음', color: '#FF6B8A', bg: '#FFE4EC' },

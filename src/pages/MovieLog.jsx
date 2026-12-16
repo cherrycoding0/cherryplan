@@ -8,7 +8,7 @@ import DevDiarySection from '../components/DevDiarySection'
 const USE_MOCK = false
 
 const LS_KEY = 'cherryplan_movie-log'
-// 검색은 서버(Netlify Function /api/tmdb)를 통해 호출 — API 키 클라이언트 노출 없음
+// 검색은 서버(Pages Function /api/tmdb)를 통해 호출 — API 키 클라이언트 노출 없음
 
 function load() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || [] } catch { return [] }

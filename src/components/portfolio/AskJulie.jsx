@@ -4,7 +4,7 @@ import { jumpToSection } from './sectionJump'
 import { copyEmail } from './copyEmail'
 import { ASK_DAILY, ASK_URL, getAskChat, setAskChat, setAskRemaining, setAskStatus, useAskState } from './askStore'
 
-// Ask Julie 질문 영역: netlify/functions/ask-julie.js 에 묻고 포폴 근거 답변을 보여 준다.
+// Ask Julie 질문 영역: /api/ask-julie(server/ask-julie.js)에 묻고 포폴 근거 답변을 보여 준다.
 // 메인 AI 창(HeroAiWindow)과 구석 치즈냥 창(CornerCat)이 같이 쓴다. 남은 횟수는 askStore 로 공유
 const ASK_MAX = 200
 
