@@ -1,4 +1,4 @@
-// 토큰은 서버사이드(Vite proxy / Netlify Function)에서 처리 — 클라이언트 노출 없음
+// 토큰은 서버사이드(Vite proxy / Pages Function)에서 처리 — 클라이언트 노출 없음
 // 쓰기·검색은 비밀번호 헤더가 필요하고, 서버가 401을 주면 SyncAuthError를 던진다
 import { authHeaders, SyncAuthError, isAuthError } from './syncAuth'
 

@@ -12,12 +12,13 @@ const reply = (statusCode, body) => ({ statusCode, headers: cors(), body: JSON.s
 const MAX_QUERY_CHARS = 100
 const MAX_RESULTS = 20
 
-export const handler = async (event) => {
+// env: 환경변수 (Pages 는 context.env, 로컬 vite 는 .env)
+export const handler = async (event, env = process.env) => {
   if (event.httpMethod !== 'GET') {
     return reply(405, { error: 'Method Not Allowed' })
   }
 
-  const apiKey = process.env.KAKAO_REST_API_KEY
+  const apiKey = env.KAKAO_REST_API_KEY
   if (!apiKey) {
     return reply(503, { error: '도서 검색이 아직 설정되지 않았어요.', item: [] })
   }

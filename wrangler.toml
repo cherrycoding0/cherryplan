@@ -1,0 +1,13 @@
+# Cloudflare Pages 설정. 이 파일이 있으면 대시보드의 같은 항목(바인딩, 변수)은 보기만 되고 여기서 바꾼다
+name = "cherryplan"
+pages_build_output_dir = "dist"
+# 2026-08-04 이후 날짜는 nodejs_compat 이 기본 → node:crypto, Buffer, process.env 사용 가능
+compatibility_date = "2026-12-16"
+
+# Ask Julie 저장소. 표는 migrations/ (wrangler d1 migrations apply cherryplan-ask-julie --remote)
+# database_id 는 비밀값이 아님: wrangler d1 create cherryplan-ask-julie 로 만든 뒤 나온 ID 로 바꿀 것
+[[d1_databases]]
+binding = "ASK_DB"
+database_name = "cherryplan-ask-julie"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

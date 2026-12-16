@@ -17,8 +17,8 @@ const MAX_SYSTEM_CHARS = 1000  // system 프롬프트
 const sha256 = (s) => createHash('sha256').update(String(s)).digest()
 
 // 'ok' | 'missing' | 'wrong' | 'unset'
-function checkPassword(headers) {
-  const expected = process.env.SYNC_PASSWORD
+function checkPassword(headers, env) {
+  const expected = env.SYNC_PASSWORD
   if (!expected) return 'unset'
   const given = headers['x-sync-password'] ?? headers['X-Sync-Password']
   if (!given) return 'missing'
@@ -30,16 +30,17 @@ function checkPassword(headers) {
 
 const reply = (statusCode, body) => ({ statusCode, headers: cors(), body: JSON.stringify(body) })
 
-export const handler = async (event) => {
+// env: 환경변수 (Pages 는 context.env, 로컬 vite 는 .env)
+export const handler = async (event, env = process.env) => {
   if (event.httpMethod !== 'POST') {
     return reply(405, { error: 'Method Not Allowed' })
   }
 
-  const auth = checkPassword(event.headers || {})
+  const auth = checkPassword(event.headers || {}, env)
   if (auth === 'unset') return reply(503, { error: 'AI 비밀번호가 서버에 설정되지 않았어요.' })
   if (auth !== 'ok') return reply(401, { error: '비밀번호가 틀렸어요' })
 
-  const apiKey = process.env.GEMINI_API_KEY
+  const apiKey = env.GEMINI_API_KEY
   if (!apiKey) {
     return reply(503, { error: 'AI 기능이 아직 설정되지 않았어요.' })
   }

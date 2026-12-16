@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 // Ask Julie 켜짐 여부·오늘 남은 횟수 공유 저장소.
 // 메인 AI 창과 구석 치즈냥 창이 같은 값을 보도록 한 곳에서만 들고 있는다.
-export const ASK_URL = '/.netlify/functions/ask-julie'
+export const ASK_URL = '/api/ask-julie'
 export const ASK_DAILY = 10
 
 // chats: 창별(hero = 메인 AI 창, panel = 구석 치즈냥 창) 마지막 질문·답변 { answer, pending }.
